@@ -1,0 +1,37 @@
+name: price-probe-temp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Probe public price sources from GitHub runner
+        shell: bash
+        run: |
+          set +e
+          UA='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          SKU=100059981739
+          echo '=== p.3.cn single ==='
+          curl -sS -m 25 -A "$UA" -H 'Referer: https://item.jd.com/' -w '\nHTTP %{http_code} | %{time_total}s | %{size_download} bytes\n' "https://p.3.cn/prices/mgets?skuIds=J_$SKU&type=1" | head -c 700; echo
+          echo '=== p.3.cn batch ==='
+          curl -sS -m 25 -A "$UA" -H 'Referer: https://item.jd.com/' -w '\nHTTP %{http_code} | %{time_total}s | %{size_download} bytes\n' "https://p.3.cn/prices/mgets?type=1&skuIds=J_$SKU,J_100018604552" | head -c 700; echo
+          echo '=== item-soa ==='
+          curl -sSL -m 25 -A "$UA" -H 'Referer: https://item.jd.com/' -w '\nHTTP %{http_code} | %{size_download} bytes | final %{url_effective}\n' "https://item-soa.jd.com/getWareBusiness?skuId=$SKU" | head -c 900; echo
+          echo '=== item page ==='
+          curl -sSL -m 25 -A "$UA" -o /tmp/item.html -w 'HTTP %{http_code} | %{size_download} bytes | final %{url_effective}\n' "https://item.jd.com/$SKU.html"; grep -o '<title>[^<]*</title>' /tmp/item.html | head -1; grep -o 'data-sku="[0-9]*"' /tmp/item.html | head -3
+          echo '=== mobile item ==='
+          curl -sSL -m 25 -A 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' -o /tmp/itemm.html -w 'HTTP %{http_code} | %{size_download} bytes | final %{url_effective}\n' "https://item.m.jd.com/product/$SKU.html"; grep -o '<title>[^<]*</title>' /tmp/itemm.html | head -1
+          echo '=== jd search ==='
+          curl -sSL -m 25 -A "$UA" -o /tmp/search.html -w 'HTTP %{http_code} | %{size_download} bytes | final %{url_effective}\n' 'https://search.jd.com/Search?keyword=i5-12400F&enc=utf-8'; grep -o '<title>[^<]*</title>' /tmp/search.html | head -1; echo "data-sku count: $(grep -o 'data-sku="[0-9]*"' /tmp/search.html | wc -l)"
+          echo '=== manmanbuy search ==='
+          curl -sSL -m 25 -A "$UA" -o /tmp/mmb.html -w 'HTTP %{http_code} | %{size_download} bytes\n' 'https://s.manmanbuy.com/pc/search/result?keyword=i5-12400F'; grep -o '<title>[^<]*</title>' /tmp/mmb.html | head -1
+          echo '=== zol product ==='
+          curl -sSL -m 25 -A "$UA" -o /tmp/zol.html -w 'HTTP %{http_code} | %{size_download} bytes\n' 'https://detail.zol.com.cn/cpu/index1471294.shtml'
+          echo '=== github raw base ==='
+          curl -sSI -m 15 -o /dev/null -w 'HTTP %{http_code}\n' 'https://haolang-weng.github.io/zhuangji-gongfang/'
