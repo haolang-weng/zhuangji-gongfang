@@ -129,7 +129,7 @@ a { color: inherit; }
 .brand-text small { font: 600 9px var(--mono); letter-spacing: .16em; color: var(--dim); margin-top: 2px; }
 .top-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .price-chip {
-  display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: min(430px, 42vw);
+  display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: min(560px, 46vw);
   font-size: 12px; color: var(--muted); padding: 6px 12px; border-radius: 999px;
   border: 1px solid var(--line); background: rgba(255, 255, 255, .025); white-space: nowrap;
 }
@@ -2696,9 +2696,9 @@ window.HERO_PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUE
     }
     var warn = stale || failed > 0 || review > 0 || unmapped > 0;
     chip.classList.add(warn ? 'is-warn' : 'is-live');
-    var label = (stale ? '价格可能滞后 · ' : '每日参考价 · ') + '核对 ' + (when || '未知');
+    var label = (stale ? '价格可能滞后 · ' : '每日参考价 ') + live + '/' + tracked + ' · 核对 ' + (when || '未知');
     if (failed + review > 0) label += ' · ' + (failed + review) + ' 项未更新';
-    else if (unmapped > 0) label += ' · ' + unmapped + ' 项暂无自动报价';
+    if (unmapped > 0) label += ' · ' + unmapped + ' 项暂无报价';
     text.textContent = label;
     var detail = '价格来源：' + (meta.sourceLabel || '京东公开展示参考价') + '。已上线 ' + live + '/' + tracked + ' 款；每日北京时间 03:30 自动核对。';
     if (failed + review > 0) detail += ' 有 ' + (failed + review) + ' 项采集失败或异常，已保留上次有效价。';
