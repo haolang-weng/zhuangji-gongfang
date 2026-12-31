@@ -801,7 +801,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
         <div class="field">
           <span class="field-label">预算范围（仅主机）</span>
           <div class="budget-line">
-            <div class="budget-input-lg"><span class="cur">¥</span><input id="finder-budget" type="number" inputmode="numeric" min="1000" step="500" value="6500" aria-label="预算金额"></div>
+            <div class="budget-input-lg"><span class="cur">¥</span><input id="finder-budget" type="number" inputmode="numeric" min="1000" step="500" value="8000" aria-label="预算金额"></div>
             <div class="quick-budgets" id="quick-budgets"></div>
           </div>
         </div>
@@ -863,7 +863,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
 <footer>
   <div class="wrap footer-inner">
     <span>装机工坊 · DIY PC BUILDER</span>
-    <span>纯本地运行 · 数据只保存在你的浏览器 · 配件图均为内置矢量示意，非实拍图</span>
+    <span>纯本地运行 · 数据只保存在你的浏览器 · 价格为 2026-12 参考行情 · 配件图为内置矢量示意，非实拍图</span>
   </div>
 </footer>
 
@@ -904,7 +904,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
 </div>
 
 <script>/* 装机工坊 · 配件数据
- * 说明：以下品牌、型号、规格与价格为「示例参考数据」，用于演示 DIY 选配与推荐，
+ * 说明：以下品牌、型号、规格与价格参考 2026 年 12 月国内电商/渠道行情整理，为示例参考价（非实时报价），用于演示 DIY 选配与推荐，
  * 不代表官方实时行情。想扩充或修正配件，只要在本文件的 PARTS 中按同样字段添加即可。
  * 如需换成实拍图，可给任意配件加 image: '图片地址'（构建时会原样使用）。
  */
@@ -944,194 +944,194 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
   /* ============================== 核心配件 ============================== */
   const PARTS = {
     cpu: [
-      { id: 'cpu-12100f', brand: 'Intel', name: '酷睿 i3-12100F', price: 529, socket: 'LGA1700', tdp: 60, igpu: false, cores: 4, threads: 8, boost: '4.3GHz', game: 45, prod: 40, tag: '低价够用' },
-      { id: 'cpu-13100f', brand: 'Intel', name: '酷睿 i3-13100F', price: 649, socket: 'LGA1700', tdp: 60, igpu: false, cores: 4, threads: 8, boost: '4.5GHz', game: 52, prod: 46, tag: '入门高频' },
-      { id: 'cpu-12400f', brand: 'Intel', name: '酷睿 i5-12400F', price: 699, socket: 'LGA1700', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '4.4GHz', game: 62, prod: 60, tag: '国民神U' },
-      { id: 'cpu-5600', brand: 'AMD', name: '锐龙 5 5600', price: 699, socket: 'AM4', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '4.4GHz', game: 60, prod: 58, tag: 'AM4 甜点' },
-      { id: 'cpu-5600g', brand: 'AMD', name: '锐龙 5 5600G', price: 799, socket: 'AM4', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '4.4GHz', game: 48, prod: 50, tag: '入门核显' },
-      { id: 'cpu-12400', brand: 'Intel', name: '酷睿 i5-12400', price: 849, socket: 'LGA1700', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '4.4GHz', game: 61, prod: 60, tag: '带核显' },
-      { id: 'cpu-5700x', brand: 'AMD', name: '锐龙 7 5700X', price: 999, socket: 'AM4', tdp: 65, igpu: false, cores: 8, threads: 16, boost: '4.6GHz', game: 66, prod: 66, tag: 'AM4 八核' },
-      { id: 'cpu-7500f', brand: 'AMD', name: '锐龙 5 7500F', price: 999, socket: 'AM5', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '5.0GHz', game: 76, prod: 70, tag: '甜点游戏' },
-      { id: 'cpu-13400f', brand: 'Intel', name: '酷睿 i5-13400F', price: 1049, socket: 'LGA1700', tdp: 65, igpu: false, cores: 10, threads: 16, boost: '4.6GHz', game: 66, prod: 68, tag: '十核办公' },
+      { id: 'cpu-12100f', brand: 'Intel', name: '酷睿 i3-12100F', price: 449, socket: 'LGA1700', tdp: 60, igpu: false, cores: 4, threads: 8, boost: '4.3GHz', game: 45, prod: 40, tag: '低价够用' },
+      { id: 'cpu-13100f', brand: 'Intel', name: '酷睿 i3-13100F', price: 529, socket: 'LGA1700', tdp: 60, igpu: false, cores: 4, threads: 8, boost: '4.5GHz', game: 52, prod: 46, tag: '入门高频' },
+      { id: 'cpu-12400f', brand: 'Intel', name: '酷睿 i5-12400F', price: 949, socket: 'LGA1700', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '4.4GHz', game: 62, prod: 60, tag: '国民神U' },
+      { id: 'cpu-5600', brand: 'AMD', name: '锐龙 5 5600', price: 549, socket: 'AM4', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '4.4GHz', game: 60, prod: 58, tag: 'AM4 甜点' },
+      { id: 'cpu-5600g', brand: 'AMD', name: '锐龙 5 5600G', price: 749, socket: 'AM4', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '4.4GHz', game: 48, prod: 50, tag: '入门核显' },
+      { id: 'cpu-12400', brand: 'Intel', name: '酷睿 i5-12400', price: 1099, socket: 'LGA1700', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '4.4GHz', game: 61, prod: 60, tag: '带核显' },
+      { id: 'cpu-5700x', brand: 'AMD', name: '锐龙 7 5700X', price: 699, socket: 'AM4', tdp: 65, igpu: false, cores: 8, threads: 16, boost: '4.6GHz', game: 66, prod: 66, tag: 'AM4 八核' },
+      { id: 'cpu-7500f', brand: 'AMD', name: '锐龙 5 7500F', price: 799, socket: 'AM5', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '5.0GHz', game: 76, prod: 70, tag: '甜点游戏' },
+      { id: 'cpu-13400f', brand: 'Intel', name: '酷睿 i5-13400F', price: 989, socket: 'LGA1700', tdp: 65, igpu: false, cores: 10, threads: 16, boost: '4.6GHz', game: 66, prod: 68, tag: '十核办公' },
       { id: 'cpu-12600kf', brand: 'Intel', name: '酷睿 i5-12600KF', price: 1099, socket: 'LGA1700', tdp: 125, igpu: false, cores: 10, threads: 16, boost: '4.9GHz', game: 72, prod: 70, tag: '超频甜点' },
-      { id: 'cpu-7600', brand: 'AMD', name: '锐龙 5 7600', price: 1199, socket: 'AM5', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '5.1GHz', game: 78, prod: 72, tag: '带核显 AM5' },
-      { id: 'cpu-7700', brand: 'AMD', name: '锐龙 7 7700', price: 1599, socket: 'AM5', tdp: 65, igpu: true, cores: 8, threads: 16, boost: '5.3GHz', game: 82, prod: 80, tag: '八核全能' },
-      { id: 'cpu-13600kf', brand: 'Intel', name: '酷睿 i5-13600KF', price: 1599, socket: 'LGA1700', tdp: 125, igpu: false, cores: 14, threads: 20, boost: '5.1GHz', game: 82, prod: 82, tag: '中端卷王' },
-      { id: 'cpu-14600kf', brand: 'Intel', name: '酷睿 i5-14600KF', price: 1799, socket: 'LGA1700', tdp: 125, igpu: false, cores: 14, threads: 20, boost: '5.3GHz', game: 85, prod: 86, tag: '游戏生产力' },
-      { id: 'cpu-245k', brand: 'Intel', name: '酷睿 Ultra 5 245K', price: 1899, socket: 'LGA1851', tdp: 125, igpu: true, cores: 14, threads: 14, boost: '5.2GHz', game: 84, prod: 86, tag: '新平台入门' },
-      { id: 'cpu-9700x', brand: 'AMD', name: '锐龙 7 9700X', price: 2299, socket: 'AM5', tdp: 65, igpu: true, cores: 8, threads: 16, boost: '5.5GHz', game: 86, prod: 84, tag: 'Zen5 甜点' },
-      { id: 'cpu-265k', brand: 'Intel', name: '酷睿 Ultra 7 265K', price: 2599, socket: 'LGA1851', tdp: 125, igpu: true, cores: 20, threads: 20, boost: '5.5GHz', game: 88, prod: 95, tag: '生产力强' },
-      { id: 'cpu-7800x3d', brand: 'AMD', name: '锐龙 7 7800X3D', price: 2599, socket: 'AM5', tdp: 120, igpu: true, cores: 8, threads: 16, boost: '5.0GHz', game: 100, prod: 80, tag: '游戏之王' },
-      { id: 'cpu-14700kf', brand: 'Intel', name: '酷睿 i7-14700KF', price: 2599, socket: 'LGA1700', tdp: 125, igpu: false, cores: 20, threads: 28, boost: '5.6GHz', game: 88, prod: 92, tag: '二十核猛兽' },
-      { id: 'cpu-9900x', brand: 'AMD', name: '锐龙 9 9900X', price: 2999, socket: 'AM5', tdp: 120, igpu: true, cores: 12, threads: 24, boost: '5.6GHz', game: 88, prod: 92, tag: '十二核全能' },
-      { id: 'cpu-9800x3d', brand: 'AMD', name: '锐龙 7 9800X3D', price: 3399, socket: 'AM5', tdp: 120, igpu: true, cores: 8, threads: 16, boost: '5.2GHz', game: 100, prod: 89, tag: '旗舰游戏' },
-      { id: 'cpu-14900k', brand: 'Intel', name: '酷睿 i9-14900K', price: 4299, socket: 'LGA1700', tdp: 125, igpu: true, cores: 24, threads: 32, boost: '6.0GHz', game: 93, prod: 99, tag: '旗舰全能' },
-      { id: 'cpu-285k', brand: 'Intel', name: '酷睿 Ultra 9 285K', price: 4299, socket: 'LGA1851', tdp: 125, igpu: true, cores: 24, threads: 24, boost: '5.7GHz', game: 89, prod: 100, tag: '旗舰创作' },
-      { id: 'cpu-9950x', brand: 'AMD', name: '锐龙 9 9950X', price: 4999, socket: 'AM5', tdp: 170, igpu: true, cores: 16, threads: 32, boost: '5.7GHz', game: 88, prod: 100, tag: '十六核旗舰' },
-      { id: 'cpu-9950x3d', brand: 'AMD', name: '锐龙 9 9950X3D', price: 6999, socket: 'AM5', tdp: 170, igpu: true, cores: 16, threads: 32, boost: '5.7GHz', game: 100, prod: 100, tag: '双料旗舰' }
+      { id: 'cpu-7600', brand: 'AMD', name: '锐龙 5 7600', price: 1099, socket: 'AM5', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '5.1GHz', game: 78, prod: 72, tag: '带核显 AM5' },
+      { id: 'cpu-7700', brand: 'AMD', name: '锐龙 7 7700', price: 1399, socket: 'AM5', tdp: 65, igpu: true, cores: 8, threads: 16, boost: '5.3GHz', game: 82, prod: 80, tag: '八核全能' },
+      { id: 'cpu-13600kf', brand: 'Intel', name: '酷睿 i5-13600KF', price: 1499, socket: 'LGA1700', tdp: 125, igpu: false, cores: 14, threads: 20, boost: '5.1GHz', game: 82, prod: 82, tag: '中端卷王' },
+      { id: 'cpu-14600kf', brand: 'Intel', name: '酷睿 i5-14600KF', price: 1619, socket: 'LGA1700', tdp: 125, igpu: false, cores: 14, threads: 20, boost: '5.3GHz', game: 85, prod: 86, tag: '游戏生产力' },
+      { id: 'cpu-245k', brand: 'Intel', name: '酷睿 Ultra 5 245K', price: 1599, socket: 'LGA1851', tdp: 125, igpu: true, cores: 14, threads: 14, boost: '5.2GHz', game: 84, prod: 86, tag: '新平台入门' },
+      { id: 'cpu-9700x', brand: 'AMD', name: '锐龙 7 9700X', price: 1999, socket: 'AM5', tdp: 65, igpu: true, cores: 8, threads: 16, boost: '5.5GHz', game: 86, prod: 84, tag: 'Zen5 甜点' },
+      { id: 'cpu-265k', brand: 'Intel', name: '酷睿 Ultra 7 265K', price: 1899, socket: 'LGA1851', tdp: 125, igpu: true, cores: 20, threads: 20, boost: '5.5GHz', game: 88, prod: 95, tag: '生产力强' },
+      { id: 'cpu-7800x3d', brand: 'AMD', name: '锐龙 7 7800X3D', price: 1999, socket: 'AM5', tdp: 120, igpu: true, cores: 8, threads: 16, boost: '5.0GHz', game: 100, prod: 80, tag: '游戏之王' },
+      { id: 'cpu-14700kf', brand: 'Intel', name: '酷睿 i7-14700KF', price: 2299, socket: 'LGA1700', tdp: 125, igpu: false, cores: 20, threads: 28, boost: '5.6GHz', game: 88, prod: 92, tag: '二十核猛兽' },
+      { id: 'cpu-9900x', brand: 'AMD', name: '锐龙 9 9900X', price: 2699, socket: 'AM5', tdp: 120, igpu: true, cores: 12, threads: 24, boost: '5.6GHz', game: 88, prod: 92, tag: '十二核全能' },
+      { id: 'cpu-9800x3d', brand: 'AMD', name: '锐龙 7 9800X3D', price: 3299, socket: 'AM5', tdp: 120, igpu: true, cores: 8, threads: 16, boost: '5.2GHz', game: 100, prod: 89, tag: '旗舰游戏' },
+      { id: 'cpu-14900k', brand: 'Intel', name: '酷睿 i9-14900K', price: 3899, socket: 'LGA1700', tdp: 125, igpu: true, cores: 24, threads: 32, boost: '6.0GHz', game: 93, prod: 99, tag: '旗舰全能' },
+      { id: 'cpu-285k', brand: 'Intel', name: '酷睿 Ultra 9 285K', price: 3699, socket: 'LGA1851', tdp: 125, igpu: true, cores: 24, threads: 24, boost: '5.7GHz', game: 89, prod: 100, tag: '旗舰创作' },
+      { id: 'cpu-9950x', brand: 'AMD', name: '锐龙 9 9950X', price: 3899, socket: 'AM5', tdp: 170, igpu: true, cores: 16, threads: 32, boost: '5.7GHz', game: 88, prod: 100, tag: '十六核旗舰' },
+      { id: 'cpu-9950x3d', brand: 'AMD', name: '锐龙 9 9950X3D', price: 6199, socket: 'AM5', tdp: 170, igpu: true, cores: 16, threads: 32, boost: '5.7GHz', game: 100, prod: 100, tag: '双料旗舰' }
     ],
     motherboard: [
-      { id: 'mb-h610m-k-d4', brand: '华硕', name: 'PRIME H610M-K D4', price: 599, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 2, m2Slots: 1, wifi: false, tag: '入门稳定' },
-      { id: 'mb-b550m-pro-vdh', brand: '微星', name: 'B550M PRO-VDH WIFI', price: 699, socket: 'AM4', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 1, wifi: true, tag: 'AM4 板U' },
-      { id: 'mb-b760m-bomber-d4', brand: '微星', name: 'PRO B760M BOMBER DDR4', price: 699, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 2, m2Slots: 1, wifi: false, tag: '性价比' },
-      { id: 'mb-b760m-a-d4', brand: '微星', name: 'PRO B760M-A WIFI DDR4', price: 899, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '大板扩展' },
-      { id: 'mb-tuf-b550-plus', brand: '华硕', name: 'TUF GAMING B550-PLUS WIFI II', price: 899, socket: 'AM4', ramType: 'DDR4', formFactor: 'ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: 'AM4 大板' },
+      { id: 'mb-h610m-k-d4', brand: '华硕', name: 'PRIME H610M-K D4', price: 549, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 2, m2Slots: 1, wifi: false, tag: '入门稳定' },
+      { id: 'mb-b550m-pro-vdh', brand: '微星', name: 'B550M PRO-VDH WIFI', price: 549, socket: 'AM4', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 1, wifi: true, tag: 'AM4 板U' },
+      { id: 'mb-b760m-bomber-d4', brand: '微星', name: 'PRO B760M BOMBER DDR4', price: 649, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 2, m2Slots: 1, wifi: false, tag: '性价比' },
+      { id: 'mb-b760m-a-d4', brand: '微星', name: 'PRO B760M-A WIFI DDR4', price: 849, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '大板扩展' },
+      { id: 'mb-tuf-b550-plus', brand: '华硕', name: 'TUF GAMING B550-PLUS WIFI II', price: 799, socket: 'AM4', ramType: 'DDR4', formFactor: 'ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: 'AM4 大板' },
       { id: 'mb-b650m-gaming-plus', brand: '微星', name: 'B650M GAMING PLUS WIFI', price: 999, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: 'AM5 入门' },
-      { id: 'mb-tuf-b760m-plus-d4', brand: '华硕', name: 'TUF GAMING B760M-PLUS WIFI D4', price: 1099, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '重炮手 D4' },
-      { id: 'mb-b760m-mortar-d5', brand: '微星', name: 'MAG B760M MORTAR WIFI II', price: 1299, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: '迫击炮' },
-      { id: 'mb-b650m-plus', brand: '华硕', name: 'TUF GAMING B650M-PLUS WIFI', price: 1299, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '重炮手' },
-      { id: 'mb-b860m-mortar', brand: '微星', name: 'MAG B860M MORTAR WIFI', price: 1499, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'B860 性价比' },
-      { id: 'mb-b850m-mortar', brand: '微星', name: 'MAG B850M MORTAR WIFI', price: 1499, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'B850 迫击炮' },
-      { id: 'mb-b760i-aorus', brand: '技嘉', name: 'B760I AORUS PRO', price: 1699, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 小板' },
-      { id: 'mb-b650i-edge', brand: '微星', name: 'MPG B650I EDGE WIFI', price: 1799, socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 甜品' },
-      { id: 'mb-b760-f', brand: '华硕', name: 'ROG STRIX B760-F GAMING WIFI', price: 1899, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'ROG 大板' },
-      { id: 'mb-b860-i', brand: '华硕', name: 'ROG STRIX B860-I GAMING WIFI', price: 1999, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 新平台' },
-      { id: 'mb-b650e-i', brand: '华硕', name: 'ROG STRIX B650E-I GAMING WIFI', price: 2199, socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 旗舰' },
-      { id: 'mb-z790-edge', brand: '微星', name: 'MPG Z790 EDGE WIFI', price: 2499, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'Z790 中高端' },
-      { id: 'mb-z890-a', brand: '华硕', name: 'ROG STRIX Z890-A GAMING WIFI', price: 3299, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'Z890 旗舰' },
-      { id: 'mb-x870e-carbon', brand: '微星', name: 'MPG X870E CARBON WIFI', price: 3899, socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: '旗舰 X870E' },
-      { id: 'mb-x870e-e', brand: '华硕', name: 'ROG STRIX X870E-E GAMING WIFI', price: 4299, socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'ROG 旗舰' }
+      { id: 'mb-tuf-b760m-plus-d4', brand: '华硕', name: 'TUF GAMING B760M-PLUS WIFI D4', price: 1149, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '重炮手 D4' },
+      { id: 'mb-b760m-mortar-d5', brand: '微星', name: 'MAG B760M MORTAR WIFI II', price: 1399, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: '迫击炮' },
+      { id: 'mb-b650m-plus', brand: '华硕', name: 'TUF GAMING B650M-PLUS WIFI', price: 1249, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '重炮手' },
+      { id: 'mb-b860m-mortar', brand: '微星', name: 'MAG B860M MORTAR WIFI', price: 1399, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'B860 性价比' },
+      { id: 'mb-b850m-mortar', brand: '微星', name: 'MAG B850M MORTAR WIFI', price: 1399, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'B850 迫击炮' },
+      { id: 'mb-b760i-aorus', brand: '技嘉', name: 'B760I AORUS PRO', price: 1599, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 小板' },
+      { id: 'mb-b650i-edge', brand: '微星', name: 'MPG B650I EDGE WIFI', price: 1699, socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 甜品' },
+      { id: 'mb-b760-f', brand: '华硕', name: 'ROG STRIX B760-F GAMING WIFI', price: 1799, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'ROG 大板' },
+      { id: 'mb-b860-i', brand: '华硕', name: 'ROG STRIX B860-I GAMING WIFI', price: 1899, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 新平台' },
+      { id: 'mb-b650e-i', brand: '华硕', name: 'ROG STRIX B650E-I GAMING WIFI', price: 2099, socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 旗舰' },
+      { id: 'mb-z790-edge', brand: '微星', name: 'MPG Z790 EDGE WIFI', price: 2299, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'Z790 中高端' },
+      { id: 'mb-z890-a', brand: '华硕', name: 'ROG STRIX Z890-A GAMING WIFI', price: 2999, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'Z890 旗舰' },
+      { id: 'mb-x870e-carbon', brand: '微星', name: 'MPG X870E CARBON WIFI', price: 3699, socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: '旗舰 X870E' },
+      { id: 'mb-x870e-e', brand: '华硕', name: 'ROG STRIX X870E-E GAMING WIFI', price: 3999, socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'ROG 旗舰' }
     ],
     ram: [
-      { id: 'ram-fury-16-d4', brand: '金士顿', name: 'FURY 野兽 16GB (8G×2) DDR4 3200', price: 329, type: 'DDR4', capacity: 16, speed: 3200, modules: 2, tag: '入门双通道' },
-      { id: 'ram-tiance-32-d4', brand: '光威', name: '天策 32GB (16G×2) DDR4 3600', price: 469, type: 'DDR4', capacity: 32, speed: 3600, modules: 2, tag: '大容量 DDR4' },
-      { id: 'ram-silver-16-d5', brand: '金百达', name: '银爵 16GB (8G×2) DDR5 6000', price: 399, type: 'DDR5', capacity: 16, speed: 6000, modules: 2, tag: 'DDR5 入门' },
-      { id: 'ram-fury-16-d5-single', brand: '金士顿', name: 'FURY 野兽 16GB (16G×1) DDR5 5600', price: 429, type: 'DDR5', capacity: 16, speed: 5600, modules: 1, tag: '单条可扩展' },
-      { id: 'ram-blade-32-d5', brand: '金百达', name: '星刃 32GB (16G×2) DDR5 6000 C30', price: 799, type: 'DDR5', capacity: 32, speed: 6000, modules: 2, tag: '甜点 32G' },
-      { id: 'ram-vengeance-32-d5', brand: '海盗船', name: '复仇者 32GB (16G×2) DDR5 6400', price: 899, type: 'DDR5', capacity: 32, speed: 6400, modules: 2, tag: '高频 32G' },
-      { id: 'ram-trident-d4-32', brand: '芝奇', name: '皇家戟 32GB (16G×2) DDR4 3600', price: 999, type: 'DDR4', capacity: 32, speed: 3600, modules: 2, tag: 'DDR4 颜值' },
-      { id: 'ram-trident-z5-32', brand: '芝奇', name: '幻锋戟 32GB (16G×2) DDR5 7200', price: 1199, type: 'DDR5', capacity: 32, speed: 7200, modules: 2, tag: '高频 7200' },
-      { id: 'ram-blade-48-d5', brand: '金百达', name: '刃 48GB (24G×2) DDR5 6400', price: 1299, type: 'DDR5', capacity: 48, speed: 6400, modules: 2, tag: '新潮 48G' },
-      { id: 'ram-crucial-64-d5', brand: '英睿达', name: 'Pro 64GB (32G×2) DDR5 5600', price: 1499, type: 'DDR5', capacity: 64, speed: 5600, modules: 2, tag: '大容量 64G' },
-      { id: 'ram-trident-64-d5', brand: '芝奇', name: '皇家戟 64GB (32G×2) DDR5 6000 C30', price: 1799, type: 'DDR5', capacity: 64, speed: 6000, modules: 2, tag: '旗舰 64G' },
-      { id: 'ram-corsair-96-d5', brand: '海盗船', name: '复仇者 96GB (48G×2) DDR5 6000', price: 2699, type: 'DDR5', capacity: 96, speed: 6000, modules: 2, tag: '海量 96G' }
+      { id: 'ram-fury-16-d4', brand: '金士顿', name: 'FURY 野兽 16GB (8G×2) DDR4 3200', price: 699, type: 'DDR4', capacity: 16, speed: 3200, modules: 2, tag: '入门双通道' },
+      { id: 'ram-tiance-32-d4', brand: '光威', name: '天策 32GB (16G×2) DDR4 3600', price: 1199, type: 'DDR4', capacity: 32, speed: 3600, modules: 2, tag: '大容量 DDR4' },
+      { id: 'ram-silver-16-d5', brand: '金百达', name: '银爵 16GB (8G×2) DDR5 6000', price: 1699, type: 'DDR5', capacity: 16, speed: 6000, modules: 2, tag: 'DDR5 入门' },
+      { id: 'ram-fury-16-d5-single', brand: '金士顿', name: 'FURY 野兽 16GB (16G×1) DDR5 5600', price: 1499, type: 'DDR5', capacity: 16, speed: 5600, modules: 1, tag: '单条可扩展' },
+      { id: 'ram-blade-32-d5', brand: '金百达', name: '星刃 32GB (16G×2) DDR5 6000 C30', price: 3399, type: 'DDR5', capacity: 32, speed: 6000, modules: 2, tag: '甜点 32G' },
+      { id: 'ram-vengeance-32-d5', brand: '海盗船', name: '复仇者 32GB (16G×2) DDR5 6400', price: 3599, type: 'DDR5', capacity: 32, speed: 6400, modules: 2, tag: '高频 32G' },
+      { id: 'ram-trident-d4-32', brand: '芝奇', name: '皇家戟 32GB (16G×2) DDR4 3600', price: 1499, type: 'DDR4', capacity: 32, speed: 3600, modules: 2, tag: 'DDR4 颜值' },
+      { id: 'ram-trident-z5-32', brand: '芝奇', name: '幻锋戟 32GB (16G×2) DDR5 7200', price: 3899, type: 'DDR5', capacity: 32, speed: 7200, modules: 2, tag: '高频 7200' },
+      { id: 'ram-blade-48-d5', brand: '金百达', name: '刃 48GB (24G×2) DDR5 6400', price: 4999, type: 'DDR5', capacity: 48, speed: 6400, modules: 2, tag: '新潮 48G' },
+      { id: 'ram-crucial-64-d5', brand: '英睿达', name: 'Pro 64GB (32G×2) DDR5 5600', price: 6499, type: 'DDR5', capacity: 64, speed: 5600, modules: 2, tag: '大容量 64G' },
+      { id: 'ram-trident-64-d5', brand: '芝奇', name: '皇家戟 64GB (32G×2) DDR5 6000 C30', price: 7499, type: 'DDR5', capacity: 64, speed: 6000, modules: 2, tag: '旗舰 64G' },
+      { id: 'ram-corsair-96-d5', brand: '海盗船', name: '复仇者 96GB (48G×2) DDR5 6000', price: 10999, type: 'DDR5', capacity: 96, speed: 6000, modules: 2, tag: '海量 96G' }
     ],
     gpu: [
       { id: 'gpu-igpu', brand: 'INTEGRATED', name: '使用 CPU 核显输出', price: 0, integrated: true, length: 0, tdp: 0, vram: '共享', game: 15, prod: 20, tag: '核显方案' },
-      { id: 'gpu-7600', brand: '蓝宝石', name: 'RX 7600 白金版 8G', price: 1799, length: 240, tdp: 165, vram: '8GB', game: 58, prod: 52, tag: '1080P 甜点' },
-      { id: 'gpu-b580', brand: '蓝戟', name: 'Arc B580 12G', price: 1999, length: 272, tdp: 190, vram: '12GB', game: 64, prod: 64, tag: '大显存性价比' },
-      { id: 'gpu-4060', brand: '华硕', name: 'DUAL RTX 4060 O8G', price: 2199, length: 227, tdp: 115, vram: '8GB', game: 62, prod: 60, tag: '低功耗甜点' },
-      { id: 'gpu-5060', brand: '微星', name: 'RTX 5060 万图师 8G', price: 2499, length: 245, tdp: 145, vram: '8GB', game: 68, prod: 64, tag: '新品 1080P' },
-      { id: 'gpu-4060ti', brand: '七彩虹', name: '战斧 RTX 4060 Ti 8G', price: 2999, length: 255, tdp: 160, vram: '8GB', game: 70, prod: 68, tag: '1080P 进阶' },
+      { id: 'gpu-7600', brand: '蓝宝石', name: 'RX 7600 白金版 8G', price: 2199, length: 240, tdp: 165, vram: '8GB', game: 58, prod: 52, tag: '1080P 甜点' },
+      { id: 'gpu-b580', brand: '蓝戟', name: 'Arc B580 12G', price: 3199, length: 272, tdp: 190, vram: '12GB', game: 64, prod: 64, tag: '大显存性价比' },
+      { id: 'gpu-4060', brand: '华硕', name: 'DUAL RTX 4060 O8G', price: 2299, length: 227, tdp: 115, vram: '8GB', game: 62, prod: 60, tag: '低功耗甜点' },
+      { id: 'gpu-5060', brand: '微星', name: 'RTX 5060 万图师 8G', price: 2899, length: 245, tdp: 145, vram: '8GB', game: 68, prod: 64, tag: '新品 1080P' },
+      { id: 'gpu-4060ti', brand: '七彩虹', name: '战斧 RTX 4060 Ti 8G', price: 3499, length: 255, tdp: 160, vram: '8GB', game: 70, prod: 68, tag: '1080P 进阶' },
       { id: 'gpu-7700xt', brand: '蓝宝石', name: 'RX 7700 XT 极地版 12G', price: 3299, length: 280, tdp: 245, vram: '12GB', game: 77, prod: 74, tag: '2K 入门' },
-      { id: 'gpu-7800xt', brand: '蓝宝石', name: 'RX 7800 XT 超白金 16G', price: 3999, length: 320, tdp: 263, vram: '16GB', game: 85, prod: 82, tag: '2K 大显存' },
-      { id: 'gpu-4070s', brand: '微星', name: 'RTX 4070 SUPER 万图师 12G', price: 4999, length: 242, tdp: 220, vram: '12GB', game: 86, prod: 84, tag: '2K 光追' },
-      { id: 'gpu-5070', brand: '微星', name: 'RTX 5070 万图师 12G', price: 4999, length: 242, tdp: 250, vram: '12GB', game: 89, prod: 88, tag: '新品 2K' },
-      { id: 'gpu-9070xt', brand: '蓝宝石', name: 'RX 9070 XT 超白金 16G', price: 5499, length: 325, tdp: 304, vram: '16GB', game: 93, prod: 90, tag: '新品 2K 旗舰' },
-      { id: 'gpu-4070tis', brand: '华硕', name: 'TUF RTX 4070 Ti SUPER 16G', price: 6499, length: 305, tdp: 285, vram: '16GB', game: 92, prod: 90, tag: '2K 高刷 / 4K 入门' },
-      { id: 'gpu-5070ti', brand: '微星', name: 'RTX 5070 Ti 万图师 16G', price: 6999, length: 300, tdp: 300, vram: '16GB', game: 96, prod: 94, tag: '4K 甜点' },
+      { id: 'gpu-7800xt', brand: '蓝宝石', name: 'RX 7800 XT 超白金 16G', price: 4099, length: 320, tdp: 263, vram: '16GB', game: 85, prod: 82, tag: '2K 大显存' },
+      { id: 'gpu-4070s', brand: '微星', name: 'RTX 4070 SUPER 万图师 12G', price: 5499, length: 242, tdp: 220, vram: '12GB', game: 86, prod: 84, tag: '2K 光追' },
+      { id: 'gpu-5070', brand: '微星', name: 'RTX 5070 万图师 12G', price: 6499, length: 242, tdp: 250, vram: '12GB', game: 89, prod: 88, tag: '新品 2K' },
+      { id: 'gpu-9070xt', brand: '蓝宝石', name: 'RX 9070 XT 超白金 16G', price: 7299, length: 325, tdp: 304, vram: '16GB', game: 93, prod: 90, tag: '新品 2K 旗舰' },
+      { id: 'gpu-4070tis', brand: '华硕', name: 'TUF RTX 4070 Ti SUPER 16G', price: 6999, length: 305, tdp: 285, vram: '16GB', game: 92, prod: 90, tag: '2K 高刷 / 4K 入门' },
+      { id: 'gpu-5070ti', brand: '微星', name: 'RTX 5070 Ti 万图师 16G', price: 8299, length: 300, tdp: 300, vram: '16GB', game: 96, prod: 94, tag: '4K 甜点' },
       { id: 'gpu-7900xtx', brand: '蓝宝石', name: 'RX 7900 XTX 超白金 24G', price: 6999, length: 320, tdp: 355, vram: '24GB', game: 94, prod: 90, tag: '大显存旗舰' },
-      { id: 'gpu-5080', brand: '微星', name: 'RTX 5080 魔龙 16G', price: 10999, length: 337, tdp: 360, vram: '16GB', game: 100, prod: 96, tag: '4K 旗舰' },
-      { id: 'gpu-5090', brand: '微星', name: 'RTX 5090 魔龙 32G', price: 21999, length: 348, tdp: 575, vram: '32GB', game: 100, prod: 100, tag: '核弹旗舰' }
+      { id: 'gpu-5080', brand: '微星', name: 'RTX 5080 魔龙 16G', price: 11999, length: 337, tdp: 360, vram: '16GB', game: 100, prod: 96, tag: '4K 旗舰' },
+      { id: 'gpu-5090', brand: '微星', name: 'RTX 5090 魔龙 32G', price: 29999, length: 348, tdp: 575, vram: '32GB', game: 100, prod: 100, tag: '核弹旗舰' }
     ],
     storage: [
-      { id: 'ssd-tiplus500', brand: '致态', name: 'TiPlus7100 500GB', price: 329, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '500GB', read: '7000MB/s', score: 82, tag: '系统盘够用' },
-      { id: 'hdd-barracuda-2t', brand: '希捷', name: '酷鱼 2TB 7200转', price: 399, kind: 'HDD', interface: 'SATA', capacity: '2TB', read: '7200RPM', score: 35, tag: '仓库盘' },
-      { id: 'ssd-exceria-g2-1t', brand: '铠侠', name: 'EXCERIA G2 1TB', price: 429, kind: 'NVMe', interface: 'PCIe 3.0', capacity: '1TB', read: '2100MB/s', score: 76, tag: '入门 1TB' },
-      { id: 'ssd-ti600-1t', brand: '致态', name: 'Ti600 1TB', price: 459, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7000MB/s', score: 88, tag: '低价 1TB' },
-      { id: 'ssd-sa510-1t', brand: '西部数据', name: '蓝盘 SA510 1TB', price: 499, kind: 'SATA', interface: 'SATA', capacity: '1TB', read: '560MB/s', score: 72, tag: 'SATA 盘' },
-      { id: 'ssd-tiplus1t', brand: '致态', name: 'TiPlus7100 1TB', price: 599, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7000MB/s', score: 90, tag: '甜点 1TB' },
-      { id: 'hdd-barracuda-4t', brand: '希捷', name: '酷鱼 4TB 5400转', price: 649, kind: 'HDD', interface: 'SATA', capacity: '4TB', read: '5400RPM', score: 40, tag: '大仓库盘' },
-      { id: 'ssd-sn850x-1t', brand: '西部数据', name: 'WD_BLACK SN850X 1TB', price: 799, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7300MB/s', score: 95, tag: '游戏 1TB' },
-      { id: 'ssd-sn850x-2t', brand: '西部数据', name: 'WD_BLACK SN850X 2TB', price: 1199, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '2TB', read: '7300MB/s', score: 97, tag: '游戏 2TB' },
-      { id: 'ssd-990pro-2t', brand: '三星', name: '990 PRO 2TB', price: 1599, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '2TB', read: '7450MB/s', score: 98, tag: '旗舰 2TB' },
-      { id: 'ssd-tipro9000-2t', brand: '致态', name: 'TiPro9000 2TB', price: 1999, kind: 'NVMe', interface: 'PCIe 5.0', capacity: '2TB', read: '14000MB/s', score: 100, tag: 'PCIe 5.0 国产旗舰' },
-      { id: 'ssd-9100pro-2t', brand: '三星', name: '9100 PRO 2TB', price: 2199, kind: 'NVMe', interface: 'PCIe 5.0', capacity: '2TB', read: '14800MB/s', score: 100, tag: 'PCIe 5.0 旗舰' },
-      { id: 'ssd-990pro-4t', brand: '三星', name: '990 PRO 4TB', price: 2899, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '4TB', read: '7450MB/s', score: 100, tag: '海量 4TB' }
+      { id: 'ssd-tiplus500', brand: '致态', name: 'TiPlus7100 500GB', price: 649, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '500GB', read: '7000MB/s', score: 82, tag: '系统盘够用' },
+      { id: 'hdd-barracuda-2t', brand: '希捷', name: '酷鱼 2TB 7200转', price: 579, kind: 'HDD', interface: 'SATA', capacity: '2TB', read: '7200RPM', score: 35, tag: '仓库盘' },
+      { id: 'ssd-exceria-g2-1t', brand: '铠侠', name: 'EXCERIA G2 1TB', price: 799, kind: 'NVMe', interface: 'PCIe 3.0', capacity: '1TB', read: '2100MB/s', score: 76, tag: '入门 1TB' },
+      { id: 'ssd-ti600-1t', brand: '致态', name: 'Ti600 1TB', price: 929, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7000MB/s', score: 88, tag: '低价 1TB' },
+      { id: 'ssd-sa510-1t', brand: '西部数据', name: '蓝盘 SA510 1TB', price: 769, kind: 'SATA', interface: 'SATA', capacity: '1TB', read: '560MB/s', score: 72, tag: 'SATA 盘' },
+      { id: 'ssd-tiplus1t', brand: '致态', name: 'TiPlus7100 1TB', price: 1099, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7000MB/s', score: 90, tag: '甜点 1TB' },
+      { id: 'hdd-barracuda-4t', brand: '希捷', name: '酷鱼 4TB 5400转', price: 999, kind: 'HDD', interface: 'SATA', capacity: '4TB', read: '5400RPM', score: 40, tag: '大仓库盘' },
+      { id: 'ssd-sn850x-1t', brand: '西部数据', name: 'WD_BLACK SN850X 1TB', price: 1499, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7300MB/s', score: 95, tag: '游戏 1TB' },
+      { id: 'ssd-sn850x-2t', brand: '西部数据', name: 'WD_BLACK SN850X 2TB', price: 2799, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '2TB', read: '7300MB/s', score: 97, tag: '游戏 2TB' },
+      { id: 'ssd-990pro-2t', brand: '三星', name: '990 PRO 2TB', price: 3199, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '2TB', read: '7450MB/s', score: 98, tag: '旗舰 2TB' },
+      { id: 'ssd-tipro9000-2t', brand: '致态', name: 'TiPro9000 2TB', price: 2699, kind: 'NVMe', interface: 'PCIe 5.0', capacity: '2TB', read: '14000MB/s', score: 100, tag: 'PCIe 5.0 国产旗舰' },
+      { id: 'ssd-9100pro-2t', brand: '三星', name: '9100 PRO 2TB', price: 2999, kind: 'NVMe', interface: 'PCIe 5.0', capacity: '2TB', read: '14800MB/s', score: 100, tag: 'PCIe 5.0 旗舰' },
+      { id: 'ssd-990pro-4t', brand: '三星', name: '990 PRO 4TB', price: 6199, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '4TB', read: '7450MB/s', score: 100, tag: '海量 4TB' }
     ],
     psu: [
-      { id: 'psu-wd500k', brand: '航嘉', name: 'WD500K 500W 铜牌', price: 269, watt: 500, efficiency: '铜牌', form: 'ATX', modular: '非模组', tag: '入门稳定' },
-      { id: 'psu-a550bn', brand: '微星', name: 'MAG A550BN 550W 铜牌', price: 299, watt: 550, efficiency: '铜牌', form: 'ATX', modular: '非模组', tag: '甜点够用' },
-      { id: 'psu-x7-750', brand: '长城', name: 'X7 750W 金牌全模', price: 499, watt: 750, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '性价比金牌' },
-      { id: 'psu-a650gl', brand: '微星', name: 'MAG A650GL 650W 金牌全模', price: 529, watt: 650, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '金牌全模' },
-      { id: 'psu-leadex-850', brand: '振华', name: 'LEADEX III 850W 金牌全模', price: 699, watt: 850, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '高规余量' },
-      { id: 'psu-tf750-sfx', brand: '长城', name: '猎金部落 TF750 750W SFX 金牌', price: 729, watt: 750, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 性价比' },
-      { id: 'psu-sgx-650', brand: '海韵', name: 'FOCUS SGX-650 650W SFX 金牌', price: 899, watt: 650, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 小电源' },
-      { id: 'psu-a1000g', brand: '微星', name: 'MPG A1000G 1000W 金牌全模', price: 999, watt: 1000, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '旗舰供电' },
-      { id: 'psu-v850-sfx', brand: '酷冷至尊', name: 'V850 SFX Gold 850W SFX 金牌', price: 1299, watt: 850, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 高功率' },
-      { id: 'psu-prime-1300', brand: '海韵', name: 'PRIME TX-1300 1300W 钛金全模', price: 2299, watt: 1300, efficiency: '钛金', form: 'ATX', modular: '全模组', tag: '顶配钛金' }
+      { id: 'psu-wd500k', brand: '航嘉', name: 'WD500K 500W 铜牌', price: 289, watt: 500, efficiency: '铜牌', form: 'ATX', modular: '非模组', tag: '入门稳定' },
+      { id: 'psu-a550bn', brand: '微星', name: 'MAG A550BN 550W 铜牌', price: 329, watt: 550, efficiency: '铜牌', form: 'ATX', modular: '非模组', tag: '甜点够用' },
+      { id: 'psu-x7-750', brand: '长城', name: 'X7 750W 金牌全模', price: 549, watt: 750, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '性价比金牌' },
+      { id: 'psu-a650gl', brand: '微星', name: 'MAG A650GL 650W 金牌全模', price: 579, watt: 650, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '金牌全模' },
+      { id: 'psu-leadex-850', brand: '振华', name: 'LEADEX III 850W 金牌全模', price: 759, watt: 850, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '高规余量' },
+      { id: 'psu-tf750-sfx', brand: '长城', name: '猎金部落 TF750 750W SFX 金牌', price: 799, watt: 750, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 性价比' },
+      { id: 'psu-sgx-650', brand: '海韵', name: 'FOCUS SGX-650 650W SFX 金牌', price: 949, watt: 650, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 小电源' },
+      { id: 'psu-a1000g', brand: '微星', name: 'MPG A1000G 1000W 金牌全模', price: 1099, watt: 1000, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '旗舰供电' },
+      { id: 'psu-v850-sfx', brand: '酷冷至尊', name: 'V850 SFX Gold 850W SFX 金牌', price: 1399, watt: 850, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 高功率' },
+      { id: 'psu-prime-1300', brand: '海韵', name: 'PRIME TX-1300 1300W 钛金全模', price: 2499, watt: 1300, efficiency: '钛金', form: 'ATX', modular: '全模组', tag: '顶配钛金' }
     ],
     pcCase: [
-      { id: 'case-m2', brand: '先马', name: '平头哥 M2', price: 129, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 320, maxCoolerHeight: 165, radiators: [240], psuSupport: ['ATX'], tag: '百元实用' },
-      { id: 'case-s920', brand: '航嘉', name: 'S920 暴风眼', price: 269, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 360, maxCoolerHeight: 165, radiators: [240, 360], psuSupport: ['ATX'], tag: '海景房入门' },
-      { id: 'case-d31', brand: '乔思伯', name: 'D31 标准版', price: 359, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 355, maxCoolerHeight: 165, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '桌面美学' },
-      { id: 'case-q300l', brand: '酷冷至尊', name: 'Q300L V2', price: 399, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 360, maxCoolerHeight: 159, radiators: [240, 280], psuSupport: ['ATX'], tag: 'Matx 百搭' },
-      { id: 'case-a4', brand: '乔思伯', name: 'A4 小钢炮', price: 399, formFactors: ['ITX'], maxGpuLength: 325, maxCoolerHeight: 60, radiators: [240], psuSupport: ['SFX'], tag: '10L ITX' },
-      { id: 'case-td500', brand: '酷冷至尊', name: 'TD500 Mesh V2', price: 499, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 410, maxCoolerHeight: 165, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '风道优秀' },
-      { id: 'case-tuf-gt302', brand: '华硕', name: 'TUF GAMING GT302 装备库', price: 699, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 407, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: 'TUF 风道' },
-      { id: 'case-5000d', brand: '海盗船', name: '5000D AIRFLOW', price: 899, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 420, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '中塔风道' },
-      { id: 'case-a4h2o', brand: '联力', name: 'A4-H2O', price: 899, formFactors: ['ITX'], maxGpuLength: 322, maxCoolerHeight: 55, radiators: [240], psuSupport: ['SFX'], tag: 'ITX 水冷' },
-      { id: 'case-o11d-evo', brand: '联力', name: '包豪斯 O11D EVO', price: 999, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 423, maxCoolerHeight: 167, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '旗舰海景房' },
-      { id: 'case-north', brand: '分形工艺', name: 'North 胡桃木中塔', price: 1299, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 355, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '胡桃木颜值' }
+      { id: 'case-m2', brand: '先马', name: '平头哥 M2', price: 149, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 320, maxCoolerHeight: 165, radiators: [240], psuSupport: ['ATX'], tag: '百元实用' },
+      { id: 'case-s920', brand: '航嘉', name: 'S920 暴风眼', price: 299, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 360, maxCoolerHeight: 165, radiators: [240, 360], psuSupport: ['ATX'], tag: '海景房入门' },
+      { id: 'case-d31', brand: '乔思伯', name: 'D31 标准版', price: 399, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 355, maxCoolerHeight: 165, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '桌面美学' },
+      { id: 'case-q300l', brand: '酷冷至尊', name: 'Q300L V2', price: 429, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 360, maxCoolerHeight: 159, radiators: [240, 280], psuSupport: ['ATX'], tag: 'Matx 百搭' },
+      { id: 'case-a4', brand: '乔思伯', name: 'A4 小钢炮', price: 449, formFactors: ['ITX'], maxGpuLength: 325, maxCoolerHeight: 60, radiators: [240], psuSupport: ['SFX'], tag: '10L ITX' },
+      { id: 'case-td500', brand: '酷冷至尊', name: 'TD500 Mesh V2', price: 549, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 410, maxCoolerHeight: 165, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '风道优秀' },
+      { id: 'case-tuf-gt302', brand: '华硕', name: 'TUF GAMING GT302 装备库', price: 749, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 407, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: 'TUF 风道' },
+      { id: 'case-5000d', brand: '海盗船', name: '5000D AIRFLOW', price: 949, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 420, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '中塔风道' },
+      { id: 'case-a4h2o', brand: '联力', name: 'A4-H2O', price: 949, formFactors: ['ITX'], maxGpuLength: 322, maxCoolerHeight: 55, radiators: [240], psuSupport: ['SFX'], tag: 'ITX 水冷' },
+      { id: 'case-o11d-evo', brand: '联力', name: '包豪斯 O11D EVO', price: 1099, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 423, maxCoolerHeight: 167, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '旗舰海景房' },
+      { id: 'case-north', brand: '分形工艺', name: 'North 胡桃木中塔', price: 1399, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 355, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '胡桃木颜值' }
     ],
     cooler: [
-      { id: 'cooler-ax120', brand: '利民', name: 'AX120 R SE 风冷', price: 89, type: 'air', height: 148, tdp: 180, tag: '百元神器' },
-      { id: 'cooler-pa120', brand: '利民', name: 'PA120 SE 风冷', price: 159, type: 'air', height: 155, tdp: 245, tag: '双塔甜点' },
-      { id: 'cooler-axp90', brand: '利民', name: 'AXP90-X47 下压风冷', price: 169, type: 'air', height: 47, tdp: 100, lowProfile: true, tag: 'ITX 专用' },
-      { id: 'cooler-axp120', brand: '利民', name: 'AXP120-X67 下压风冷', price: 189, type: 'air', height: 67, tdp: 140, lowProfile: true, tag: 'ITX 下压' },
-      { id: 'cooler-ae240', brand: '利民', name: 'AE240 水冷', price: 279, type: 'aio', radiator: 240, tdp: 250, tag: '240 水冷' },
-      { id: 'cooler-fc140', brand: '利民', name: 'FC140 风冷', price: 279, type: 'air', height: 158, tdp: 275, tag: '风冷旗舰' },
-      { id: 'cooler-ak620', brand: '九州风神', name: 'AK620 数显版', price: 359, type: 'air', height: 162, tdp: 260, tag: '颜值数显' },
-      { id: 'cooler-ls240', brand: '九州风神', name: '冰堡垒 240 水冷', price: 399, type: 'aio', radiator: 240, tdp: 250, tag: '240 水冷 ARGB' },
-      { id: 'cooler-prism-360', brand: '利民', name: '冰封棱镜 360 水冷', price: 499, type: 'aio', radiator: 360, tdp: 300, tag: '360 水冷' },
-      { id: 'cooler-b360', brand: '瓦尔基里', name: 'B360 水冷', price: 599, type: 'aio', radiator: 360, tdp: 300, tag: '性价比 360' },
-      { id: 'cooler-lt720', brand: '九州风神', name: 'LT720 360 水冷', price: 699, type: 'aio', radiator: 360, tdp: 300, tag: '高端 360' },
-      { id: 'cooler-nhd15', brand: '猫头鹰', name: 'NH-D15 chromax.black 风冷', price: 899, type: 'air', height: 165, tdp: 280, tag: '风冷之王' }
+      { id: 'cooler-ax120', brand: '利民', name: 'AX120 R SE 风冷', price: 99, type: 'air', height: 148, tdp: 180, tag: '百元神器' },
+      { id: 'cooler-pa120', brand: '利民', name: 'PA120 SE 风冷', price: 179, type: 'air', height: 155, tdp: 245, tag: '双塔甜点' },
+      { id: 'cooler-axp90', brand: '利民', name: 'AXP90-X47 下压风冷', price: 179, type: 'air', height: 47, tdp: 100, lowProfile: true, tag: 'ITX 专用' },
+      { id: 'cooler-axp120', brand: '利民', name: 'AXP120-X67 下压风冷', price: 199, type: 'air', height: 67, tdp: 140, lowProfile: true, tag: 'ITX 下压' },
+      { id: 'cooler-ae240', brand: '利民', name: 'AE240 水冷', price: 299, type: 'aio', radiator: 240, tdp: 250, tag: '240 水冷' },
+      { id: 'cooler-fc140', brand: '利民', name: 'FC140 风冷', price: 299, type: 'air', height: 158, tdp: 275, tag: '风冷旗舰' },
+      { id: 'cooler-ak620', brand: '九州风神', name: 'AK620 数显版', price: 379, type: 'air', height: 162, tdp: 260, tag: '颜值数显' },
+      { id: 'cooler-ls240', brand: '九州风神', name: '冰堡垒 240 水冷', price: 429, type: 'aio', radiator: 240, tdp: 250, tag: '240 水冷 ARGB' },
+      { id: 'cooler-prism-360', brand: '利民', name: '冰封棱镜 360 水冷', price: 529, type: 'aio', radiator: 360, tdp: 300, tag: '360 水冷' },
+      { id: 'cooler-b360', brand: '瓦尔基里', name: 'B360 水冷', price: 639, type: 'aio', radiator: 360, tdp: 300, tag: '性价比 360' },
+      { id: 'cooler-lt720', brand: '九州风神', name: 'LT720 360 水冷', price: 749, type: 'aio', radiator: 360, tdp: 300, tag: '高端 360' },
+      { id: 'cooler-nhd15', brand: '猫头鹰', name: 'NH-D15 chromax.black 风冷', price: 949, type: 'air', height: 165, tdp: 280, tag: '风冷之王' }
     ],
 
     /* ============================== 外设（均可选） ============================== */
     monitor: [
-      { id: 'mon-redmi-a27', brand: '红米', name: 'A27 27英寸', price: 499, size: 27, resolution: '1920×1080', refresh: 100, panel: 'IPS', demand: 40, tag: '入门办公' },
-      { id: 'mon-p24a2g', brand: '泰坦军团', name: 'P24A2G 24英寸', price: 599, size: 24, resolution: '1920×1080', refresh: 165, panel: 'IPS', demand: 55, tag: '电竞入门' },
-      { id: 'mon-q27g3s', brand: 'AOC', name: 'Q27G3S 27英寸', price: 1199, size: 27, resolution: '2560×1440', refresh: 180, panel: 'Fast IPS', demand: 76, tag: '2K 性价比' },
-      { id: 'mon-vg27aq3a', brand: '华硕', name: 'TUF VG27AQ3A 27英寸', price: 1499, size: 27, resolution: '2560×1440', refresh: 180, panel: 'Fast IPS', demand: 75, tag: '2K 高刷甜点' },
-      { id: 'mon-27gp850', brand: 'LG', name: '27GP850 27英寸', price: 1999, size: 27, resolution: '2560×1440', refresh: 165, panel: 'Nano IPS', demand: 75, tag: 'Nano IPS' },
-      { id: 'mon-u2724d', brand: '戴尔', name: 'U2724D 27英寸', price: 2799, size: 27, resolution: '2560×1440', refresh: 120, panel: 'IPS Black', demand: 68, tag: '办公设计' },
-      { id: 'mon-u2723qe', brand: '戴尔', name: 'U2723QE 27英寸', price: 3499, size: 27, resolution: '3840×2160', refresh: 60, panel: 'IPS Black', demand: 80, tag: '4K 设计办公' },
-      { id: 'mon-pg27ucdm', brand: '华硕', name: 'ROG PG27UCDM 27英寸', price: 6999, size: 27, resolution: '3840×2160', refresh: 240, panel: 'QD-OLED', demand: 100, tag: 'QD-OLED 旗舰' },
-      { id: 'mon-32gs95ue', brand: 'LG', name: '32GS95UE 32英寸', price: 8999, size: 32, resolution: '3840×2160', refresh: 240, panel: 'OLED', demand: 100, tag: '4K OLED 旗舰' },
-      { id: 'mon-g9', brand: '三星', name: '玄龙骑士 G9 49英寸', price: 8999, size: 49, resolution: '5120×1440', refresh: 240, panel: 'Mini-LED', demand: 95, tag: '超宽带鱼屏' }
+      { id: 'mon-redmi-a27', brand: '红米', name: 'A27 27英寸', price: 449, size: 27, resolution: '1920×1080', refresh: 100, panel: 'IPS', demand: 40, tag: '入门办公' },
+      { id: 'mon-p24a2g', brand: '泰坦军团', name: 'P24A2G 24英寸', price: 549, size: 24, resolution: '1920×1080', refresh: 165, panel: 'IPS', demand: 55, tag: '电竞入门' },
+      { id: 'mon-q27g3s', brand: 'AOC', name: 'Q27G3S 27英寸', price: 999, size: 27, resolution: '2560×1440', refresh: 180, panel: 'Fast IPS', demand: 76, tag: '2K 性价比' },
+      { id: 'mon-vg27aq3a', brand: '华硕', name: 'TUF VG27AQ3A 27英寸', price: 1299, size: 27, resolution: '2560×1440', refresh: 180, panel: 'Fast IPS', demand: 75, tag: '2K 高刷甜点' },
+      { id: 'mon-27gp850', brand: 'LG', name: '27GP850 27英寸', price: 1699, size: 27, resolution: '2560×1440', refresh: 165, panel: 'Nano IPS', demand: 75, tag: 'Nano IPS' },
+      { id: 'mon-u2724d', brand: '戴尔', name: 'U2724D 27英寸', price: 2499, size: 27, resolution: '2560×1440', refresh: 120, panel: 'IPS Black', demand: 68, tag: '办公设计' },
+      { id: 'mon-u2723qe', brand: '戴尔', name: 'U2723QE 27英寸', price: 3199, size: 27, resolution: '3840×2160', refresh: 60, panel: 'IPS Black', demand: 80, tag: '4K 设计办公' },
+      { id: 'mon-pg27ucdm', brand: '华硕', name: 'ROG PG27UCDM 27英寸', price: 5999, size: 27, resolution: '3840×2160', refresh: 240, panel: 'QD-OLED', demand: 100, tag: 'QD-OLED 旗舰' },
+      { id: 'mon-32gs95ue', brand: 'LG', name: '32GS95UE 32英寸', price: 7999, size: 32, resolution: '3840×2160', refresh: 240, panel: 'OLED', demand: 100, tag: '4K OLED 旗舰' },
+      { id: 'mon-g9', brand: '三星', name: '玄龙骑士 G9 49英寸', price: 7999, size: 49, resolution: '5120×1440', refresh: 240, panel: 'Mini-LED', demand: 95, tag: '超宽带鱼屏' }
     ],
     keyboard: [
       { id: 'kb-logi-k120', brand: '罗技', name: 'K120 有线键盘', price: 79, type: '薄膜', toggle: '静音薄膜', connection: '有线', tag: '办公耐用' },
       { id: 'kb-rapoo-v500pro', brand: '雷柏', name: 'V500PRO 机械键盘', price: 149, type: '机械', toggle: '青轴 / 红轴', connection: '有线', tag: '入门机械' },
-      { id: 'kb-logi-k380', brand: '罗技', name: 'K380 多设备键盘', price: 199, type: '薄膜', toggle: '圆形键帽', connection: '蓝牙', tag: '多设备办公' },
-      { id: 'kb-aula-f87', brand: '狼蛛', name: 'F87 机械键盘', price: 249, type: '机械', toggle: 'Gasket 结构', connection: '三模', tag: '客制化入门' },
-      { id: 'kb-rk-r75', brand: 'RK', name: 'R75 三模机械键盘', price: 299, type: '机械', toggle: 'Gasket 结构', connection: '三模', tag: '75% 三模' },
-      { id: 'kb-cherry-mx30s', brand: '樱桃', name: 'MX Board 3.0S 机械键盘', price: 499, type: '机械', toggle: 'CHERRY 原厂轴', connection: '有线', tag: '原厂轴' },
-      { id: 'kb-keychron-k8pro', brand: 'Keychron', name: 'K8 Pro 机械键盘', price: 799, type: '机械', toggle: 'QMK / VIA', connection: '三模', tag: 'Mac 友好' },
-      { id: 'kb-logi-g913tkl', brand: '罗技', name: 'G913 TKL 无线机械键盘', price: 1099, type: '机械', toggle: 'GL 矮轴', connection: 'LIGHTSPEED 无线', tag: '低延迟无线' }
+      { id: 'kb-logi-k380', brand: '罗技', name: 'K380 多设备键盘', price: 189, type: '薄膜', toggle: '圆形键帽', connection: '蓝牙', tag: '多设备办公' },
+      { id: 'kb-aula-f87', brand: '狼蛛', name: 'F87 机械键盘', price: 199, type: '机械', toggle: 'Gasket 结构', connection: '三模', tag: '客制化入门' },
+      { id: 'kb-rk-r75', brand: 'RK', name: 'R75 三模机械键盘', price: 249, type: '机械', toggle: 'Gasket 结构', connection: '三模', tag: '75% 三模' },
+      { id: 'kb-cherry-mx30s', brand: '樱桃', name: 'MX Board 3.0S 机械键盘', price: 399, type: '机械', toggle: 'CHERRY 原厂轴', connection: '有线', tag: '原厂轴' },
+      { id: 'kb-keychron-k8pro', brand: 'Keychron', name: 'K8 Pro 机械键盘', price: 699, type: '机械', toggle: 'QMK / VIA', connection: '三模', tag: 'Mac 友好' },
+      { id: 'kb-logi-g913tkl', brand: '罗技', name: 'G913 TKL 无线机械键盘', price: 999, type: '机械', toggle: 'GL 矮轴', connection: 'LIGHTSPEED 无线', tag: '低延迟无线' }
     ],
     mouse: [
       { id: 'ms-logi-m90', brand: '罗技', name: 'M90 有线鼠标', price: 39, connection: '有线', weight: '85g', dpi: '1000DPI', tag: '办公耐用' },
       { id: 'ms-logi-m185', brand: '罗技', name: 'M185 无线鼠标', price: 69, connection: '2.4G 无线', weight: '75g', dpi: '1000DPI', tag: '办公无线' },
-      { id: 'ms-razer-deathadder', brand: '雷蛇', name: '炼狱蝰蛇 标准版', price: 149, connection: '有线', weight: '96g', dpi: '6400DPI', tag: '入门游戏' },
-      { id: 'ms-logi-g304', brand: '罗技', name: 'G304 无线游戏鼠标', price: 199, connection: 'LIGHTSPEED 无线', weight: '99g', dpi: '12000DPI', tag: '无线小钢炮' },
-      { id: 'ms-rapoo-vt9pro', brand: '雷柏', name: 'VT9 PRO 双模游戏鼠标', price: 199, connection: '2.4G / 有线', weight: '68g', dpi: '26000DPI', tag: '国产轻量' },
-      { id: 'ms-razer-viper-v3x', brand: '雷蛇', name: '毒蝰 V3 X HyperSpeed', price: 399, connection: '2.4G 无线', weight: '55g', dpi: '18000DPI', tag: '轻量无线' },
-      { id: 'ms-logi-gpxs2', brand: '罗技', name: 'G Pro X SUPERLIGHT 2', price: 1099, connection: 'LIGHTSPEED 无线', weight: '60g', dpi: '32000DPI', tag: '职业之选' },
-      { id: 'ms-zowie-ec2cw', brand: '卓威', name: 'EC2-CW 无线鼠标', price: 1099, connection: '2.4G 无线', weight: '77g', dpi: '3200DPI', tag: 'CS 玩家钟爱' }
+      { id: 'ms-razer-deathadder', brand: '雷蛇', name: '炼狱蝰蛇 标准版', price: 129, connection: '有线', weight: '96g', dpi: '6400DPI', tag: '入门游戏' },
+      { id: 'ms-logi-g304', brand: '罗技', name: 'G304 无线游戏鼠标', price: 179, connection: 'LIGHTSPEED 无线', weight: '99g', dpi: '12000DPI', tag: '无线小钢炮' },
+      { id: 'ms-rapoo-vt9pro', brand: '雷柏', name: 'VT9 PRO 双模游戏鼠标', price: 179, connection: '2.4G / 有线', weight: '68g', dpi: '26000DPI', tag: '国产轻量' },
+      { id: 'ms-razer-viper-v3x', brand: '雷蛇', name: '毒蝰 V3 X HyperSpeed', price: 349, connection: '2.4G 无线', weight: '55g', dpi: '18000DPI', tag: '轻量无线' },
+      { id: 'ms-logi-gpxs2', brand: '罗技', name: 'G Pro X SUPERLIGHT 2', price: 999, connection: 'LIGHTSPEED 无线', weight: '60g', dpi: '32000DPI', tag: '职业之选' },
+      { id: 'ms-zowie-ec2cw', brand: '卓威', name: 'EC2-CW 无线鼠标', price: 999, connection: '2.4G 无线', weight: '77g', dpi: '3200DPI', tag: 'CS 玩家钟爱' }
     ],
     headset: [
-      { id: 'hs-hecate-g2', brand: '漫步者', name: 'HECATE G2 游戏耳机', price: 129, form: '头戴式', connection: '有线', mic: true, noise: '', tag: '入门游戏' },
-      { id: 'hs-razer-blackshark-v2x', brand: '雷蛇', name: '旋风黑鲨 V2 X', price: 299, form: '头戴式', connection: '有线', mic: true, noise: '', tag: '舒适佩戴' },
-      { id: 'hs-logi-g435', brand: '罗技', name: 'G435 无线游戏耳机', price: 449, form: '头戴式', connection: 'LIGHTSPEED 无线', mic: true, noise: '', tag: '轻量无线' },
-      { id: 'hs-hyperx-cloud3', brand: 'HyperX', name: '飓风3 Cloud III', price: 599, form: '头戴式', connection: '有线', mic: true, noise: '', tag: 'FPS 听声辨位' },
-      { id: 'hs-apple-airpods-pro2', brand: '苹果', name: 'AirPods Pro 2', price: 1899, form: '入耳式', connection: '蓝牙', mic: true, noise: '主动降噪', tag: '苹果生态' },
-      { id: 'hs-sony-xm5', brand: '索尼', name: 'WH-1000XM5', price: 2299, form: '头戴式', connection: '蓝牙', mic: true, noise: '主动降噪', tag: '降噪旗舰' }
+      { id: 'hs-hecate-g2', brand: '漫步者', name: 'HECATE G2 游戏耳机', price: 109, form: '头戴式', connection: '有线', mic: true, noise: '', tag: '入门游戏' },
+      { id: 'hs-razer-blackshark-v2x', brand: '雷蛇', name: '旋风黑鲨 V2 X', price: 249, form: '头戴式', connection: '有线', mic: true, noise: '', tag: '舒适佩戴' },
+      { id: 'hs-logi-g435', brand: '罗技', name: 'G435 无线游戏耳机', price: 399, form: '头戴式', connection: 'LIGHTSPEED 无线', mic: true, noise: '', tag: '轻量无线' },
+      { id: 'hs-hyperx-cloud3', brand: 'HyperX', name: '飓风3 Cloud III', price: 499, form: '头戴式', connection: '有线', mic: true, noise: '', tag: 'FPS 听声辨位' },
+      { id: 'hs-apple-airpods-pro2', brand: '苹果', name: 'AirPods Pro 2', price: 1699, form: '入耳式', connection: '蓝牙', mic: true, noise: '主动降噪', tag: '苹果生态' },
+      { id: 'hs-sony-xm5', brand: '索尼', name: 'WH-1000XM5', price: 1999, form: '头戴式', connection: '蓝牙', mic: true, noise: '主动降噪', tag: '降噪旗舰' }
     ],
     speaker: [
-      { id: 'sp-edifier-r12u', brand: '漫步者', name: 'R12U 桌面音箱', price: 99, channels: '2.0 声道', connection: '有线', power: '2×2.5W', tag: '桌面小音箱' },
-      { id: 'sp-edifier-r1080bt', brand: '漫步者', name: 'R1080BT 蓝牙音箱', price: 299, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×12W', tag: '桌面入门' },
-      { id: 'sp-edifier-r1700bt', brand: '漫步者', name: 'R1700BT+ 蓝牙音箱', price: 599, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×20W', tag: '经典 2.0' },
-      { id: 'sp-edifier-s880', brand: '漫步者', name: 'S880 桌面音箱', price: 899, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×32W', tag: '桌面高保真' },
-      { id: 'sp-logi-z623', brand: '罗技', name: 'Z623 2.1 音箱', price: 999, channels: '2.1 声道', connection: '有线', power: '总 200W', tag: '低音澎湃' }
+      { id: 'sp-edifier-r12u', brand: '漫步者', name: 'R12U 桌面音箱', price: 89, channels: '2.0 声道', connection: '有线', power: '2×2.5W', tag: '桌面小音箱' },
+      { id: 'sp-edifier-r1080bt', brand: '漫步者', name: 'R1080BT 蓝牙音箱', price: 279, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×12W', tag: '桌面入门' },
+      { id: 'sp-edifier-r1700bt', brand: '漫步者', name: 'R1700BT+ 蓝牙音箱', price: 549, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×20W', tag: '经典 2.0' },
+      { id: 'sp-edifier-s880', brand: '漫步者', name: 'S880 桌面音箱', price: 799, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×32W', tag: '桌面高保真' },
+      { id: 'sp-logi-z623', brand: '罗技', name: 'Z623 2.1 音箱', price: 899, channels: '2.1 声道', connection: '有线', power: '总 200W', tag: '低音澎湃' }
     ],
     webcam: [
-      { id: 'cam-logi-c270', brand: '罗技', name: 'C270 摄像头', price: 99, resolution: '720P', fps: '30fps', mic: true, tag: '入门网课' },
-      { id: 'cam-razer-kiyo-x', brand: '雷蛇', name: '清姬 X 摄像头', price: 299, resolution: '1080P', fps: '30fps', mic: true, tag: '入门直播' },
-      { id: 'cam-logi-c920', brand: '罗技', name: 'C920 PRO HD 摄像头', price: 399, resolution: '1080P', fps: '30fps', mic: true, tag: '会议直播' },
-      { id: 'cam-logi-brio', brand: '罗技', name: 'BRIO 4K 摄像头', price: 1299, resolution: '4K', fps: '30fps', mic: true, tag: '4K 旗舰' }
+      { id: 'cam-logi-c270', brand: '罗技', name: 'C270 摄像头', price: 89, resolution: '720P', fps: '30fps', mic: true, tag: '入门网课' },
+      { id: 'cam-razer-kiyo-x', brand: '雷蛇', name: '清姬 X 摄像头', price: 249, resolution: '1080P', fps: '30fps', mic: true, tag: '入门直播' },
+      { id: 'cam-logi-c920', brand: '罗技', name: 'C920 PRO HD 摄像头', price: 349, resolution: '1080P', fps: '30fps', mic: true, tag: '会议直播' },
+      { id: 'cam-logi-brio', brand: '罗技', name: 'BRIO 4K 摄像头', price: 1099, resolution: '4K', fps: '30fps', mic: true, tag: '4K 旗舰' }
     ]
   };
 
@@ -1141,63 +1141,63 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
   const BUILDS = [
     {
       id: 'office-lite', model: '轻羽 O1', name: '轻办公核显主机', badge: '入门', featured: true,
-      uses: ['office'], tags: ['value'], budget: 3000,
+      uses: ['office'], tags: ['value'], budget: 3500,
       headline: 'R5 5600G · 16G · 500G',
       blurb: '核显亮机，静音省电，办公网课和影音都够用。',
       parts: { cpu: 'cpu-5600g', motherboard: 'mb-b550m-pro-vdh', ram: 'ram-fury-16-d4', gpu: 'gpu-igpu', storage: 'ssd-tiplus500', psu: 'psu-wd500k', pcCase: 'case-m2', cooler: 'cooler-ax120' }
     },
     {
       id: 'office-pro', model: '轻羽 O2', name: '全能办公主机', badge: '办公进阶', featured: false,
-      uses: ['office', 'creative'], tags: ['value'], budget: 4000,
+      uses: ['office', 'creative'], tags: ['value'], budget: 5200,
       headline: 'i5-12400 · 32G · 1TB',
       blurb: '六核带核显，32GB 内存多开网页与文档不卡，适合行政、财务与网课。',
       parts: { cpu: 'cpu-12400', motherboard: 'mb-b760m-a-d4', ram: 'ram-tiance-32-d4', gpu: 'gpu-igpu', storage: 'ssd-tiplus1t', psu: 'psu-a550bn', pcCase: 'case-m2', cooler: 'cooler-ax120' }
     },
     {
       id: 'game-entry', model: '战斧 G1', name: '入门电竞主机', badge: '学生党', featured: false,
-      uses: ['game'], tags: ['value'], budget: 4800,
+      uses: ['game'], tags: ['value'], budget: 5600,
       headline: 'i3-12100F + RX 7600',
       blurb: '预算有限也能 1080P 流畅玩主流网游和 3A，后续可升级 CPU。',
       parts: { cpu: 'cpu-12100f', motherboard: 'mb-b760m-bomber-d4', ram: 'ram-fury-16-d4', gpu: 'gpu-7600', storage: 'ssd-tiplus500', psu: 'psu-a550bn', pcCase: 'case-m2', cooler: 'cooler-ax120' }
     },
     {
       id: 'game-sweet', model: '战斧 G2', name: '甜点游戏主机', badge: '甜点', featured: true,
-      uses: ['game'], tags: ['value'], budget: 6500,
+      uses: ['game'], tags: ['value'], budget: 8000,
       headline: 'R5 7500F + RTX 4060',
       blurb: '1080P 高画质通吃，AM5 平台后续还能升级 CPU 与显卡。',
       parts: { cpu: 'cpu-7500f', motherboard: 'mb-b650m-plus', ram: 'ram-silver-16-d5', gpu: 'gpu-4060', storage: 'ssd-tiplus1t', psu: 'psu-a550bn', pcCase: 'case-m2', cooler: 'cooler-ax120' }
     },
     {
       id: 'game-2k', model: '战斧 G3', name: '2K 高刷主机', badge: '进阶', featured: true,
-      uses: ['game', 'creative'], tags: [], budget: 11000,
+      uses: ['game', 'creative'], tags: [], budget: 15000,
       headline: 'i5-14600KF + RTX 4070 SUPER',
-      blurb: '2K 分辨率高刷游戏与视频剪辑兼顾，万元档均衡之选。',
+      blurb: '2K 分辨率高刷游戏与视频剪辑兼顾，中高端均衡之选。',
       parts: { cpu: 'cpu-14600kf', motherboard: 'mb-b760m-mortar-d5', ram: 'ram-blade-32-d5', gpu: 'gpu-4070s', storage: 'ssd-tiplus1t', psu: 'psu-leadex-850', pcCase: 'case-s920', cooler: 'cooler-pa120' }
     },
     {
       id: 'game-itx', model: '小钢炮 S1', name: 'ITX 迷你主机', badge: '小钢炮', featured: true,
-      uses: ['game'], tags: ['itx'], budget: 12000,
+      uses: ['game'], tags: ['itx'], budget: 15000,
       headline: 'R5 7500F + RTX 4070 SUPER · ITX',
       blurb: '约 10L 的小体积，放进书桌不占地，2K 游戏照样能打。',
       parts: { cpu: 'cpu-7500f', motherboard: 'mb-b650e-i', ram: 'ram-blade-32-d5', gpu: 'gpu-4070s', storage: 'ssd-tiplus1t', psu: 'psu-sgx-650', pcCase: 'case-a4', cooler: 'cooler-ae240' }
     },
     {
       id: 'creator', model: '创界 C1', name: '创作者工作站', badge: '生产力', featured: false,
-      uses: ['creative', 'ai'], tags: [], budget: 15500,
+      uses: ['creative', 'ai'], tags: [], budget: 20000,
       headline: 'Ultra 7 265K + RTX 4070 Ti SUPER',
       blurb: '20 核 CPU 加 16GB 显存，剪辑、三维渲染与本地 AI 绘图都从容。',
       parts: { cpu: 'cpu-265k', motherboard: 'mb-b860m-mortar', ram: 'ram-vengeance-32-d5', gpu: 'gpu-4070tis', storage: 'ssd-990pro-2t', psu: 'psu-leadex-850', pcCase: 'case-td500', cooler: 'cooler-prism-360' }
     },
     {
       id: 'game-flagship', model: '战斧 G9', name: '旗舰游戏主机', badge: '旗舰', featured: true,
-      uses: ['game', 'creative'], tags: [], budget: 25000,
+      uses: ['game', 'creative'], tags: [], budget: 30000,
       headline: 'R7 9800X3D + RTX 5080',
       blurb: '3D V-Cache 游戏神 U 配 RTX 5080，4K 高刷与光追全开。',
       parts: { cpu: 'cpu-9800x3d', motherboard: 'mb-x870e-carbon', ram: 'ram-vengeance-32-d5', gpu: 'gpu-5080', storage: 'ssd-990pro-2t', psu: 'psu-a1000g', pcCase: 'case-o11d-evo', cooler: 'cooler-prism-360' }
     },
     {
       id: 'ai-flagship', model: '算力 A1', name: 'AI 算力工作站', badge: 'AI 旗舰', featured: false,
-      uses: ['ai', 'creative'], tags: [], budget: 40000,
+      uses: ['ai', 'creative'], tags: [], budget: 55000,
       headline: 'R9 9950X + RTX 5090',
       blurb: '16 核 32 线程加 32GB 显存，本地大模型微调、8K 渲染一步到位。',
       parts: { cpu: 'cpu-9950x', motherboard: 'mb-x870e-carbon', ram: 'ram-trident-64-d5', gpu: 'gpu-5090', storage: 'ssd-990pro-2t', psu: 'psu-prime-1300', pcCase: 'case-o11d-evo', cooler: 'cooler-prism-360' }
@@ -1226,7 +1226,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
   const PARTS = Data.PARTS;
   const BUILDS = Data.BUILDS;
   const USE_CASES = Data.USE_CASES;
-  const DEFAULT_BUDGET = 6500;
+  const DEFAULT_BUDGET = 8000;
   const STORE_KEY = 'zhuangji-builder-v2';
 
   /* ------------------------------ 基础工具 ------------------------------ */
@@ -1860,7 +1860,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
 
   let fresh = false;
   let state = loadState();
-  const finder = { use: 'game', budget: 6500, itx: false, last: [], lastBudget: 0 };
+  const finder = { use: 'game', budget: 8000, itx: false, last: [], lastBudget: 0 };
   const picker = { cat: null, query: '', lastFocus: null };
   let toastTimer = null;
   let toastAction = null;
@@ -1950,7 +1950,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
     }
     const quick = $('#quick-budgets');
     if (quick) {
-      quick.innerHTML = [4000, 6000, 8000, 12000, 20000, 40000].map(function (b) {
+      quick.innerHTML = [4000, 6000, 8000, 15000, 30000, 55000].map(function (b) {
         return '<button type="button" class="quick-budget" data-budget="' + b + '">' + (b >= 10000 ? (b / 10000) + '万' : (b / 1000) + 'k') + '</button>';
       }).join('');
     }
@@ -2159,7 +2159,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
     }
     const perfNote = (scores.game == null || scores.prod == null) ? '<div class="perf-note">选齐 CPU、显卡（或核显）、内存和硬盘后生成估算。</div>' : '';
 
-    const totalNote = extra > 0 ? '主机 ' + fmt(host) + '<br>外设 ' + fmt(extra) : selectedCount + ' / ' + CORE_CATEGORIES.length + ' 件已选<br>示例参考价';
+    const totalNote = extra > 0 ? '主机 ' + fmt(host) + '<br>外设 ' + fmt(extra) : selectedCount + ' / ' + CORE_CATEGORIES.length + ' 件已选<br>2026-12 参考价';
     const budgetLabel = '我的预算' + (periphCount > 0 ? ' · 外设 ' + periphCount + ' 件' : '');
 
     box.innerHTML = '<div class="summary-inner" id="summary-card">'
@@ -2178,7 +2178,7 @@ footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--lin
       + '<button type="button" class="btn primary block" id="btn-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>复制配置清单</button>'
       + '<button type="button" class="btn block" id="btn-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></svg>下载 .txt 清单</button>'
       + '</div>'
-      + '<p class="fineprint">价格、图片、功耗与性能均为示例或估算，仅供装机搭配参考，请以实际市场行情与实测为准。</p>'
+      + '<p class="fineprint">价格为 2026-12 左右参考行情（示例，非实时报价），图片、功耗与性能为示意或估算，仅供装机搭配参考，请以实际市场行情与实测为准。</p>'
       + '</div>';
   }
 
