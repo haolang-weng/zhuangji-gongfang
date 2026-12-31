@@ -23,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
-from jd_mobile import fetch_with_retries  # noqa: E402
+from jd_mobile import RETRYABLE_ERRORS, fetch_with_retries  # noqa: E402
 from publish import (  # noqa: E402
     SOURCE_ID,
     SOURCE_LABEL,
@@ -137,6 +137,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--delay", type=float, default=1.0, help="每个 SKU 之间的等待秒数")
     parser.add_argument("--timeout", type=int, default=30, help="单个请求超时秒数")
     parser.add_argument("--attempts", type=int, default=4, help="单 SKU 最多低频尝试次数（含首次，2–4）")
+    parser.add_argument("--second-pass-cooldown", type=float, default=60.0, help="第二轮重试前冷却秒数；设为负值可关闭第二轮")
+    parser.add_argument("--second-pass-attempts", type=int, default=4, help="第二轮单 SKU 最多尝试次数")
     parser.add_argument("--now", default=None, help="测试用固定时间（ISO 8601）")
     parser.add_argument("--no-write", action="store_true", help="只抓取与校验，不写数据文件（排障用）")
     args = parser.parse_args(argv)
@@ -194,6 +196,42 @@ def main(argv: list[str] | None = None) -> int:
         )
         if idx < len(tracked) and args.delay > 0:
             time.sleep(args.delay)
+
+    # Second pass: after a longer cooldown, retry only transient failures.
+    # Persistent risk-control pages remain failures; no captcha bypass or
+    # proxy rotation is attempted.
+    if args.second_pass_cooldown >= 0 and args.second_pass_attempts > 0:
+        retry_items = [
+            it for it in tracked
+            if not (observations.get(it["id"]) or {}).get("ok")
+            and (observations.get(it["id"]) or {}).get("error") in RETRYABLE_ERRORS
+        ]
+        if retry_items:
+            print(
+                f"Second pass: {len(retry_items)} transient failures; cooling down {args.second_pass_cooldown:g}s...",
+                flush=True,
+            )
+            if args.second_pass_cooldown > 0:
+                time.sleep(args.second_pass_cooldown)
+            for idx, item in enumerate(retry_items, 1):
+                iid = item["id"]
+                sku = str(item["jd_sku"])
+                before = (observations.get(iid) or {}).get("error")
+                fetched = fetch_with_retries(
+                    sku,
+                    attempts=args.second_pass_attempts,
+                    timeout=args.timeout,
+                    cooldown=2.6,
+                )
+                observations[iid] = observation_from_fetch(sku, fetched)
+                mark = "OK" if fetched.get("ok") else "FAIL:" + str(fetched.get("error"))
+                print(
+                    f"[retry {idx:02d}/{len(retry_items):02d}] {iid} ({sku}) {mark} "
+                    f"price={fetched.get('price')} attempts={fetched.get('attempts', 1)} (was {before})",
+                    flush=True,
+                )
+                if idx < len(retry_items) and args.delay > 0:
+                    time.sleep(args.delay)
 
     prices, diff, report, changes = apply_run(catalog, existing_prices, observations, now)
 
