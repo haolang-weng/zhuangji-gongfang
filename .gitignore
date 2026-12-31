@@ -1,0 +1,5 @@
+.DS_Store
+*.tmp
+price-monitor/logs/
+price-monitor/__pycache__/
+price-monitor/tests/__pycache__/

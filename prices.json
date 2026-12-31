@@ -1,0 +1,958 @@
+{
+  "schema_version": 1,
+  "source": "jd-mobile-public",
+  "source_label": "京东商品页公开展示价（不含优惠券、PLUS、地区补贴）",
+  "currency": "CNY",
+  "generated_at": "2026-12-31T23:35:00+08:00",
+  "updated_at": "2026-12-31T23:35:00+08:00",
+  "last_checked_at": null,
+  "prices": {
+    "cpu-12100f": {
+      "price": 449,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-13100f": {
+      "price": 529,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-12400f": {
+      "price": 949,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-5600": {
+      "price": 549,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-5600g": {
+      "price": 749,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-12400": {
+      "price": 1099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-5700x": {
+      "price": 699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-7500f": {
+      "price": 799,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-13400f": {
+      "price": 989,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-12600kf": {
+      "price": 1099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-7600": {
+      "price": 1099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-7700": {
+      "price": 1399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-13600kf": {
+      "price": 1499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-14600kf": {
+      "price": 1619,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-245k": {
+      "price": 1599,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-9700x": {
+      "price": 1999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-265k": {
+      "price": 1899,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-7800x3d": {
+      "price": 1999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-14700kf": {
+      "price": 2299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-9900x": {
+      "price": 2699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-9800x3d": {
+      "price": 3299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-14900k": {
+      "price": 3899,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-285k": {
+      "price": 3699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-9950x": {
+      "price": 3899,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "cpu-9950x3d": {
+      "price": 6199,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-igpu": {
+      "price": 0,
+      "source": "none",
+      "status": "not_tracked",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-7600": {
+      "price": 2199,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-b580": {
+      "price": 3199,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-4060": {
+      "price": 2299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-5060": {
+      "price": 2899,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-4060ti": {
+      "price": 3499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-7700xt": {
+      "price": 3299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-7800xt": {
+      "price": 4099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-4070s": {
+      "price": 5499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-5070": {
+      "price": 6499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-9070xt": {
+      "price": 7299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-4070tis": {
+      "price": 6999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-5070ti": {
+      "price": 8299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-7900xtx": {
+      "price": 6999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-5080": {
+      "price": 11999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "gpu-5090": {
+      "price": 29999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-h610m-k-d4": {
+      "price": 549,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b550m-pro-vdh": {
+      "price": 549,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b760m-bomber-d4": {
+      "price": 649,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b760m-a-d4": {
+      "price": 849,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-tuf-b550-plus": {
+      "price": 799,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b650m-gaming-plus": {
+      "price": 999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-tuf-b760m-plus-d4": {
+      "price": 1149,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b760m-mortar-d5": {
+      "price": 1399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b650m-plus": {
+      "price": 1249,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b860m-mortar": {
+      "price": 1399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b850m-mortar": {
+      "price": 1399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b760i-aorus": {
+      "price": 1599,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b650i-edge": {
+      "price": 1699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b760-f": {
+      "price": 1799,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b860-i": {
+      "price": 1899,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-b650e-i": {
+      "price": 2099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-z790-edge": {
+      "price": 2299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-z890-a": {
+      "price": 2999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-x870e-carbon": {
+      "price": 3699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "mb-x870e-e": {
+      "price": 3999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-fury-16-d4": {
+      "price": 699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-tiance-32-d4": {
+      "price": 1199,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-silver-16-d5": {
+      "price": 1699,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-fury-16-d5-single": {
+      "price": 1499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-blade-32-d5": {
+      "price": 3399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-vengeance-32-d5": {
+      "price": 3599,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-trident-d4-32": {
+      "price": 1499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-trident-z5-32": {
+      "price": 3899,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-blade-48-d5": {
+      "price": 4999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-crucial-64-d5": {
+      "price": 6499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-trident-64-d5": {
+      "price": 7499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "ram-corsair-96-d5": {
+      "price": 10999,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-wd500k": {
+      "price": 289,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-a550bn": {
+      "price": 329,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-x7-750": {
+      "price": 549,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-a650gl": {
+      "price": 579,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-leadex-850": {
+      "price": 759,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-tf750-sfx": {
+      "price": 799,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-sgx-650": {
+      "price": 949,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-a1000g": {
+      "price": 1099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-v850-sfx": {
+      "price": 1399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "psu-prime-1300": {
+      "price": 2499,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-m2": {
+      "price": 149,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-s920": {
+      "price": 299,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-d31": {
+      "price": 399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-q300l": {
+      "price": 429,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-a4": {
+      "price": 449,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-td500": {
+      "price": 549,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-tuf-gt302": {
+      "price": 749,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-5000d": {
+      "price": 949,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-a4h2o": {
+      "price": 949,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-o11d-evo": {
+      "price": 1099,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    },
+    "case-north": {
+      "price": 1399,
+      "source": "reference",
+      "status": "reference",
+      "observed_at": null,
+      "checked_at": null,
+      "previous_price": null,
+      "change_pct": null,
+      "last_error": null
+    }
+  },
+  "total_entries": 94,
+  "tracked_entries": 93,
+  "mapped_entries": 83,
+  "live_entries": 0,
+  "failed_entries": 0,
+  "pending_review_entries": 0,
+  "unmapped_entries": 10
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "report_time": "2026-12-31T23:35:00+08:00",
+  "source": "jd-mobile-public",
+  "source_label": "京东商品页公开展示价（不含优惠券、PLUS、地区补贴）",
+  "summary": {
+    "tracked": 93,
+    "attempted": 0,
+    "success": 0,
+    "changed": 0,
+    "initial": 0,
+    "updated": 0,
+    "unchanged": 0,
+    "pending_review": 0,
+    "failed": 0,
+    "unmapped": 10
+  },
+  "items": []
+}

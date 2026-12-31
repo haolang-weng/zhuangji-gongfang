@@ -1,0 +1,202 @@
+[
+  {
+    "id": "cpu-12100f",
+    "jd_sku": "100032290852",
+    "source_url": "https://item.jd.com/100032290852.html",
+    "title": "英特尔(Intel) i3-12100F 酷睿12代 处理器 4核8线程 单核睿频至高可达4.3Ghz 台式机CPU",
+    "confidence": "medium",
+    "notes": "英特尔京东自营旗舰店，单型号；页面当前显示已下架，价格监控可能取不到价，建议复核。标题未明示盒装/散片。"
+  },
+  {
+    "id": "cpu-13100f",
+    "jd_sku": "100049450179",
+    "source_url": "https://item.jd.com/100049450179.html",
+    "title": "英特尔(Intel) i3-13100F 酷睿13代 处理器 4核8线程 睿频至高可达4.5Ghz 12M三级缓存 台式机CPU",
+    "confidence": "medium",
+    "notes": "英特尔京东自营旗舰店，单型号；页面当前显示已下架，价格监控可能取不到价，建议复核。标题未明示盒装/散片。"
+  },
+  {
+    "id": "cpu-12400f",
+    "jd_sku": "100031035610",
+    "source_url": "https://item.jd.com/100031035610.html",
+    "title": "英特尔（Intel）酷睿12代 i5处理器12400F 6核12线程 台式机CPU 畅玩三角洲/无畏契约/影之刃零",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号，在售；标题未明示盒装/散片。"
+  },
+  {
+    "id": "cpu-5600",
+    "jd_sku": "100035814972",
+    "source_url": "https://item.jd.com/100035814972.html",
+    "title": "AMD锐龙5 5600处理器(r5)7nm 6核12线程 加速频率至高4.4GHz AM4盒装CPU 畅玩无畏契约/CSGO/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-5600g",
+    "jd_sku": "100013109373",
+    "source_url": "https://item.jd.com/100013109373.html",
+    "title": "AMD 锐龙5 5600G处理器(r5)7nm 搭载Radeon Graphics 6核12线程 3.9GHz 65W AM4接口 盒装CPU",
+    "confidence": "medium",
+    "notes": "AMD京东自营旗舰店，单型号盒装；页面当前显示已下架，价格监控可能取不到价，建议复核。"
+  },
+  {
+    "id": "cpu-12400",
+    "jd_sku": "100017260863",
+    "source_url": "https://item.jd.com/100017260863.html",
+    "title": "英特尔(Intel) i5-12400 12代 酷睿 处理器 6核12线程单核睿频至高可达4.4Ghz 18M三级缓存增强核显 盒装CPU",
+    "confidence": "medium",
+    "notes": "英特尔京东自营旗舰店，单型号盒装；页面当前显示已下架，价格监控可能取不到价，建议复核。"
+  },
+  {
+    "id": "cpu-5700x",
+    "jd_sku": "100020455567",
+    "source_url": "https://item.jd.com/100020455567.html",
+    "title": "AMD 锐龙7 5700X处理器(r7) 8核16线程 加速频率至高4.6GHz 65W AM4接口 盒装CPU",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-7500f",
+    "jd_sku": "100059227024",
+    "source_url": "https://item.jd.com/100059227024.html",
+    "title": "AMD锐龙5 7500F处理器(r5)5nm 6核12线程 加速频率至高5GHz AM5盒装CPU 畅玩打瓦/三角洲/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-13400f",
+    "jd_sku": "100049450275",
+    "source_url": "https://item.jd.com/100049450275.html",
+    "title": "英特尔（Intel）酷睿13代 i5处理器13400F 10核16线程 睿频至高可达4.6Ghz 20M三级缓存 台式机CPU",
+    "confidence": "medium",
+    "notes": "英特尔京东自营旗舰店，单型号；页面当前显示已下架，价格监控可能取不到价，建议复核。标题未明示盒装/散片。"
+  },
+  {
+    "id": "cpu-12600kf",
+    "jd_sku": "100026951642",
+    "source_url": "https://item.jd.com/100026951642.html",
+    "title": "英特尔（Intel）酷睿12代 i5处理器12600KF 10核16线程 20M三级缓存 盒装CPU 畅玩三角洲/无畏契约/影之刃零",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-7600",
+    "jd_sku": "100051589597",
+    "source_url": "https://item.jd.com/100051589597.html",
+    "title": "AMD 锐龙5 7600智酷版处理器(r5) 6核12线程 加速频率至高5.1GHz 65W AM5接口 盒装CPU",
+    "confidence": "medium",
+    "notes": "AMD京东自营旗舰店，单型号盒装；页面当前显示已下架，价格监控可能取不到价，建议复核。"
+  },
+  {
+    "id": "cpu-7700",
+    "jd_sku": "100051129211",
+    "source_url": "https://item.jd.com/100051129211.html",
+    "title": "AMD 锐龙7 7700智酷版处理器(r7) 8核16线程 加速频率至高5.3GHz 65W AM5接口 盒装CPU",
+    "confidence": "medium",
+    "notes": "AMD京东自营旗舰店，单型号盒装；页面当前显示已下架；第三方在售单型号散片 10063914228583 可备选。"
+  },
+  {
+    "id": "cpu-13600kf",
+    "jd_sku": "100040185503",
+    "source_url": "https://item.jd.com/100040185503.html",
+    "title": "英特尔（Intel）i5-13600KF 酷睿13代 14核20线程 五年质保 台式机CPU 畅玩三角洲/无畏契约/影之刃零",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号，在售；标题未明示盒装/散片。"
+  },
+  {
+    "id": "cpu-14600kf",
+    "jd_sku": "100069427196",
+    "source_url": "https://item.jd.com/100069427196.html",
+    "title": "英特尔（Intel）酷睿14代 i5处理器14600KF 14核20线程 24M三级缓存 盒装台式机CPU 畅玩三角洲/无畏契约/影之刃零",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-245k",
+    "jd_sku": "100145512964",
+    "source_url": "https://item.jd.com/100145512964.html",
+    "title": "英特尔（Intel）酷睿 Ultra 5处理器245K CPU 盒装 台式机 14核14线程 睿频至高可达5.2Ghz 畅玩三角洲行动",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-9700x",
+    "jd_sku": "100109234839",
+    "source_url": "https://item.jd.com/100109234839.html",
+    "title": "AMD锐龙 7 9700X 处理器(R7) 4nm 8核16线程 加速频率至高5.5GHz 盒装CPU 畅玩打瓦/三角洲/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-265k",
+    "jd_sku": "100120799071",
+    "source_url": "https://item.jd.com/100120799071.html",
+    "title": "英特尔（Intel）酷睿 Ultra 7处理器265K 台式机 20核20线程 盒装CPU 畅玩三角洲/无畏契约/影之刃零",
+    "confidence": "medium",
+    "notes": "英特尔京东自营旗舰店，单型号盒装；页面当前显示已下架，价格监控可能取不到价，建议复核。"
+  },
+  {
+    "id": "cpu-7800x3d",
+    "jd_sku": "100046394400",
+    "source_url": "https://item.jd.com/100046394400.html",
+    "title": "AMD锐龙7 7800X3D游戏处理器8核16线程104MB游戏缓存 加速频率至高5GHz盒装CPU 打瓦/三角洲/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-14700kf",
+    "jd_sku": "100070072259",
+    "source_url": "https://item.jd.com/100070072259.html",
+    "title": "英特尔（Intel）酷睿14代 i7处理器14700KF 20核28线程 五年质保 盒装台式机CPU",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-9900x",
+    "jd_sku": "100110580201",
+    "source_url": "https://item.jd.com/100110580201.html",
+    "title": "AMD锐龙 9 9900X处理器(R9) 4nm 12核24线程 加速频率至高5.6GHz 盒装CPU 畅玩打瓦/三角洲/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-9800x3d",
+    "jd_sku": "100147630258",
+    "source_url": "https://item.jd.com/100147630258.html",
+    "title": "AMD锐龙 7 9800X3D 游戏处理器 8核16线程104MB游戏缓存加速频率至高5.2GHz盒装CPU畅玩三角洲 千帧电竞",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-14900k",
+    "jd_sku": "100070072275",
+    "source_url": "https://item.jd.com/100070072275.html",
+    "title": "英特尔（Intel）酷睿14代 i9处理器14900K 24核32线程 五年质保 盒装台式机CPU 游戏电竞剪辑",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-285k",
+    "jd_sku": "100145512952",
+    "source_url": "https://item.jd.com/100145512952.html",
+    "title": "英特尔（Intel）酷睿 Ultra 9处理器285K 台式机 24核24线程 盒装CPU 游戏电竞视频剪辑 畅玩三角洲行动",
+    "confidence": "high",
+    "notes": "英特尔京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-9950x",
+    "jd_sku": "100110580223",
+    "source_url": "https://item.jd.com/100110580223.html",
+    "title": "AMD锐龙 9 9950X处理器(R9) 4nm 16核32线程 加速频率至高5.7GHz 盒装CPU 畅玩打瓦/三角洲/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  },
+  {
+    "id": "cpu-9950x3d",
+    "jd_sku": "100149071725",
+    "source_url": "https://item.jd.com/100149071725.html",
+    "title": "AMD锐龙9 9950X3D处理器16核32线程144MB缓存至高5.7GHz盒装CPU生产力 千帧电竞打瓦/三角洲/影之刃零",
+    "confidence": "high",
+    "notes": "AMD京东自营旗舰店，单型号盒装，在售。"
+  }
+]

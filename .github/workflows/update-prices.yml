@@ -1,0 +1,59 @@
+name: 每日价格更新
+
+on:
+  schedule:
+    # 19:30 UTC = 次日 03:30 北京时间（国内低谷时段，避开白天 API/站点高峰）
+    - cron: '30 19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-price-update
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Collect public JD prices and validate
+        id: collect
+        continue-on-error: true
+        run: python3 price-monitor/collect.py --delay 1.2 --timeout 30 --retries 2
+
+      - name: Upload run logs and report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: price-monitor-${{ github.run_id }}
+          path: |
+            price-monitor/logs/
+            price-report.json
+          retention-days: 30
+          if-no-files-found: ignore
+
+      - name: Commit price data only (no site rebuild)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prices.json price-diff.json price-report.json price-history 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No price file changes to commit"
+          else
+            git commit -m "chore(price): 每日价格核对（仅差异数据）"
+            git push
+          fi
+
+      - name: Fail workflow when collection health is low
+        if: steps.collect.outcome == 'failure'
+        run: |
+          echo "::error::价格采集健康度低于阈值，请查看 price-report.json 和运行日志附件"
+          exit 1
