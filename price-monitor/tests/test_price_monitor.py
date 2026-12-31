@@ -10,12 +10,14 @@ import copy
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from jd_mobile import compact, extract_price, extract_title, parse_item_page  # noqa: E402
+import jd_mobile  # noqa: E402
+from jd_mobile import compact, extract_price, extract_title, fetch_with_retries, parse_item_page  # noqa: E402
 from publish import apply_run, empty_diff, initial_prices  # noqa: E402
 from validate import (  # noqa: E402
     evaluate,
@@ -117,6 +119,49 @@ class JDMobileParsingTests(unittest.TestCase):
 
     def test_compact_strips_separators(self):
         self.assertEqual(compact("Intel i5-12400F（盒装）"), "inteli512400f盒装")
+
+
+def fake_fetch(error_sequence):
+    """Build a stub that returns errors until the sequence is exhausted."""
+    calls = []
+    def _fake(sku, timeout=30, user_agent=None):
+        calls.append(user_agent)
+        if len(calls) <= len(error_sequence):
+            err = error_sequence[len(calls) - 1]
+            if err:
+                return {"ok": False, "error": err, "http_status": 200, "final_url": "", "title": "京东验证", "price": None, "detail": err}
+        return {"ok": True, "error": None, "http_status": 200, "final_url": "https://item.m.jd.com/product/" + sku + ".html", "title": "测试商品", "price": 99.0, "detail": ""}
+    return _fake, calls
+
+
+class FetchRetryTests(unittest.TestCase):
+    def test_rotates_ua_and_stops_on_success(self):
+        fake, calls = fake_fetch(["blocked", "blocked"])
+        with patch.object(jd_mobile, "fetch_jd_item", side_effect=fake), patch.object(jd_mobile.time, "sleep") as sleeper:
+            res = fetch_with_retries("100000000001", attempts=4, cooldown=0)
+        self.assertTrue(res["ok"])
+        self.assertEqual(res["attempts"], 3)
+        self.assertEqual(len(calls), 3)
+        self.assertNotEqual(calls[0], calls[1])
+        self.assertEqual(sleeper.call_count, 2)
+        self.assertEqual(res["attempt_log"], ["safari:blocked", "android:blocked"])
+
+    def test_persistent_blocked_stops_at_max_attempts(self):
+        fake, calls = fake_fetch(["blocked", "blocked", "blocked", "blocked", "blocked"])
+        with patch.object(jd_mobile, "fetch_jd_item", side_effect=fake), patch.object(jd_mobile.time, "sleep"):
+            res = fetch_with_retries("100000000001", attempts=4, cooldown=0)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["attempts"], 4)
+        self.assertEqual(len(calls), 4)
+
+    def test_non_retryable_error_does_not_retry(self):
+        fake, calls = fake_fetch(["invalid_sku"])
+        with patch.object(jd_mobile, "fetch_jd_item", side_effect=fake), patch.object(jd_mobile.time, "sleep") as sleeper:
+            res = fetch_with_retries("abc", attempts=4, cooldown=0)
+        self.assertFalse(res["ok"])
+        self.assertEqual(res["error"], "invalid_sku")
+        self.assertEqual(len(calls), 1)
+        sleeper.assert_not_called()
 
 
 class ThresholdTests(unittest.TestCase):
