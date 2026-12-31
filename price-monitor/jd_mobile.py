@@ -24,6 +24,25 @@ MOBILE_UA = (
     "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 "
     "Mobile/15E148 Safari/604.1"
 )
+ANDROID_UA = (
+    "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 "
+    "(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
+)
+WECHAT_UA = (
+    "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
+    "AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 "
+    "MicroMessenger/8.0.50(0x18003237) NetType/WIFI Language/zh_CN"
+)
+USER_AGENTS = (
+    ("safari", MOBILE_UA),
+    ("android", ANDROID_UA),
+    ("wechat", WECHAT_UA),
+    ("safari", MOBILE_UA),
+)
+RETRYABLE_ERRORS = {
+    "network_error", "blocked", "price_missing", "title_missing",
+    "http_403", "http_429", "http_500", "http_502", "http_503", "http_504",
+}
 DEFAULT_TIMEOUT = 30
 MAX_BYTES = 3 * 1024 * 1024
 
@@ -150,7 +169,7 @@ def parse_item_page(page_html: str, final_url: str = "", http_status: int | None
     return result
 
 
-def fetch_jd_item(sku: str, timeout: int = DEFAULT_TIMEOUT) -> dict[str, Any]:
+def fetch_jd_item(sku: str, timeout: int = DEFAULT_TIMEOUT, user_agent: str | None = None) -> dict[str, Any]:
     """Fetch a JD mobile product page once and return parsed information."""
     sku = str(sku or "").strip()
     if not re.fullmatch(r"\d{5,}", sku):
@@ -167,7 +186,7 @@ def fetch_jd_item(sku: str, timeout: int = DEFAULT_TIMEOUT) -> dict[str, Any]:
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": MOBILE_UA,
+            "User-Agent": user_agent or MOBILE_UA,
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
             "Accept-Language": "zh-CN,zh;q=0.9",
             "Referer": "https://m.jd.com/",
@@ -204,23 +223,46 @@ def fetch_jd_item(sku: str, timeout: int = DEFAULT_TIMEOUT) -> dict[str, Any]:
         }
 
 
-def fetch_with_retries(sku: str, retries: int = 2, backoff: float = 2.0, timeout: int = DEFAULT_TIMEOUT) -> dict[str, Any]:
-    """Retry transient network errors; never retry risk-control pages."""
+def fetch_with_retries(
+    sku: str,
+    attempts: int = 4,
+    timeout: int = DEFAULT_TIMEOUT,
+    cooldown: float = 1.8,
+) -> dict[str, Any]:
+    """Try a few low-frequency requests with different normal mobile UAs.
+
+    A risk-control page is never bypassed (no captcha solving, no login, no
+    proxy rotation).  We simply wait and try again a limited number of times,
+    as a normal user might reload the page.  Persistent verification pages
+    remain failures and keep the last published price.
+    """
     last: dict[str, Any] | None = None
-    for attempt in range(retries + 1):
-        last = fetch_jd_item(sku, timeout=timeout)
+    attempts = max(1, min(int(attempts), len(USER_AGENTS)))
+    log: list[str] = []
+    for i in range(attempts):
+        label, ua = USER_AGENTS[i]
+        last = fetch_jd_item(sku, timeout=timeout, user_agent=ua)
+        last["attempts"] = i + 1
+        last["ua_used"] = label
         if last.get("ok"):
+            last["attempt_log"] = log
             return last
-        if last.get("error") not in ("network_error", "http_429", "http_500", "http_502", "http_503", "http_504"):
-            return last
-        if attempt < retries:
-            time.sleep(backoff * (attempt + 1))
-    return last or {
-        "ok": False,
-        "http_status": None,
-        "final_url": "",
-        "title": "",
-        "price": None,
-        "error": "network_error",
-        "detail": "重试后仍无响应",
-    }
+        log.append(f"{label}:{last.get('error')}")
+        if last.get("error") not in RETRYABLE_ERRORS:
+            break
+        if i < attempts - 1:
+            time.sleep(cooldown + i * 0.6)
+    if last is None:
+        last = {
+            "ok": False,
+            "http_status": None,
+            "final_url": "",
+            "title": "",
+            "price": None,
+            "error": "network_error",
+            "detail": "没有发出请求",
+        }
+    last["attempt_log"] = log
+    if attempts > 1 and not last.get("ok"):
+        last["detail"] = (last.get("detail") or "") + f"（已低频重试 {len(log)} 次）"
+    return last

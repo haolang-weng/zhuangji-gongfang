@@ -53,6 +53,11 @@ EXTRA_GROUPS = {
     "case-north": [["胡桃木", "木炭黑"]],
 }
 
+# Tokens that are accurate in marketing copy but omitted from the live JD title.
+DROP_TOKENS = {
+    "case-tuf-gt302": ["装备库"],
+}
+
 
 def compact(text: str) -> str:
     s = unicodedata.normalize("NFKC", str(text or "")).lower()
@@ -144,6 +149,13 @@ def main() -> int:
                     groups.append([token])
             else:
                 dropped.append(token)
+        drop_ids = set(DROP_TOKENS.get(iid, []))
+        if drop_ids:
+            groups = [
+                [t for t in g if t not in drop_ids]
+                for g in groups
+            ]
+            groups = [g for g in groups if g]
         for g in EXTRA_GROUPS.get(iid, []):
             if any(compact(t) in title_c for t in g):
                 groups.append(g)

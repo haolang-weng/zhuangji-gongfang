@@ -136,7 +136,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--init-only", action="store_true", help="只按内置参考价初始化数据文件，不联网")
     parser.add_argument("--delay", type=float, default=1.0, help="每个 SKU 之间的等待秒数")
     parser.add_argument("--timeout", type=int, default=30, help="单个请求超时秒数")
-    parser.add_argument("--retries", type=int, default=2, help="网络错误重试次数")
+    parser.add_argument("--attempts", type=int, default=4, help="单 SKU 最多低频尝试次数（含首次，2–4）")
     parser.add_argument("--now", default=None, help="测试用固定时间（ISO 8601）")
     parser.add_argument("--no-write", action="store_true", help="只抓取与校验，不写数据文件（排障用）")
     args = parser.parse_args(argv)
@@ -184,10 +184,14 @@ def main(argv: list[str] | None = None) -> int:
     observations: dict[str, dict[str, Any]] = {}
     for idx, item in enumerate(tracked, 1):
         sku = str(item["jd_sku"])
-        fetched = fetch_with_retries(sku, retries=args.retries, timeout=args.timeout)
+        fetched = fetch_with_retries(sku, attempts=args.attempts, timeout=args.timeout)
         observations[item["id"]] = observation_from_fetch(sku, fetched)
         mark = "OK" if fetched.get("ok") else "FAIL:" + str(fetched.get("error"))
-        print(f"[{idx:02d}/{len(tracked):02d}] {item['id']} ({sku}) {mark} price={fetched.get('price')}", flush=True)
+        tries = fetched.get("attempts", 1)
+        print(
+            f"[{idx:02d}/{len(tracked):02d}] {item['id']} ({sku}) {mark} price={fetched.get('price')} attempts={tries}",
+            flush=True,
+        )
         if idx < len(tracked) and args.delay > 0:
             time.sleep(args.delay)
 

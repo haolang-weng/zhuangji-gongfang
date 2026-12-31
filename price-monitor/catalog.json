@@ -3127,9 +3127,6 @@
           ],
           [
             "gt302"
-          ],
-          [
-            "装备库"
           ]
         ],
         "exclude": []
@@ -3277,7 +3274,7 @@
     }
   ],
   "mapping": {
-    "updated_at": "2026-12-31T15:36:52+00:00",
+    "updated_at": "2026-12-31T15:46:39+00:00",
     "tracked_entries": 93,
     "mapped_entries": 83,
     "unmapped_entries": 10,
