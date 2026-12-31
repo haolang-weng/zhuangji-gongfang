@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="装机工坊：电脑 DIY 配置器。160 款常见配件与外设在线选配，实时校验兼容性，估算功耗、性能与预算，并按用途和预算推荐整机方案。">
+<title>装机工坊 · 电脑 DIY 配置器</title>
+<style>/* ============================================================
+   装机工坊 · DIY PC BUILDER —— 样式
+   ============================================================ */
+:root {
+  --bg: #070b12;
+  --panel: #0f1623;
+  --panel-2: #121b2c;
+  --line: rgba(255, 255, 255, .08);
+  --line-strong: rgba(255, 255, 255, .14);
+  --text: #edf2fa;
+  --muted: #93a0b6;
+  --dim: #66738a;
+  --lime: #c8ff4a;
+  --lime-ink: #0c1600;
+  --cyan: #5cd6ff;
+  --violet: #b18cff;
+  --red: #ff6b78;
+  --amber: #ffbe55;
+  --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "Microsoft YaHei", sans-serif;
+  --shadow: 0 24px 60px rgba(0, 0, 0, .45);
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1000px 560px at 82% -8%, rgba(200, 255, 74, .10), transparent 62%),
+    radial-gradient(820px 520px at -6% 22%, rgba(92, 214, 255, .08), transparent 60%),
+    radial-gradient(700px 600px at 105% 72%, rgba(177, 140, 255, .06), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .028) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
+}
+body.modal-open { overflow: hidden; }
+main, .topbar, footer, .mobile-bar { position: relative; z-index: 1; }
+::selection { background: rgba(200, 255, 74, .3); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+button { font-family: inherit; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+
+.wrap { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -60px; z-index: 200;
+  background: var(--lime); color: var(--lime-ink);
+  padding: 8px 14px; border-radius: 10px; font-weight: 700; text-decoration: none;
+  transition: top .2s;
+}
+.skip-link:focus { top: 12px; }
+
+/* ------------------------------ 通用按钮 ------------------------------ */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 11px 18px; border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, .035);
+  color: var(--text); font-size: 14px; font-weight: 650; letter-spacing: .01em;
+  cursor: pointer; white-space: nowrap;
+  transition: transform .18s var(--ease), background .18s, border-color .18s, box-shadow .18s;
+}
+.btn:hover { background: rgba(255, 255, 255, .07); border-color: rgba(255, 255, 255, .24); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); }
+.btn.primary {
+  background: linear-gradient(135deg, #d3ff6a, #b6f53c);
+  color: var(--lime-ink); border-color: transparent;
+  box-shadow: 0 10px 30px -8px rgba(190, 255, 60, .45);
+}
+.btn.primary:hover { background: linear-gradient(135deg, #dcff85, #c3ff55); box-shadow: 0 14px 34px -8px rgba(190, 255, 60, .55); }
+.btn.block { width: 100%; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  font: 600 11px var(--mono); letter-spacing: .18em; color: var(--lime); text-transform: uppercase;
+}
+.eyebrow-line { display: inline-block; width: 22px; height: 1px; background: linear-gradient(90deg, transparent, var(--lime)); }
+
+/* ------------------------------ 顶栏 ------------------------------ */
+.topbar {
+  position: sticky; top: 0; z-index: 70;
+  background: rgba(7, 11, 18, .72);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 11px; }
+.brand-mark {
+  width: 36px; height: 36px; border-radius: 11px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(140deg, #d7ff7e, #aef038); color: #0c1600;
+  box-shadow: 0 8px 24px -8px rgba(200, 255, 74, .6);
+}
+.brand-mark svg { width: 21px; height: 21px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text strong { font-size: 16px; font-weight: 750; letter-spacing: .02em; }
+.brand-text small { font: 600 9px var(--mono); letter-spacing: .16em; color: var(--dim); margin-top: 2px; }
+.top-right { display: flex; align-items: center; gap: 10px; }
+.save-chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; color: var(--muted); padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .025);
+}
+.save-chip i { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(200, 255, 74, .15); animation: pulse 2.4s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 3px rgba(200, 255, 74, .15); } 50% { box-shadow: 0 0 0 5px rgba(200, 255, 74, .05); } }
+
+/* ------------------------------ Hero ------------------------------ */
+.hero { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); align-items: center; gap: 24px; padding: 52px 0 34px; }
+.hero h1 { margin: 18px 0 20px; font-size: clamp(38px, 5.2vw, 68px); line-height: 1.06; letter-spacing: -.03em; font-weight: 800; }
+.hero h1 .grad { background: linear-gradient(100deg, var(--lime) 5%, #9ef2b4 45%, var(--cyan) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero p { margin: 0 0 24px; max-width: 540px; color: var(--muted); font-size: 16px; line-height: 1.85; }
+.hero-points { display: flex; flex-wrap: wrap; gap: 8px; max-width: 590px; }
+.hero-point {
+  display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: #b8c3d6;
+  padding: 6px 11px; border-radius: 999px; background: rgba(255, 255, 255, .035); border: 1px solid var(--line);
+}
+.hero-point i {
+  font-style: normal; display: inline-flex; width: 15px; height: 15px; border-radius: 50%;
+  background: rgba(200, 255, 74, .15); color: var(--lime); align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800;
+}
+.hero-art { display: flex; align-items: center; justify-content: center; }
+.hero-art svg { width: min(100%, 470px); height: auto; display: block; }
+.fan-blades { animation: fan-spin 9s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.fan-blades.slow { animation-duration: 14s; animation-direction: reverse; }
+@keyframes fan-spin { to { transform: rotate(360deg); } }
+
+/* ------------------------------ 区块标题 ------------------------------ */
+.section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.section-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.section-sub { margin: 5px 0 0; font-size: 13px; color: var(--dim); line-height: 1.6; }
+.optional-tag {
+  display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 650; letter-spacing: .06em;
+  color: var(--muted); border: 1px solid var(--line-strong); border-radius: 999px; padding: 1px 8px;
+}
+
+/* ------------------------------ 需求推荐 ------------------------------ */
+.finder { margin: 8px 0 36px; }
+.finder-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 14px; flex-wrap: wrap; }
+.finder-head h2 { margin: 8px 0 6px; font-size: clamp(22px, 2.4vw, 28px); font-weight: 750; letter-spacing: -.02em; }
+.finder-head p { margin: 0; max-width: 640px; color: var(--muted); font-size: 13.5px; line-height: 1.7; }
+.finder-note { font-size: 12px; color: var(--dim); padding-bottom: 4px; }
+.finder-panel {
+  padding: 20px 22px;
+  border-radius: 20px; border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(520px 200px at 0% 0%, rgba(200, 255, 74, .07), transparent 70%),
+    radial-gradient(480px 200px at 100% 100%, rgba(92, 214, 255, .06), transparent 70%),
+    linear-gradient(160deg, rgba(20, 30, 48, .9), rgba(11, 18, 30, .9));
+  box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .6);
+}
+.finder-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px 28px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.field-label { font-size: 12px; font-weight: 650; color: var(--muted); letter-spacing: .04em; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-btn {
+  appearance: none; border: 1px solid var(--line); background: rgba(255, 255, 255, .03);
+  color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
+  padding: 8px 13px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+  transition: color .18s, border-color .18s, background .18s, box-shadow .18s;
+}
+.seg-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); }
+.seg-btn.is-active { background: rgba(200, 255, 74, .14); border-color: rgba(200, 255, 74, .55); color: var(--lime); box-shadow: inset 0 0 0 1px rgba(200, 255, 74, .15); }
+.budget-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.budget-input-lg { display: flex; align-items: center; gap: 4px; padding: 8px 12px; border-radius: 11px; border: 1px solid var(--line-strong); background: rgba(0, 0, 0, .25); transition: border-color .2s; }
+.budget-input-lg:focus-within { border-color: rgba(200, 255, 74, .55); }
+.budget-input-lg .cur { color: var(--dim); font-size: 14px; }
+.budget-input-lg input { width: 88px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0; }
+.quick-budgets { display: flex; flex-wrap: wrap; gap: 5px; }
+.quick-budget {
+  appearance: none; border: 1px solid var(--line); background: transparent; color: var(--dim);
+  font: inherit; font-size: 11.5px; font-weight: 600; padding: 5px 8px; border-radius: 8px; cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.quick-budget:hover { color: var(--lime); border-color: rgba(200, 255, 74, .4); background: rgba(200, 255, 74, .06); }
+.finder-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.itx-check { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; color: var(--muted); cursor: pointer; user-select: none; position: relative; }
+.itx-check input { position: absolute; opacity: 0; pointer-events: none; }
+.check-box { width: 18px; height: 18px; border-radius: 6px; border: 1px solid var(--line-strong); background: rgba(0, 0, 0, .2); display: inline-flex; align-items: center; justify-content: center; transition: background .18s, border-color .18s; }
+.itx-check input:checked + .check-box { background: var(--lime); border-color: var(--lime); }
+.itx-check input:checked + .check-box::after { content: "✓"; color: #0c1600; font-size: 12px; font-weight: 800; line-height: 1; }
+.itx-check input:focus-visible + .check-box { outline: 2px solid var(--lime); outline-offset: 2px; }
+.finder-btn { height: 46px; padding: 0 24px; }
+
+.recommend-results { margin-top: 16px; }
+.recommend-results[hidden] { display: none; }
+.rec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 0 2px 12px; }
+.rec-head h3 { margin: 0; font-size: 16px; font-weight: 700; }
+.rec-head span { font-size: 12px; color: var(--dim); }
+.rec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.rec-card {
+  position: relative; display: flex; flex-direction: column; gap: 7px;
+  padding: 17px 17px 15px; border-radius: 18px; border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(255, 255, 255, .04), rgba(255, 255, 255, .012));
+  transition: border-color .2s, transform .2s var(--ease), background .2s;
+}
+.rec-card:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, .2); }
+.rec-card.is-best { border-color: rgba(200, 255, 74, .5); background: linear-gradient(165deg, rgba(200, 255, 74, .09), rgba(255, 255, 255, .015) 55%); box-shadow: 0 24px 60px -34px rgba(200, 255, 74, .35); }
+.rec-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rec-rank { font-size: 11px; font-weight: 700; letter-spacing: .05em; color: var(--dim); }
+.rec-card.is-best .rec-rank { color: var(--lime); }
+.rec-model { font: 600 11px var(--mono); letter-spacing: .06em; color: var(--muted); }
+.rec-name { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
+.rec-price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 1px; }
+.rec-price b { font-size: 24px; font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.rec-price .ok { font-size: 11.5px; color: var(--lime); font-weight: 600; }
+.rec-price .over { font-size: 11.5px; color: var(--amber); font-weight: 600; }
+.rec-card .chips { gap: 5px; margin: 2px 0; }
+.rec-card .chip { font-size: 11px; padding: 2px 7px; }
+.rec-why { margin: 0; font-size: 11.5px; color: var(--dim); line-height: 1.6; }
+.rec-blurb { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+.rec-card .btn { margin-top: 7px; }
+
+/* ------------------------------ 精选方案 ------------------------------ */
+.presets { margin: 0 0 34px; }
+.preset-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.preset-card {
+  position: relative; display: flex; flex-direction: column; gap: 7px;
+  padding: 15px 15px 13px; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+  color: inherit; font: inherit; text-align: left; cursor: pointer; overflow: hidden;
+  transition: border-color .2s, transform .2s var(--ease), background .2s;
+}
+.preset-card::after {
+  content: ""; position: absolute; right: -50px; bottom: -70px; width: 170px; height: 170px;
+  background: radial-gradient(circle, rgba(200, 255, 74, .16), transparent 65%);
+  opacity: 0; transition: opacity .25s; pointer-events: none;
+}
+.preset-card:hover { transform: translateY(-3px); border-color: rgba(200, 255, 74, .42); }
+.preset-card:hover::after { opacity: 1; }
+.preset-card.is-active { border-color: rgba(200, 255, 74, .62); box-shadow: inset 0 0 0 1px rgba(200, 255, 74, .22), 0 18px 40px -22px rgba(200, 255, 74, .3); }
+.preset-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.preset-badge { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--lime); background: rgba(200, 255, 74, .1); border: 1px solid rgba(200, 255, 74, .22); padding: 2px 8px; border-radius: 999px; }
+.preset-index { font: 500 10.5px var(--mono); color: var(--dim); letter-spacing: .1em; }
+.preset-name { display: block; font-size: 18px; font-weight: 750; letter-spacing: -.01em; margin-top: 2px; line-height: 1.3; }
+.preset-headline { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.5; min-height: 35px; }
+.preset-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.preset-price { font-size: 16.5px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.preset-go { font-size: 11.5px; color: var(--lime); font-weight: 650; white-space: nowrap; }
+
+/* ------------------------------ 主布局 ------------------------------ */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: 22px; align-items: start; }
+.builder { min-width: 0; scroll-margin-top: 86px; }
+.builder-head { margin-bottom: 12px; }
+.clear-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line);
+  background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: color .18s, border-color .18s, background .18s;
+}
+.clear-btn svg { width: 14px; height: 14px; }
+.clear-btn:hover { color: #ff9aa3; border-color: rgba(255, 107, 120, .45); background: rgba(255, 107, 120, .06); }
+
+.part-list { display: flex; flex-direction: column; gap: 12px; }
+.part-card {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center;
+  padding: 18px 20px; border-radius: 18px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012));
+  transition: border-color .2s, background .2s, transform .2s var(--ease);
+}
+.part-card.is-filled:hover { border-color: rgba(var(--c), .4); background: linear-gradient(160deg, rgba(var(--c), .07), rgba(255, 255, 255, .015)); }
+.part-card.is-empty { border-style: dashed; background: rgba(255, 255, 255, .012); }
+.part-card.is-empty:hover { border-color: rgba(var(--c), .45); background: rgba(var(--c), .035); }
+.part-thumb { width: 96px; height: 72px; flex: none; border-radius: 14px; overflow: hidden; background: #0a1220; border: 1px solid rgba(var(--c), .25); }
+.part-thumb .art, .part-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.part-card.is-empty .part-thumb { opacity: .45; filter: saturate(.55); }
+.part-body { min-width: 0; }
+.part-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.part-label { font-weight: 650; letter-spacing: .04em; }
+.part-code { font: 600 10px var(--mono); letter-spacing: .08em; color: rgb(var(--c)); background: rgba(var(--c), .1); border: 1px solid rgba(var(--c), .2); border-radius: 5px; padding: 1px 5px; }
+.part-index { font: 500 10.5px var(--mono); color: var(--dim); letter-spacing: .08em; }
+.part-name { margin: 5px 0 8px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; line-height: 1.35; overflow-wrap: anywhere; }
+.part-name.is-empty-title { margin: 6px 0 4px; font-size: 15px; font-weight: 600; color: var(--muted); }
+.part-hint { margin: 0; font-size: 12.5px; color: var(--dim); line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex; align-items: center; font-size: 11.5px; line-height: 1.45; padding: 3px 8px; border-radius: 7px;
+  background: rgba(255, 255, 255, .045); border: 1px solid rgba(255, 255, 255, .06); color: #b9c4d6; white-space: nowrap;
+}
+.part-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+.part-price { font-size: 20px; font-weight: 750; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part-btns { display: flex; gap: 6px; }
+.mini-btn {
+  appearance: none; border: 1px solid var(--line-strong); background: rgba(255, 255, 255, .035);
+  color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 8px; cursor: pointer;
+  transition: color .18s, background .18s, border-color .18s;
+}
+.mini-btn:hover { color: var(--text); background: rgba(255, 255, 255, .08); border-color: rgba(var(--c), .5); }
+.mini-btn.ghost:hover { color: #ffb3b9; border-color: rgba(255, 107, 120, .5); background: rgba(255, 107, 120, .08); }
+.pick-btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 11px;
+  border: 1px solid rgba(var(--c), .35); background: rgba(var(--c), .1); color: rgb(var(--c));
+  font-size: 13.5px; font-weight: 650; cursor: pointer; white-space: nowrap;
+  transition: background .18s, border-color .18s, transform .18s var(--ease);
+}
+.pick-btn:hover { background: rgba(var(--c), .18); border-color: rgba(var(--c), .6); transform: translateX(2px); }
+.pick-btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 9px; }
+
+/* ------------------------------ 外设区 ------------------------------ */
+.peripherals { margin-top: 30px; }
+.periph-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.periph-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 18px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .012));
+  transition: border-color .2s, background .2s, transform .2s var(--ease);
+}
+.periph-card.is-filled:hover { border-color: rgba(var(--c), .42); transform: translateY(-2px); }
+.periph-card.is-empty { border-style: dashed; }
+.periph-card.is-empty:hover { border-color: rgba(var(--c), .42); background: rgba(var(--c), .03); }
+.periph-thumb { height: 112px; flex: none; background: #0a1220; border-bottom: 1px solid var(--line); overflow: hidden; }
+.periph-thumb .art, .periph-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.periph-card.is-empty .periph-thumb { opacity: .42; filter: saturate(.5); }
+.periph-body { display: flex; flex-direction: column; gap: 8px; padding: 13px 15px 14px; flex: 1; min-width: 0; }
+.periph-head { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.periph-opt { margin-left: auto; font-size: 10.5px; color: var(--dim); border: 1px solid var(--line); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.periph-name { margin: 0; font-size: 15.5px; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.periph-name.is-empty-title { color: var(--muted); font-weight: 600; font-size: 14.5px; }
+.periph-body .chips { gap: 5px; }
+.periph-body .chip { font-size: 11px; padding: 2px 7px; }
+.periph-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
+.periph-foot .part-price { font-size: 17px; }
+.periph-foot .part-hint { font-size: 11.5px; }
+
+/* ------------------------------ 总览侧栏 ------------------------------ */
+.summary { scroll-margin-top: 86px; min-width: 0; }
+.summary-inner {
+  position: sticky; top: 84px;
+  max-height: calc(100vh - 104px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px; border-radius: 20px; border: 1px solid var(--line-strong);
+  background: linear-gradient(170deg, #131c2e 0%, #0e1522 55%, #0c121d 100%);
+  box-shadow: var(--shadow);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent;
+}
+.sum-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.sum-eyebrow { font: 600 10.5px var(--mono); letter-spacing: .16em; color: var(--dim); }
+.sum-head h2 { margin: 4px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.sum-progress-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.sum-progress { flex: 1; display: flex; gap: 3px; }
+.sum-progress .dot { flex: 1; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .08); transition: background .2s, box-shadow .2s; }
+.sum-progress .dot.on { background: rgb(var(--c)); box-shadow: 0 0 10px rgba(var(--c), .5); }
+.sum-progress-label { font-size: 11.5px; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.total-block { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.total-label { font-size: 12px; color: var(--dim); }
+.total-amount { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1.08; font-variant-numeric: tabular-nums; color: var(--lime); text-shadow: 0 0 30px rgba(200, 255, 74, .18); white-space: nowrap; }
+.total-amount .cur { font-size: 20px; font-weight: 650; margin-right: 3px; }
+.total-note { font-size: 11.5px; color: var(--dim); text-align: right; line-height: 1.55; }
+.budget-block { margin-top: 14px; }
+.budget-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.budget-row label { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.budget-input { display: flex; align-items: center; gap: 2px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--line); background: rgba(0, 0, 0, .22); transition: border-color .2s; }
+.budget-input:focus-within { border-color: rgba(200, 255, 74, .55); }
+.budget-input .cur { color: var(--dim); font-size: 12.5px; }
+.budget-input input { width: 86px; background: transparent; border: 0; outline: 0; color: var(--text); font: inherit; font-size: 14px; font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; padding: 0; }
+.budget-input input::-webkit-outer-spin-button, .budget-input input::-webkit-inner-spin-button, .budget-input-lg input::-webkit-outer-spin-button, .budget-input-lg input::-webkit-inner-spin-button, #finder-budget::-webkit-outer-spin-button, #finder-budget::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.budget-input input, .budget-input-lg input, #finder-budget { -moz-appearance: textfield; appearance: textfield; }
+.budget-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .07); margin-top: 10px; overflow: hidden; }
+.budget-fill { height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #9fe63b, #c8ff4a); transition: width .35s var(--ease), background .2s; }
+.budget-fill.over { background: linear-gradient(90deg, #ff8a5c, #ff5d6c); }
+.budget-note { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); margin-top: 7px; font-variant-numeric: tabular-nums; }
+.budget-note b { font-weight: 650; color: var(--text); }
+.budget-note.over, .budget-note.over b { color: #ff9aa3; }
+.sum-section { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.sum-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sum-section-title { font-size: 12px; font-weight: 650; letter-spacing: .06em; color: var(--muted); }
+.pill { display: inline-flex; align-items: center; font-size: 11px; font-weight: 650; padding: 2px 8px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.pill.ok { color: var(--lime); background: rgba(200, 255, 74, .1); border-color: rgba(200, 255, 74, .25); }
+.pill.warn { color: var(--amber); background: rgba(255, 190, 85, .1); border-color: rgba(255, 190, 85, .25); }
+.pill.error { color: #ff9aa3; background: rgba(255, 107, 120, .1); border-color: rgba(255, 107, 120, .28); }
+.pill.neutral { color: var(--muted); background: rgba(255, 255, 255, .05); border-color: var(--line); }
+.issues { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.issue { display: flex; gap: 8px; font-size: 12.5px; line-height: 1.55; color: #d6ddeb; }
+.issue .icon { flex: none; width: 15px; height: 15px; margin-top: 2px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 800; font-style: normal; }
+.issue.error { color: #ffc2c8; }
+.issue.error .icon { background: rgba(255, 107, 120, .16); color: #ff8a95; }
+.issue.warn { color: #f4d9ad; }
+.issue.warn .icon { background: rgba(255, 190, 85, .16); color: #ffcb78; }
+.compat-ok { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border-radius: 11px; background: linear-gradient(120deg, rgba(200, 255, 74, .12), rgba(200, 255, 74, .04)); border: 1px solid rgba(200, 255, 74, .22); color: #dcffa4; font-size: 12.5px; font-weight: 600; }
+.compat-ok .ok-icon { width: 18px; height: 18px; border-radius: 50%; background: var(--lime); color: #0c1600; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; flex: none; }
+.compat-wait { padding: 10px 12px; border-radius: 11px; background: rgba(255, 255, 255, .03); border: 1px dashed var(--line-strong); color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+.missing-line { margin-top: 8px; font-size: 12px; color: var(--dim); line-height: 1.6; }
+.missing-line b { color: var(--muted); font-weight: 600; }
+.power-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.power-cell { padding: 10px 12px; border-radius: 11px; background: rgba(255, 255, 255, .03); border: 1px solid var(--line); }
+.power-cell .val { font-size: 22px; font-weight: 750; letter-spacing: -.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.power-cell .val small { font-size: 11px; font-weight: 600; color: var(--muted); margin-left: 3px; letter-spacing: 0; }
+.power-cell .lbl { font-size: 11px; color: var(--dim); margin-top: 3px; }
+.load-bar { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, .07); overflow: hidden; margin-top: 10px; }
+.load-fill { height: 100%; border-radius: 99px; background: var(--lime); transition: width .35s var(--ease); }
+.load-fill.mid { background: var(--amber); }
+.load-fill.high { background: var(--red); }
+.load-note { font-size: 11.5px; color: var(--dim); margin-top: 6px; line-height: 1.55; }
+.perf-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) 28px; align-items: center; gap: 10px; margin-top: 8px; }
+.perf-row:first-of-type { margin-top: 0; }
+.perf-row .name { font-size: 12px; color: var(--muted); }
+.perf-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, .07); overflow: hidden; }
+.perf-fill { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #ff8a5c, #ffd166); transition: width .45s var(--ease); }
+.perf-row.prod .perf-fill { background: linear-gradient(90deg, var(--cyan), var(--lime)); }
+.perf-row .score { font-size: 12.5px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.perf-note { font-size: 11px; color: var(--dim); margin-top: 8px; line-height: 1.5; }
+.sum-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+.fineprint { font-size: 11px; color: var(--dim); line-height: 1.6; margin: 12px 0 0; }
+
+/* ------------------------------ 弹层选配 ------------------------------ */
+.modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(3, 6, 12, .74); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: fadeIn .22s ease both; }
+.picker {
+  position: relative; width: min(900px, 100%); max-height: min(86vh, 850px);
+  display: flex; flex-direction: column; overflow: hidden;
+  background: linear-gradient(170deg, #131c2e, #0c121d);
+  border: 1px solid var(--line-strong); border-radius: 22px;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .65);
+  animation: popIn .28s var(--ease) both;
+}
+@keyframes popIn { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.picker-head { display: flex; align-items: center; gap: 14px; padding: 20px 22px 12px; }
+.picker-icon { width: 46px; height: 46px; flex: none; border-radius: 13px; display: flex; align-items: center; justify-content: center; background: rgba(var(--c), .12); border: 1px solid rgba(var(--c), .3); color: rgb(var(--c)); font: 700 11px var(--mono); letter-spacing: .06em; }
+.picker-title-wrap { min-width: 0; }
+.picker-eyebrow { font-size: 11.5px; color: var(--dim); letter-spacing: .02em; }
+.picker-head h2 { margin: 2px 0 0; font-size: 21px; font-weight: 700; letter-spacing: -.01em; }
+.icon-btn { margin-left: auto; width: 36px; height: 36px; flex: none; border-radius: 11px; border: 1px solid var(--line); background: rgba(255, 255, 255, .03); color: var(--muted); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .18s, color .18s; }
+.icon-btn:hover { background: rgba(255, 255, 255, .08); color: var(--text); }
+.icon-btn svg { width: 16px; height: 16px; }
+.picker-tools { display: flex; align-items: center; gap: 12px; padding: 6px 22px 0; }
+.search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--line); background: rgba(0, 0, 0, .22); transition: border-color .2s; }
+.search:focus-within { border-color: rgba(200, 255, 74, .5); }
+.search svg { width: 16px; height: 16px; color: var(--dim); flex: none; }
+.search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; }
+.search input::placeholder { color: var(--dim); }
+.search kbd { font: 600 10px var(--mono); color: var(--dim); border: 1px solid var(--line); border-radius: 5px; padding: 2px 5px; }
+.picker-count { font-size: 12px; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.picker-note { padding: 10px 22px 12px; font-size: 12px; color: var(--dim); line-height: 1.6; }
+.option-list { overflow-y: auto; padding: 2px 22px 22px; display: flex; flex-direction: column; gap: 9px; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .16) transparent; }
+.option {
+  display: flex; align-items: center; gap: 16px; width: 100%; text-align: left;
+  padding: 13px 15px; border-radius: 16px; border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .025); color: inherit; cursor: pointer; font: inherit;
+  transition: border-color .18s, background .18s, transform .18s var(--ease);
+}
+.option:hover { border-color: rgba(200, 255, 74, .42); background: rgba(255, 255, 255, .045); transform: translateY(-1px); }
+.option.is-selected { border-color: rgba(200, 255, 74, .65); background: rgba(200, 255, 74, .055); box-shadow: inset 0 0 0 1px rgba(200, 255, 74, .18); }
+.option.has-error { border-color: rgba(255, 107, 120, .32); }
+.option.has-warn { border-color: rgba(255, 190, 85, .3); }
+.option-art { width: 98px; height: 74px; flex: none; border-radius: 12px; overflow: hidden; background: #0a1220; border: 1px solid var(--line); }
+.option-art .art, .option-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.option-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.option-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.option-brand { font: 600 10.5px var(--mono); letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
+.option-tag { font-size: 10.5px; font-weight: 650; color: var(--lime); background: rgba(200, 255, 74, .09); border: 1px solid rgba(200, 255, 74, .18); padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.option-name { font-size: 15.5px; font-weight: 650; letter-spacing: -.005em; margin: 4px 0 7px; line-height: 1.4; overflow-wrap: anywhere; }
+.option .chips { gap: 5px; }
+.option .chip { font-size: 11px; padding: 2px 7px; }
+.option-alert { display: flex; flex-direction: column; gap: 4px; margin-top: 9px; }
+.option-alert .line { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; line-height: 1.5; padding: 5px 8px; border-radius: 8px; }
+.option-alert .line.error { color: #ffb3ba; background: rgba(255, 107, 120, .08); border: 1px solid rgba(255, 107, 120, .16); }
+.option-alert .line.warn { color: #f6d7a3; background: rgba(255, 190, 85, .07); border: 1px solid rgba(255, 190, 85, .16); }
+.option-alert .line > span:first-child { font-weight: 800; flex: none; }
+.option-side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; min-width: 82px; }
+.option-price { font-size: 17px; font-weight: 750; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.option-pick { font-size: 12px; font-weight: 650; color: var(--lime); white-space: nowrap; }
+.empty-result { padding: 46px 16px; text-align: center; color: var(--muted); font-size: 14px; border: 1px dashed var(--line-strong); border-radius: 15px; }
+.empty-result span { display: block; margin-top: 6px; font-size: 12.5px; color: var(--dim); }
+
+/* ------------------------------ Toast / 移动底栏 / 页脚 ------------------------------ */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 120;
+  transform: translate(-50%, 16px);
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px 11px 16px; max-width: calc(100vw - 32px);
+  border-radius: 14px; background: #1a2437; border: 1px solid var(--line-strong);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .55); font-size: 13.5px; color: var(--text);
+  opacity: 0; pointer-events: none;
+  transition: opacity .22s ease, transform .28s var(--ease);
+}
+.toast.is-show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.toast-ico { width: 18px; height: 18px; flex: none; border-radius: 50%; background: rgba(200, 255, 74, .15); color: var(--lime); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+.toast button { border: 0; background: rgba(200, 255, 74, .12); color: var(--lime); font: inherit; font-size: 12.5px; font-weight: 650; padding: 5px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap; }
+.toast button:hover { background: rgba(200, 255, 74, .2); }
+.toast .toast-msg { overflow-wrap: anywhere; }
+
+.mobile-bar {
+  display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+  align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 14px 11px 18px; border-radius: 16px;
+  border: 1px solid var(--line-strong); background: rgba(16, 24, 38, .93);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .5); color: inherit; cursor: pointer; text-align: left; font: inherit;
+}
+.mobile-bar .m-total { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.mobile-bar .m-total small { font-size: 10.5px; color: var(--dim); white-space: nowrap; }
+.mobile-bar .m-total b { font-size: 19px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.mobile-bar .m-right { display: flex; align-items: center; gap: 9px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.mobile-bar .m-status.good { color: var(--lime); }
+.mobile-bar .m-status.bad { color: #ff9aa3; }
+.mobile-bar .m-status.warn { color: var(--amber); }
+.mobile-bar .chev { width: 26px; height: 26px; flex: none; border-radius: 9px; background: var(--lime); color: #0c1600; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+
+footer { margin-top: 56px; padding: 26px 0 34px; border-top: 1px solid var(--line); }
+.footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--dim); line-height: 1.7; }
+
+/* ------------------------------ 响应式 ------------------------------ */
+@media (max-width: 1100px) {
+  .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1040px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; }
+}
+@media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; padding: 40px 0 26px; }
+  .hero-art { display: none; }
+  .layout { grid-template-columns: 1fr; }
+  .summary-inner { position: static; max-height: none; overflow: visible; }
+  .mobile-bar { display: flex; }
+  footer { margin-bottom: 78px; }
+  .toast { bottom: 86px; }
+  .finder-top { grid-template-columns: 1fr; }
+}
+@media (max-width: 820px) {
+  .preset-grid { display: flex; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .preset-grid::-webkit-scrollbar { display: none; }
+  .preset-card { flex: 0 0 228px; scroll-snap-align: start; }
+}
+@media (max-width: 700px) {
+  .wrap { width: calc(100% - 28px); }
+  .periph-grid { grid-template-columns: 1fr; }
+  .periph-thumb { height: 132px; }
+  .rec-grid { grid-template-columns: 1fr; }
+  .finder-head h2 { font-size: 22px; }
+  .finder-note { display: none; }
+}
+@media (max-width: 620px) {
+  .hero { padding-top: 30px; }
+  .hero p { font-size: 14.5px; }
+  .hero-point { font-size: 12px; }
+  .topbar-inner { height: 58px; }
+  .brand-text small { display: none; }
+  .section-head h2 { font-size: 18px; }
+  .part-card { grid-template-columns: auto minmax(0, 1fr); gap: 13px; padding: 15px 14px; }
+  .part-thumb { width: 76px; height: 58px; border-radius: 12px; }
+  .part-name { font-size: 15.5px; }
+  .part-side { grid-column: 1 / -1; flex-direction: row; align-items: center; justify-content: space-between; gap: 10px; padding-top: 11px; border-top: 1px dashed var(--line); }
+  .part-side .pick-btn { flex: 1; justify-content: center; }
+  .part-price { font-size: 18px; }
+  .picker { width: 100%; max-height: 90vh; border-radius: 22px 22px 0 0; }
+  .modal { padding: 0; align-items: flex-end; }
+  .picker-head { padding: 16px 16px 10px; gap: 11px; }
+  .picker-head h2 { font-size: 18px; }
+  .picker-icon { width: 40px; height: 40px; border-radius: 11px; font-size: 10px; }
+  .picker-tools { padding: 4px 16px 0; }
+  .picker-note { padding: 9px 16px 10px; font-size: 11.5px; }
+  .search kbd { display: none; }
+  .option-list { padding: 2px 12px 18px; }
+  .option { gap: 10px; padding: 11px 10px; border-radius: 14px; align-items: flex-start; }
+  .option-art { width: 64px; height: 52px; border-radius: 10px; }
+  .option-name { font-size: 14px; margin: 3px 0 6px; }
+  .option-side { min-width: 62px; gap: 6px; }
+  .option-price { font-size: 14.5px; }
+  .option-pick { font-size: 11px; }
+  .option .chip { font-size: 10.5px; }
+  .summary-inner { padding: 18px 16px; }
+  .total-amount { font-size: 34px; }
+  .finder-panel { padding: 16px 14px; }
+  .finder-bottom { align-items: stretch; }
+  .finder-btn { width: 100%; }
+  .toast { font-size: 12.5px; }
+  .clear-btn { padding: 6px 10px; }
+  .budget-input input { width: 78px; }
+  .periph-body { padding: 12px 13px 13px; }
+}
+@media (max-width: 420px) {
+  .save-chip { font-size: 11px; padding: 5px 10px; }
+  .option-art { width: 56px; height: 46px; }
+  .option-side { min-width: 54px; }
+  .hero-points { gap: 6px; }
+  .part-thumb { width: 68px; height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#builder">跳到配置列表</a>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="12" height="12" rx="2.6" stroke="currentColor" stroke-width="1.9"/>
+          <rect x="9.6" y="9.6" width="4.8" height="4.8" rx="1" fill="currentColor"/>
+          <path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>装机工坊</strong><small>DIY PC BUILDER</small></span>
+    </div>
+    <div class="top-right">
+      <span class="save-chip" title="配置会自动保存在本机浏览器，不会上传"><i aria-hidden="true"></i>自动保存 · 本地</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <!-- ============================ Hero ============================ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-line"></span>DIY PC BUILDER · 装机不求人</div>
+      <h1>把每一分预算，<br><span class="grad">花在刀刃上。</span></h1>
+      <p>160 款常见配件与外设，从 CPU 到机箱、从显示器到键鼠自由搭配。实时校验兼容性、估算功耗与性能，还能按用途和预算帮你挑好整机方案。</p>
+      <div class="hero-points">
+        <span class="hero-point"><i>✓</i>160 款配件与外设</span>
+        <span class="hero-point"><i>✓</i>兼容性实时校验</span>
+        <span class="hero-point"><i>✓</i>功耗 / 性能 / 预算估算</span>
+        <span class="hero-point"><i>✓</i>按需求推荐机型</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 460 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="h-frame" x1="112" y1="22" x2="348" y2="398" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1c2b46"/><stop offset=".5" stop-color="#0e1727"/><stop offset="1" stop-color="#0a101b"/>
+          </linearGradient>
+          <linearGradient id="h-glass" x1="140" y1="50" x2="320" y2="370" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1b2c49"/><stop offset="1" stop-color="#0a1220"/>
+          </linearGradient>
+          <linearGradient id="h-rgb" x1="148" y1="0" x2="312" y2="0" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#c8ff4a"/><stop offset=".5" stop-color="#5cd6ff"/><stop offset="1" stop-color="#b18cff"/>
+          </linearGradient>
+          <radialGradient id="h-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(230 200) rotate(90) scale(220)">
+            <stop stop-color="#c8ff4a" stop-opacity=".22"/><stop offset="1" stop-color="#c8ff4a" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="h-sheen" x1="130" y1="44" x2="260" y2="300" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#fff" stop-opacity=".09"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="h-gpu" x1="144" y1="238" x2="316" y2="280" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#1b2a42"/><stop offset="1" stop-color="#0e1828"/>
+          </linearGradient>
+          <filter id="h-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+
+        <circle cx="230" cy="212" r="196" stroke="rgba(200,255,74,.10)" stroke-width="1.2" stroke-dasharray="2 9"/>
+        <circle cx="230" cy="212" r="216" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <circle cx="230" cy="205" r="128" fill="url(#h-glow)"/>
+        <ellipse cx="230" cy="414" rx="118" ry="12" fill="#000" opacity=".55" filter="url(#h-blur)"/>
+
+        <rect x="140" y="392" width="44" height="12" rx="6" fill="#0a101b" stroke="rgba(255,255,255,.08)"/>
+        <rect x="276" y="392" width="44" height="12" rx="6" fill="#0a101b" stroke="rgba(255,255,255,.08)"/>
+
+        <rect x="112" y="22" width="236" height="376" rx="26" fill="url(#h-frame)" stroke="rgba(255,255,255,.14)" stroke-width="1.5"/>
+        <rect x="120" y="30" width="220" height="360" rx="20" stroke="rgba(255,255,255,.045)"/>
+        <rect x="130" y="44" width="200" height="318" rx="16" fill="url(#h-glass)" stroke="rgba(255,255,255,.08)"/>
+        <rect x="130" y="44" width="200" height="318" rx="16" fill="url(#h-sheen)"/>
+
+        <!-- top fans -->
+        <g transform="translate(182 94)">
+          <circle r="30" fill="#0b1424" stroke="rgba(255,255,255,.09)"/>
+          <circle r="25" stroke="rgba(255,255,255,.04)"/>
+          <g class="fan-blades">
+            <path d="M0-4 C7-13 17-16 21-8 C18-2 9 1 0 4Z" fill="rgba(200,255,74,.28)" stroke="rgba(200,255,74,.5)" stroke-width="1"/>
+            <path d="M0-4 C7-13 17-16 21-8 C18-2 9 1 0 4Z" fill="rgba(200,255,74,.28)" stroke="rgba(200,255,74,.5)" stroke-width="1" transform="rotate(120)"/>
+            <path d="M0-4 C7-13 17-16 21-8 C18-2 9 1 0 4Z" fill="rgba(200,255,74,.28)" stroke="rgba(200,255,74,.5)" stroke-width="1" transform="rotate(240)"/>
+          </g>
+          <circle r="6" fill="#16233a" stroke="rgba(200,255,74,.6)"/>
+        </g>
+        <g transform="translate(270 94)">
+          <circle r="30" fill="#0b1424" stroke="rgba(255,255,255,.09)"/>
+          <circle r="25" stroke="rgba(255,255,255,.04)"/>
+          <g class="fan-blades slow">
+            <path d="M0-4 C7-13 17-16 21-8 C18-2 9 1 0 4Z" fill="rgba(92,214,255,.25)" stroke="rgba(92,214,255,.5)" stroke-width="1"/>
+            <path d="M0-4 C7-13 17-16 21-8 C18-2 9 1 0 4Z" fill="rgba(92,214,255,.25)" stroke="rgba(92,214,255,.5)" stroke-width="1" transform="rotate(120)"/>
+            <path d="M0-4 C7-13 17-16 21-8 C18-2 9 1 0 4Z" fill="rgba(92,214,255,.25)" stroke="rgba(92,214,255,.5)" stroke-width="1" transform="rotate(240)"/>
+          </g>
+          <circle r="6" fill="#16233a" stroke="rgba(92,214,255,.6)"/>
+        </g>
+
+        <!-- motherboard -->
+        <rect x="144" y="130" width="172" height="94" rx="8" fill="#0f1d31" stroke="rgba(92,214,255,.32)" stroke-width="1"/>
+        <g stroke="rgba(92,214,255,.2)" stroke-width=".8">
+          <path d="M156 142h22v12M156 210h26v-16M296 138v16M306 196h-12"/>
+        </g>
+        <rect x="144" y="130" width="11" height="48" rx="3" fill="#1b2c44" stroke="rgba(255,255,255,.12)"/>
+        <rect x="146" y="134" width="7" height="7" rx="1.5" fill="rgba(92,214,255,.5)"/>
+        <rect x="146" y="144" width="7" height="7" rx="1.5" fill="rgba(255,255,255,.15)"/>
+        <rect x="146" y="154" width="7" height="7" rx="1.5" fill="rgba(255,255,255,.15)"/>
+        <circle cx="184" cy="176" r="34" fill="rgba(200,255,74,.16)" filter="url(#h-blur)"/>
+        <rect x="162" y="154" width="44" height="44" rx="5" fill="#0c1929" stroke="#c8ff4a" stroke-width="1.1"/>
+        <rect x="170" y="162" width="28" height="28" rx="3" fill="rgba(200,255,74,.28)" stroke="rgba(200,255,74,.55)"/>
+        <text x="184" y="180" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="7" font-weight="700" fill="#d9ff9e">CPU</text>
+        <g fill="rgba(255,255,255,.1)">
+          <rect x="154" y="146" width="4" height="10" rx="1"/><rect x="214" y="154" width="4" height="10" rx="1"/><rect x="220" y="154" width="4" height="10" rx="1"/>
+        </g>
+        <rect x="284" y="142" width="9" height="68" rx="4" fill="rgba(177,140,255,.42)" stroke="rgba(177,140,255,.8)"/>
+        <rect x="298" y="142" width="9" height="68" rx="4" fill="rgba(177,140,255,.42)" stroke="rgba(177,140,255,.8)"/>
+        <rect x="244" y="184" width="28" height="24" rx="4" fill="#12213a" stroke="rgba(255,255,255,.1)"/>
+        <circle cx="258" cy="196" r="4" fill="rgba(92,214,255,.45)"/>
+
+        <!-- gpu -->
+        <rect x="144" y="238" width="172" height="44" rx="9" fill="url(#h-gpu)" stroke="rgba(255,255,255,.13)"/>
+        <rect x="144" y="275" width="172" height="3" rx="1.5" fill="#ff8a5c" opacity=".85"/>
+        <g transform="translate(170 259)">
+          <circle r="12" fill="#08111f" stroke="rgba(255,138,92,.5)"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7" transform="rotate(120)"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7" transform="rotate(240)"/>
+          <circle r="2.6" fill="#16233a" stroke="rgba(255,138,92,.6)" stroke-width=".7"/>
+        </g>
+        <g transform="translate(209 259)">
+          <circle r="12" fill="#08111f" stroke="rgba(255,138,92,.5)"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7" transform="rotate(120)"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7" transform="rotate(240)"/>
+          <circle r="2.6" fill="#16233a" stroke="rgba(255,138,92,.6)" stroke-width=".7"/>
+        </g>
+        <g transform="translate(248 259)">
+          <circle r="12" fill="#08111f" stroke="rgba(255,138,92,.5)"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7" transform="rotate(120)"/>
+          <path d="M0-2 C3-7 8-8 10-4 C9-1 4 1 0 2Z" fill="rgba(255,138,92,.3)" stroke="rgba(255,138,92,.55)" stroke-width=".7" transform="rotate(240)"/>
+          <circle r="2.6" fill="#16233a" stroke="rgba(255,138,92,.6)" stroke-width=".7"/>
+        </g>
+        <rect x="304" y="246" width="4" height="28" rx="2" fill="#ff8a5c" opacity=".7"/>
+
+        <!-- psu -->
+        <rect x="144" y="296" width="172" height="44" rx="9" fill="#0c1524" stroke="rgba(255,255,255,.08)"/>
+        <g transform="translate(168 318)">
+          <circle r="13" fill="#08111f" stroke="rgba(255,209,102,.45)"/>
+          <path d="M0-2 C4-8 9-9 11-5 C10-1 5 1 0 2Z" fill="rgba(255,209,102,.25)" stroke="rgba(255,209,102,.5)" stroke-width=".7"/>
+          <path d="M0-2 C4-8 9-9 11-5 C10-1 5 1 0 2Z" fill="rgba(255,209,102,.25)" stroke="rgba(255,209,102,.5)" stroke-width=".7" transform="rotate(120)"/>
+          <path d="M0-2 C4-8 9-9 11-5 C10-1 5 1 0 2Z" fill="rgba(255,209,102,.25)" stroke="rgba(255,209,102,.5)" stroke-width=".7" transform="rotate(240)"/>
+          <circle r="3" fill="#16233a" stroke="rgba(255,209,102,.6)" stroke-width=".7"/>
+        </g>
+        <g fill="rgba(255,255,255,.14)">
+          <rect x="194" y="308" width="62" height="4" rx="2"/><rect x="194" y="317" width="44" height="4" rx="2"/><rect x="194" y="326" width="54" height="4" rx="2"/>
+        </g>
+        <text x="292" y="322" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="9" font-weight="700" fill="rgba(255,209,102,.8)">1000W</text>
+
+        <!-- rgb strip -->
+        <rect x="148" y="348" width="164" height="3" rx="1.5" fill="url(#h-rgb)"/>
+        <rect x="148" y="353" width="164" height="6" rx="3" fill="url(#h-rgb)" opacity=".25" filter="url(#h-blur)"/>
+
+        <!-- status badge -->
+        <rect x="162" y="370" width="136" height="26" rx="13" fill="rgba(200,255,74,.10)" stroke="rgba(200,255,74,.30)"/>
+        <circle cx="178" cy="383" r="7" fill="#c8ff4a"/>
+        <path d="M174.6 383l2.4 2.4 4.4-4.8" stroke="#0c1600" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="192" y="387" font-size="11" fill="#dcffa4" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif" font-weight="600">兼容性检测通过</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================ 需求推荐 ============================ -->
+  <section class="finder" id="finder" aria-labelledby="finder-title">
+    <div class="finder-head">
+      <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span>SMART FINDER</div>
+        <h2 id="finder-title">说说你的需求，帮你挑机型</h2>
+        <p>选用途和预算，从 9 套「装机工坊」自研机型里挑出最合适的三套，套用后仍可逐个配件微调。</p>
+      </div>
+      <div class="finder-note">外设可在下方单独选配</div>
+    </div>
+    <div class="finder-panel">
+      <div class="finder-top">
+        <div class="field">
+          <span class="field-label">主要用途</span>
+          <div class="seg" id="use-seg" role="radiogroup" aria-label="主要用途"></div>
+        </div>
+        <div class="field">
+          <span class="field-label">预算范围（仅主机）</span>
+          <div class="budget-line">
+            <div class="budget-input-lg"><span class="cur">¥</span><input id="finder-budget" type="number" inputmode="numeric" min="1000" step="500" value="6500" aria-label="预算金额"></div>
+            <div class="quick-budgets" id="quick-budgets"></div>
+          </div>
+        </div>
+      </div>
+      <div class="finder-bottom">
+        <label class="itx-check"><input type="checkbox" id="finder-itx"><span class="check-box" aria-hidden="true"></span><span>优先小体积 ITX 主机</span></label>
+        <button type="button" class="btn primary finder-btn" id="btn-recommend">帮我推荐 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <div class="recommend-results" id="recommend-results" hidden aria-live="polite"></div>
+  </section>
+
+  <!-- ============================ 精选方案 ============================ -->
+  <section class="presets" aria-labelledby="preset-title">
+    <div class="section-head">
+      <div>
+        <h2 id="preset-title">一键抄作业</h2>
+        <p class="section-sub">5 套经过兼容性校验的精选方案，套用后可继续自由更换配件。</p>
+      </div>
+    </div>
+    <div class="preset-grid" id="preset-list"></div>
+  </section>
+
+  <!-- ============================ 主配置区 ============================ -->
+  <div class="layout">
+    <section class="builder" id="builder" aria-labelledby="builder-title">
+      <div class="section-head builder-head">
+        <div>
+          <h2 id="builder-title">我的配置</h2>
+          <p class="section-sub">点「选择 / 更换」挑配件，右侧的价格、兼容性与性能会实时更新。</p>
+        </div>
+        <button type="button" class="clear-btn" id="clear-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>
+          清空配置
+        </button>
+      </div>
+      <div class="part-list" id="part-list"></div>
+
+      <!-- 外设 -->
+      <section class="peripherals" id="peripherals" aria-labelledby="periph-title">
+        <div class="section-head builder-head">
+          <div>
+            <h2 id="periph-title">外设选配 <span class="optional-tag">可选</span></h2>
+            <p class="section-sub">显示器、键盘、鼠标、耳机、音箱、摄像头按需添加，不选也能完成主机配置。</p>
+          </div>
+          <button type="button" class="clear-btn" id="clear-periph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg>
+            清空外设
+          </button>
+        </div>
+        <div class="periph-grid" id="periph-list"></div>
+      </section>
+    </section>
+
+    <aside class="summary" id="summary" aria-label="配置总览"></aside>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <span>装机工坊 · DIY PC BUILDER</span>
+    <span>纯本地运行 · 数据只保存在你的浏览器 · 配件图均为内置矢量示意，非实拍图</span>
+  </div>
+</footer>
+
+<button type="button" class="mobile-bar" id="mobile-bar" aria-label="查看配置总览"></button>
+
+<!-- ============================ 选配弹层 ============================ -->
+<div class="modal" id="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="picker" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="picker-head">
+      <div class="picker-icon" id="picker-icon" aria-hidden="true">CPU</div>
+      <div class="picker-title-wrap">
+        <div class="picker-eyebrow" id="picker-eyebrow">STEP 01 / 08</div>
+        <h2 id="picker-title">选择配件</h2>
+      </div>
+      <button type="button" class="icon-btn" data-close aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="picker-tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="picker-search" type="search" placeholder="搜索品牌、型号或规格…" autocomplete="off" spellcheck="false">
+        <kbd>ESC</kbd>
+      </label>
+      <span class="picker-count" id="picker-count"></span>
+    </div>
+    <div class="picker-note">选配提示：与当前配置冲突的选项会标出原因，也可以先选用再调整其他配件。</div>
+    <div class="option-list" id="option-list"></div>
+  </div>
+</div>
+
+<!-- ============================ Toast ============================ -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-ico" aria-hidden="true">✓</span>
+  <span class="toast-msg" id="toast-msg"></span>
+  <button type="button" id="toast-action" hidden>撤销</button>
+</div>
+
+<script>/* 装机工坊 · 配件数据
+ * 说明：以下品牌、型号、规格与价格为「示例参考数据」，用于演示 DIY 选配与推荐，
+ * 不代表官方实时行情。想扩充或修正配件，只要在本文件的 PARTS 中按同样字段添加即可。
+ * 如需换成实拍图，可给任意配件加 image: '图片地址'（构建时会原样使用）。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.ZJData = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const CORE_CATEGORIES = [
+    { key: 'cpu', label: '处理器', short: 'CPU', hint: '决定整机运算性能', rgb: '200,255,74' },
+    { key: 'motherboard', label: '主板', short: 'MB', hint: '连接所有配件的基础', rgb: '92,214,255' },
+    { key: 'ram', label: '内存', short: 'RAM', hint: '容量与频率影响多任务', rgb: '177,140,255' },
+    { key: 'gpu', label: '显卡', short: 'GPU', hint: '游戏与图形性能核心', rgb: '255,138,92' },
+    { key: 'storage', label: '硬盘', short: 'SSD', hint: '系统与游戏的加载速度', rgb: '122,167,255' },
+    { key: 'psu', label: '电源', short: 'PSU', hint: '稳定供电，留足余量', rgb: '255,209,102' },
+    { key: 'pcCase', label: '机箱', short: 'CASE', hint: '决定尺寸、散热与颜值', rgb: '79,224,176' },
+    { key: 'cooler', label: '散热器', short: 'COOL', hint: '压制 CPU 温度与噪音', rgb: '255,126,182' }
+  ];
+
+  const PERIPHERAL_CATEGORIES = [
+    { key: 'monitor', label: '显示器', short: 'MON', hint: '分辨率与刷新率决定观感', rgb: '122,167,255' },
+    { key: 'keyboard', label: '键盘', short: 'KEY', hint: '手感、轴体与连接方式', rgb: '200,255,74' },
+    { key: 'mouse', label: '鼠标', short: 'MOU', hint: '重量、握感与传感器', rgb: '92,214,255' },
+    { key: 'headset', label: '耳机', short: 'AUD', hint: '听声辨位、降噪与佩戴', rgb: '255,126,182' },
+    { key: 'speaker', label: '音箱', short: 'SPK', hint: '桌面音质与低音表现', rgb: '255,180,92' },
+    { key: 'webcam', label: '摄像头', short: 'CAM', hint: '网课会议与直播画质', rgb: '177,140,255' }
+  ];
+
+  const USE_CASES = [
+    { key: 'office', label: '办公学习', desc: '文档、网页、网课、影音' },
+    { key: 'game', label: '游戏电竞', desc: '3A 大作、网游、高刷电竞' },
+    { key: 'creative', label: '设计创作', desc: '剪辑、三维、修图、渲染' },
+    { key: 'ai', label: 'AI 生产力', desc: '本地大模型、AI 绘图、训练' }
+  ];
+
+  /* ============================== 核心配件 ============================== */
+  const PARTS = {
+    cpu: [
+      { id: 'cpu-12100f', brand: 'Intel', name: '酷睿 i3-12100F', price: 529, socket: 'LGA1700', tdp: 60, igpu: false, cores: 4, threads: 8, boost: '4.3GHz', game: 45, prod: 40, tag: '低价够用' },
+      { id: 'cpu-13100f', brand: 'Intel', name: '酷睿 i3-13100F', price: 649, socket: 'LGA1700', tdp: 60, igpu: false, cores: 4, threads: 8, boost: '4.5GHz', game: 52, prod: 46, tag: '入门高频' },
+      { id: 'cpu-12400f', brand: 'Intel', name: '酷睿 i5-12400F', price: 699, socket: 'LGA1700', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '4.4GHz', game: 62, prod: 60, tag: '国民神U' },
+      { id: 'cpu-5600', brand: 'AMD', name: '锐龙 5 5600', price: 699, socket: 'AM4', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '4.4GHz', game: 60, prod: 58, tag: 'AM4 甜点' },
+      { id: 'cpu-5600g', brand: 'AMD', name: '锐龙 5 5600G', price: 799, socket: 'AM4', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '4.4GHz', game: 48, prod: 50, tag: '入门核显' },
+      { id: 'cpu-12400', brand: 'Intel', name: '酷睿 i5-12400', price: 849, socket: 'LGA1700', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '4.4GHz', game: 61, prod: 60, tag: '带核显' },
+      { id: 'cpu-5700x', brand: 'AMD', name: '锐龙 7 5700X', price: 999, socket: 'AM4', tdp: 65, igpu: false, cores: 8, threads: 16, boost: '4.6GHz', game: 66, prod: 66, tag: 'AM4 八核' },
+      { id: 'cpu-7500f', brand: 'AMD', name: '锐龙 5 7500F', price: 999, socket: 'AM5', tdp: 65, igpu: false, cores: 6, threads: 12, boost: '5.0GHz', game: 76, prod: 70, tag: '甜点游戏' },
+      { id: 'cpu-13400f', brand: 'Intel', name: '酷睿 i5-13400F', price: 1049, socket: 'LGA1700', tdp: 65, igpu: false, cores: 10, threads: 16, boost: '4.6GHz', game: 66, prod: 68, tag: '十核办公' },
+      { id: 'cpu-12600kf', brand: 'Intel', name: '酷睿 i5-12600KF', price: 1099, socket: 'LGA1700', tdp: 125, igpu: false, cores: 10, threads: 16, boost: '4.9GHz', game: 72, prod: 70, tag: '超频甜点' },
+      { id: 'cpu-7600', brand: 'AMD', name: '锐龙 5 7600', price: 1199, socket: 'AM5', tdp: 65, igpu: true, cores: 6, threads: 12, boost: '5.1GHz', game: 78, prod: 72, tag: '带核显 AM5' },
+      { id: 'cpu-7700', brand: 'AMD', name: '锐龙 7 7700', price: 1599, socket: 'AM5', tdp: 65, igpu: true, cores: 8, threads: 16, boost: '5.3GHz', game: 82, prod: 80, tag: '八核全能' },
+      { id: 'cpu-13600kf', brand: 'Intel', name: '酷睿 i5-13600KF', price: 1599, socket: 'LGA1700', tdp: 125, igpu: false, cores: 14, threads: 20, boost: '5.1GHz', game: 82, prod: 82, tag: '中端卷王' },
+      { id: 'cpu-14600kf', brand: 'Intel', name: '酷睿 i5-14600KF', price: 1799, socket: 'LGA1700', tdp: 125, igpu: false, cores: 14, threads: 20, boost: '5.3GHz', game: 85, prod: 86, tag: '游戏生产力' },
+      { id: 'cpu-245k', brand: 'Intel', name: '酷睿 Ultra 5 245K', price: 1899, socket: 'LGA1851', tdp: 125, igpu: true, cores: 14, threads: 14, boost: '5.2GHz', game: 84, prod: 86, tag: '新平台入门' },
+      { id: 'cpu-9700x', brand: 'AMD', name: '锐龙 7 9700X', price: 2299, socket: 'AM5', tdp: 65, igpu: true, cores: 8, threads: 16, boost: '5.5GHz', game: 86, prod: 84, tag: 'Zen5 甜点' },
+      { id: 'cpu-265k', brand: 'Intel', name: '酷睿 Ultra 7 265K', price: 2599, socket: 'LGA1851', tdp: 125, igpu: true, cores: 20, threads: 20, boost: '5.5GHz', game: 88, prod: 95, tag: '生产力强' },
+      { id: 'cpu-7800x3d', brand: 'AMD', name: '锐龙 7 7800X3D', price: 2599, socket: 'AM5', tdp: 120, igpu: true, cores: 8, threads: 16, boost: '5.0GHz', game: 100, prod: 80, tag: '游戏之王' },
+      { id: 'cpu-14700kf', brand: 'Intel', name: '酷睿 i7-14700KF', price: 2599, socket: 'LGA1700', tdp: 125, igpu: false, cores: 20, threads: 28, boost: '5.6GHz', game: 88, prod: 92, tag: '二十核猛兽' },
+      { id: 'cpu-9900x', brand: 'AMD', name: '锐龙 9 9900X', price: 2999, socket: 'AM5', tdp: 120, igpu: true, cores: 12, threads: 24, boost: '5.6GHz', game: 88, prod: 92, tag: '十二核全能' },
+      { id: 'cpu-9800x3d', brand: 'AMD', name: '锐龙 7 9800X3D', price: 3399, socket: 'AM5', tdp: 120, igpu: true, cores: 8, threads: 16, boost: '5.2GHz', game: 100, prod: 89, tag: '旗舰游戏' },
+      { id: 'cpu-14900k', brand: 'Intel', name: '酷睿 i9-14900K', price: 4299, socket: 'LGA1700', tdp: 125, igpu: true, cores: 24, threads: 32, boost: '6.0GHz', game: 93, prod: 99, tag: '旗舰全能' },
+      { id: 'cpu-285k', brand: 'Intel', name: '酷睿 Ultra 9 285K', price: 4299, socket: 'LGA1851', tdp: 125, igpu: true, cores: 24, threads: 24, boost: '5.7GHz', game: 89, prod: 100, tag: '旗舰创作' },
+      { id: 'cpu-9950x', brand: 'AMD', name: '锐龙 9 9950X', price: 4999, socket: 'AM5', tdp: 170, igpu: true, cores: 16, threads: 32, boost: '5.7GHz', game: 88, prod: 100, tag: '十六核旗舰' },
+      { id: 'cpu-9950x3d', brand: 'AMD', name: '锐龙 9 9950X3D', price: 6999, socket: 'AM5', tdp: 170, igpu: true, cores: 16, threads: 32, boost: '5.7GHz', game: 100, prod: 100, tag: '双料旗舰' }
+    ],
+    motherboard: [
+      { id: 'mb-h610m-k-d4', brand: '华硕', name: 'PRIME H610M-K D4', price: 599, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 2, m2Slots: 1, wifi: false, tag: '入门稳定' },
+      { id: 'mb-b550m-pro-vdh', brand: '微星', name: 'B550M PRO-VDH WIFI', price: 699, socket: 'AM4', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 1, wifi: true, tag: 'AM4 板U' },
+      { id: 'mb-b760m-bomber-d4', brand: '微星', name: 'PRO B760M BOMBER DDR4', price: 699, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 2, m2Slots: 1, wifi: false, tag: '性价比' },
+      { id: 'mb-b760m-a-d4', brand: '微星', name: 'PRO B760M-A WIFI DDR4', price: 899, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '大板扩展' },
+      { id: 'mb-tuf-b550-plus', brand: '华硕', name: 'TUF GAMING B550-PLUS WIFI II', price: 899, socket: 'AM4', ramType: 'DDR4', formFactor: 'ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: 'AM4 大板' },
+      { id: 'mb-b650m-gaming-plus', brand: '微星', name: 'B650M GAMING PLUS WIFI', price: 999, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: 'AM5 入门' },
+      { id: 'mb-tuf-b760m-plus-d4', brand: '华硕', name: 'TUF GAMING B760M-PLUS WIFI D4', price: 1099, socket: 'LGA1700', ramType: 'DDR4', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '重炮手 D4' },
+      { id: 'mb-b760m-mortar-d5', brand: '微星', name: 'MAG B760M MORTAR WIFI II', price: 1299, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: '迫击炮' },
+      { id: 'mb-b650m-plus', brand: '华硕', name: 'TUF GAMING B650M-PLUS WIFI', price: 1299, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 2, wifi: true, tag: '重炮手' },
+      { id: 'mb-b860m-mortar', brand: '微星', name: 'MAG B860M MORTAR WIFI', price: 1499, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'B860 性价比' },
+      { id: 'mb-b850m-mortar', brand: '微星', name: 'MAG B850M MORTAR WIFI', price: 1499, socket: 'AM5', ramType: 'DDR5', formFactor: 'M-ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'B850 迫击炮' },
+      { id: 'mb-b760i-aorus', brand: '技嘉', name: 'B760I AORUS PRO', price: 1699, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 小板' },
+      { id: 'mb-b650i-edge', brand: '微星', name: 'MPG B650I EDGE WIFI', price: 1799, socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 甜品' },
+      { id: 'mb-b760-f', brand: '华硕', name: 'ROG STRIX B760-F GAMING WIFI', price: 1899, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 3, wifi: true, tag: 'ROG 大板' },
+      { id: 'mb-b860-i', brand: '华硕', name: 'ROG STRIX B860-I GAMING WIFI', price: 1999, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 新平台' },
+      { id: 'mb-b650e-i', brand: '华硕', name: 'ROG STRIX B650E-I GAMING WIFI', price: 2199, socket: 'AM5', ramType: 'DDR5', formFactor: 'ITX', ramSlots: 2, m2Slots: 2, wifi: true, tag: 'ITX 旗舰' },
+      { id: 'mb-z790-edge', brand: '微星', name: 'MPG Z790 EDGE WIFI', price: 2499, socket: 'LGA1700', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'Z790 中高端' },
+      { id: 'mb-z890-a', brand: '华硕', name: 'ROG STRIX Z890-A GAMING WIFI', price: 3299, socket: 'LGA1851', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'Z890 旗舰' },
+      { id: 'mb-x870e-carbon', brand: '微星', name: 'MPG X870E CARBON WIFI', price: 3899, socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: '旗舰 X870E' },
+      { id: 'mb-x870e-e', brand: '华硕', name: 'ROG STRIX X870E-E GAMING WIFI', price: 4299, socket: 'AM5', ramType: 'DDR5', formFactor: 'ATX', ramSlots: 4, m2Slots: 4, wifi: true, tag: 'ROG 旗舰' }
+    ],
+    ram: [
+      { id: 'ram-fury-16-d4', brand: '金士顿', name: 'FURY 野兽 16GB (8G×2) DDR4 3200', price: 329, type: 'DDR4', capacity: 16, speed: 3200, modules: 2, tag: '入门双通道' },
+      { id: 'ram-tiance-32-d4', brand: '光威', name: '天策 32GB (16G×2) DDR4 3600', price: 469, type: 'DDR4', capacity: 32, speed: 3600, modules: 2, tag: '大容量 DDR4' },
+      { id: 'ram-silver-16-d5', brand: '金百达', name: '银爵 16GB (8G×2) DDR5 6000', price: 399, type: 'DDR5', capacity: 16, speed: 6000, modules: 2, tag: 'DDR5 入门' },
+      { id: 'ram-fury-16-d5-single', brand: '金士顿', name: 'FURY 野兽 16GB (16G×1) DDR5 5600', price: 429, type: 'DDR5', capacity: 16, speed: 5600, modules: 1, tag: '单条可扩展' },
+      { id: 'ram-blade-32-d5', brand: '金百达', name: '星刃 32GB (16G×2) DDR5 6000 C30', price: 799, type: 'DDR5', capacity: 32, speed: 6000, modules: 2, tag: '甜点 32G' },
+      { id: 'ram-vengeance-32-d5', brand: '海盗船', name: '复仇者 32GB (16G×2) DDR5 6400', price: 899, type: 'DDR5', capacity: 32, speed: 6400, modules: 2, tag: '高频 32G' },
+      { id: 'ram-trident-d4-32', brand: '芝奇', name: '皇家戟 32GB (16G×2) DDR4 3600', price: 999, type: 'DDR4', capacity: 32, speed: 3600, modules: 2, tag: 'DDR4 颜值' },
+      { id: 'ram-trident-z5-32', brand: '芝奇', name: '幻锋戟 32GB (16G×2) DDR5 7200', price: 1199, type: 'DDR5', capacity: 32, speed: 7200, modules: 2, tag: '高频 7200' },
+      { id: 'ram-blade-48-d5', brand: '金百达', name: '刃 48GB (24G×2) DDR5 6400', price: 1299, type: 'DDR5', capacity: 48, speed: 6400, modules: 2, tag: '新潮 48G' },
+      { id: 'ram-crucial-64-d5', brand: '英睿达', name: 'Pro 64GB (32G×2) DDR5 5600', price: 1499, type: 'DDR5', capacity: 64, speed: 5600, modules: 2, tag: '大容量 64G' },
+      { id: 'ram-trident-64-d5', brand: '芝奇', name: '皇家戟 64GB (32G×2) DDR5 6000 C30', price: 1799, type: 'DDR5', capacity: 64, speed: 6000, modules: 2, tag: '旗舰 64G' },
+      { id: 'ram-corsair-96-d5', brand: '海盗船', name: '复仇者 96GB (48G×2) DDR5 6000', price: 2699, type: 'DDR5', capacity: 96, speed: 6000, modules: 2, tag: '海量 96G' }
+    ],
+    gpu: [
+      { id: 'gpu-igpu', brand: 'INTEGRATED', name: '使用 CPU 核显输出', price: 0, integrated: true, length: 0, tdp: 0, vram: '共享', game: 15, prod: 20, tag: '核显方案' },
+      { id: 'gpu-7600', brand: '蓝宝石', name: 'RX 7600 白金版 8G', price: 1799, length: 240, tdp: 165, vram: '8GB', game: 58, prod: 52, tag: '1080P 甜点' },
+      { id: 'gpu-b580', brand: '蓝戟', name: 'Arc B580 12G', price: 1999, length: 272, tdp: 190, vram: '12GB', game: 64, prod: 64, tag: '大显存性价比' },
+      { id: 'gpu-4060', brand: '华硕', name: 'DUAL RTX 4060 O8G', price: 2199, length: 227, tdp: 115, vram: '8GB', game: 62, prod: 60, tag: '低功耗甜点' },
+      { id: 'gpu-5060', brand: '微星', name: 'RTX 5060 万图师 8G', price: 2499, length: 245, tdp: 145, vram: '8GB', game: 68, prod: 64, tag: '新品 1080P' },
+      { id: 'gpu-4060ti', brand: '七彩虹', name: '战斧 RTX 4060 Ti 8G', price: 2999, length: 255, tdp: 160, vram: '8GB', game: 70, prod: 68, tag: '1080P 进阶' },
+      { id: 'gpu-7700xt', brand: '蓝宝石', name: 'RX 7700 XT 极地版 12G', price: 3299, length: 280, tdp: 245, vram: '12GB', game: 77, prod: 74, tag: '2K 入门' },
+      { id: 'gpu-7800xt', brand: '蓝宝石', name: 'RX 7800 XT 超白金 16G', price: 3999, length: 320, tdp: 263, vram: '16GB', game: 85, prod: 82, tag: '2K 大显存' },
+      { id: 'gpu-4070s', brand: '微星', name: 'RTX 4070 SUPER 万图师 12G', price: 4999, length: 242, tdp: 220, vram: '12GB', game: 86, prod: 84, tag: '2K 光追' },
+      { id: 'gpu-5070', brand: '微星', name: 'RTX 5070 万图师 12G', price: 4999, length: 242, tdp: 250, vram: '12GB', game: 89, prod: 88, tag: '新品 2K' },
+      { id: 'gpu-9070xt', brand: '蓝宝石', name: 'RX 9070 XT 超白金 16G', price: 5499, length: 325, tdp: 304, vram: '16GB', game: 93, prod: 90, tag: '新品 2K 旗舰' },
+      { id: 'gpu-4070tis', brand: '华硕', name: 'TUF RTX 4070 Ti SUPER 16G', price: 6499, length: 305, tdp: 285, vram: '16GB', game: 92, prod: 90, tag: '2K 高刷 / 4K 入门' },
+      { id: 'gpu-5070ti', brand: '微星', name: 'RTX 5070 Ti 万图师 16G', price: 6999, length: 300, tdp: 300, vram: '16GB', game: 96, prod: 94, tag: '4K 甜点' },
+      { id: 'gpu-7900xtx', brand: '蓝宝石', name: 'RX 7900 XTX 超白金 24G', price: 6999, length: 320, tdp: 355, vram: '24GB', game: 94, prod: 90, tag: '大显存旗舰' },
+      { id: 'gpu-5080', brand: '微星', name: 'RTX 5080 魔龙 16G', price: 10999, length: 337, tdp: 360, vram: '16GB', game: 100, prod: 96, tag: '4K 旗舰' },
+      { id: 'gpu-5090', brand: '微星', name: 'RTX 5090 魔龙 32G', price: 21999, length: 348, tdp: 575, vram: '32GB', game: 100, prod: 100, tag: '核弹旗舰' }
+    ],
+    storage: [
+      { id: 'ssd-tiplus500', brand: '致态', name: 'TiPlus7100 500GB', price: 329, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '500GB', read: '7000MB/s', score: 82, tag: '系统盘够用' },
+      { id: 'hdd-barracuda-2t', brand: '希捷', name: '酷鱼 2TB 7200转', price: 399, kind: 'HDD', interface: 'SATA', capacity: '2TB', read: '7200RPM', score: 35, tag: '仓库盘' },
+      { id: 'ssd-exceria-g2-1t', brand: '铠侠', name: 'EXCERIA G2 1TB', price: 429, kind: 'NVMe', interface: 'PCIe 3.0', capacity: '1TB', read: '2100MB/s', score: 76, tag: '入门 1TB' },
+      { id: 'ssd-ti600-1t', brand: '致态', name: 'Ti600 1TB', price: 459, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7000MB/s', score: 88, tag: '低价 1TB' },
+      { id: 'ssd-sa510-1t', brand: '西部数据', name: '蓝盘 SA510 1TB', price: 499, kind: 'SATA', interface: 'SATA', capacity: '1TB', read: '560MB/s', score: 72, tag: 'SATA 盘' },
+      { id: 'ssd-tiplus1t', brand: '致态', name: 'TiPlus7100 1TB', price: 599, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7000MB/s', score: 90, tag: '甜点 1TB' },
+      { id: 'hdd-barracuda-4t', brand: '希捷', name: '酷鱼 4TB 5400转', price: 649, kind: 'HDD', interface: 'SATA', capacity: '4TB', read: '5400RPM', score: 40, tag: '大仓库盘' },
+      { id: 'ssd-sn850x-1t', brand: '西部数据', name: 'WD_BLACK SN850X 1TB', price: 799, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '1TB', read: '7300MB/s', score: 95, tag: '游戏 1TB' },
+      { id: 'ssd-sn850x-2t', brand: '西部数据', name: 'WD_BLACK SN850X 2TB', price: 1199, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '2TB', read: '7300MB/s', score: 97, tag: '游戏 2TB' },
+      { id: 'ssd-990pro-2t', brand: '三星', name: '990 PRO 2TB', price: 1599, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '2TB', read: '7450MB/s', score: 98, tag: '旗舰 2TB' },
+      { id: 'ssd-tipro9000-2t', brand: '致态', name: 'TiPro9000 2TB', price: 1999, kind: 'NVMe', interface: 'PCIe 5.0', capacity: '2TB', read: '14000MB/s', score: 100, tag: 'PCIe 5.0 国产旗舰' },
+      { id: 'ssd-9100pro-2t', brand: '三星', name: '9100 PRO 2TB', price: 2199, kind: 'NVMe', interface: 'PCIe 5.0', capacity: '2TB', read: '14800MB/s', score: 100, tag: 'PCIe 5.0 旗舰' },
+      { id: 'ssd-990pro-4t', brand: '三星', name: '990 PRO 4TB', price: 2899, kind: 'NVMe', interface: 'PCIe 4.0', capacity: '4TB', read: '7450MB/s', score: 100, tag: '海量 4TB' }
+    ],
+    psu: [
+      { id: 'psu-wd500k', brand: '航嘉', name: 'WD500K 500W 铜牌', price: 269, watt: 500, efficiency: '铜牌', form: 'ATX', modular: '非模组', tag: '入门稳定' },
+      { id: 'psu-a550bn', brand: '微星', name: 'MAG A550BN 550W 铜牌', price: 299, watt: 550, efficiency: '铜牌', form: 'ATX', modular: '非模组', tag: '甜点够用' },
+      { id: 'psu-x7-750', brand: '长城', name: 'X7 750W 金牌全模', price: 499, watt: 750, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '性价比金牌' },
+      { id: 'psu-a650gl', brand: '微星', name: 'MAG A650GL 650W 金牌全模', price: 529, watt: 650, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '金牌全模' },
+      { id: 'psu-leadex-850', brand: '振华', name: 'LEADEX III 850W 金牌全模', price: 699, watt: 850, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '高规余量' },
+      { id: 'psu-tf750-sfx', brand: '长城', name: '猎金部落 TF750 750W SFX 金牌', price: 729, watt: 750, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 性价比' },
+      { id: 'psu-sgx-650', brand: '海韵', name: 'FOCUS SGX-650 650W SFX 金牌', price: 899, watt: 650, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 小电源' },
+      { id: 'psu-a1000g', brand: '微星', name: 'MPG A1000G 1000W 金牌全模', price: 999, watt: 1000, efficiency: '金牌', form: 'ATX', modular: '全模组', tag: '旗舰供电' },
+      { id: 'psu-v850-sfx', brand: '酷冷至尊', name: 'V850 SFX Gold 850W SFX 金牌', price: 1299, watt: 850, efficiency: '金牌', form: 'SFX', modular: '全模组', tag: 'SFX 高功率' },
+      { id: 'psu-prime-1300', brand: '海韵', name: 'PRIME TX-1300 1300W 钛金全模', price: 2299, watt: 1300, efficiency: '钛金', form: 'ATX', modular: '全模组', tag: '顶配钛金' }
+    ],
+    pcCase: [
+      { id: 'case-m2', brand: '先马', name: '平头哥 M2', price: 129, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 320, maxCoolerHeight: 165, radiators: [240], psuSupport: ['ATX'], tag: '百元实用' },
+      { id: 'case-s920', brand: '航嘉', name: 'S920 暴风眼', price: 269, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 360, maxCoolerHeight: 165, radiators: [240, 360], psuSupport: ['ATX'], tag: '海景房入门' },
+      { id: 'case-d31', brand: '乔思伯', name: 'D31 标准版', price: 359, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 355, maxCoolerHeight: 165, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '桌面美学' },
+      { id: 'case-q300l', brand: '酷冷至尊', name: 'Q300L V2', price: 399, formFactors: ['M-ATX', 'ITX'], maxGpuLength: 360, maxCoolerHeight: 159, radiators: [240, 280], psuSupport: ['ATX'], tag: 'Matx 百搭' },
+      { id: 'case-a4', brand: '乔思伯', name: 'A4 小钢炮', price: 399, formFactors: ['ITX'], maxGpuLength: 325, maxCoolerHeight: 60, radiators: [240], psuSupport: ['SFX'], tag: '10L ITX' },
+      { id: 'case-td500', brand: '酷冷至尊', name: 'TD500 Mesh V2', price: 499, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 410, maxCoolerHeight: 165, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '风道优秀' },
+      { id: 'case-tuf-gt302', brand: '华硕', name: 'TUF GAMING GT302 装备库', price: 699, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 407, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: 'TUF 风道' },
+      { id: 'case-5000d', brand: '海盗船', name: '5000D AIRFLOW', price: 899, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 420, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '中塔风道' },
+      { id: 'case-a4h2o', brand: '联力', name: 'A4-H2O', price: 899, formFactors: ['ITX'], maxGpuLength: 322, maxCoolerHeight: 55, radiators: [240], psuSupport: ['SFX'], tag: 'ITX 水冷' },
+      { id: 'case-o11d-evo', brand: '联力', name: '包豪斯 O11D EVO', price: 999, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 423, maxCoolerHeight: 167, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '旗舰海景房' },
+      { id: 'case-north', brand: '分形工艺', name: 'North 胡桃木中塔', price: 1299, formFactors: ['ATX', 'M-ATX', 'ITX'], maxGpuLength: 355, maxCoolerHeight: 170, radiators: [240, 280, 360], psuSupport: ['ATX'], tag: '胡桃木颜值' }
+    ],
+    cooler: [
+      { id: 'cooler-ax120', brand: '利民', name: 'AX120 R SE 风冷', price: 89, type: 'air', height: 148, tdp: 180, tag: '百元神器' },
+      { id: 'cooler-pa120', brand: '利民', name: 'PA120 SE 风冷', price: 159, type: 'air', height: 155, tdp: 245, tag: '双塔甜点' },
+      { id: 'cooler-axp90', brand: '利民', name: 'AXP90-X47 下压风冷', price: 169, type: 'air', height: 47, tdp: 100, lowProfile: true, tag: 'ITX 专用' },
+      { id: 'cooler-axp120', brand: '利民', name: 'AXP120-X67 下压风冷', price: 189, type: 'air', height: 67, tdp: 140, lowProfile: true, tag: 'ITX 下压' },
+      { id: 'cooler-ae240', brand: '利民', name: 'AE240 水冷', price: 279, type: 'aio', radiator: 240, tdp: 250, tag: '240 水冷' },
+      { id: 'cooler-fc140', brand: '利民', name: 'FC140 风冷', price: 279, type: 'air', height: 158, tdp: 275, tag: '风冷旗舰' },
+      { id: 'cooler-ak620', brand: '九州风神', name: 'AK620 数显版', price: 359, type: 'air', height: 162, tdp: 260, tag: '颜值数显' },
+      { id: 'cooler-ls240', brand: '九州风神', name: '冰堡垒 240 水冷', price: 399, type: 'aio', radiator: 240, tdp: 250, tag: '240 水冷 ARGB' },
+      { id: 'cooler-prism-360', brand: '利民', name: '冰封棱镜 360 水冷', price: 499, type: 'aio', radiator: 360, tdp: 300, tag: '360 水冷' },
+      { id: 'cooler-b360', brand: '瓦尔基里', name: 'B360 水冷', price: 599, type: 'aio', radiator: 360, tdp: 300, tag: '性价比 360' },
+      { id: 'cooler-lt720', brand: '九州风神', name: 'LT720 360 水冷', price: 699, type: 'aio', radiator: 360, tdp: 300, tag: '高端 360' },
+      { id: 'cooler-nhd15', brand: '猫头鹰', name: 'NH-D15 chromax.black 风冷', price: 899, type: 'air', height: 165, tdp: 280, tag: '风冷之王' }
+    ],
+
+    /* ============================== 外设（均可选） ============================== */
+    monitor: [
+      { id: 'mon-redmi-a27', brand: '红米', name: 'A27 27英寸', price: 499, size: 27, resolution: '1920×1080', refresh: 100, panel: 'IPS', demand: 40, tag: '入门办公' },
+      { id: 'mon-p24a2g', brand: '泰坦军团', name: 'P24A2G 24英寸', price: 599, size: 24, resolution: '1920×1080', refresh: 165, panel: 'IPS', demand: 55, tag: '电竞入门' },
+      { id: 'mon-q27g3s', brand: 'AOC', name: 'Q27G3S 27英寸', price: 1199, size: 27, resolution: '2560×1440', refresh: 180, panel: 'Fast IPS', demand: 76, tag: '2K 性价比' },
+      { id: 'mon-vg27aq3a', brand: '华硕', name: 'TUF VG27AQ3A 27英寸', price: 1499, size: 27, resolution: '2560×1440', refresh: 180, panel: 'Fast IPS', demand: 75, tag: '2K 高刷甜点' },
+      { id: 'mon-27gp850', brand: 'LG', name: '27GP850 27英寸', price: 1999, size: 27, resolution: '2560×1440', refresh: 165, panel: 'Nano IPS', demand: 75, tag: 'Nano IPS' },
+      { id: 'mon-u2724d', brand: '戴尔', name: 'U2724D 27英寸', price: 2799, size: 27, resolution: '2560×1440', refresh: 120, panel: 'IPS Black', demand: 68, tag: '办公设计' },
+      { id: 'mon-u2723qe', brand: '戴尔', name: 'U2723QE 27英寸', price: 3499, size: 27, resolution: '3840×2160', refresh: 60, panel: 'IPS Black', demand: 80, tag: '4K 设计办公' },
+      { id: 'mon-pg27ucdm', brand: '华硕', name: 'ROG PG27UCDM 27英寸', price: 6999, size: 27, resolution: '3840×2160', refresh: 240, panel: 'QD-OLED', demand: 100, tag: 'QD-OLED 旗舰' },
+      { id: 'mon-32gs95ue', brand: 'LG', name: '32GS95UE 32英寸', price: 8999, size: 32, resolution: '3840×2160', refresh: 240, panel: 'OLED', demand: 100, tag: '4K OLED 旗舰' },
+      { id: 'mon-g9', brand: '三星', name: '玄龙骑士 G9 49英寸', price: 8999, size: 49, resolution: '5120×1440', refresh: 240, panel: 'Mini-LED', demand: 95, tag: '超宽带鱼屏' }
+    ],
+    keyboard: [
+      { id: 'kb-logi-k120', brand: '罗技', name: 'K120 有线键盘', price: 79, type: '薄膜', toggle: '静音薄膜', connection: '有线', tag: '办公耐用' },
+      { id: 'kb-rapoo-v500pro', brand: '雷柏', name: 'V500PRO 机械键盘', price: 149, type: '机械', toggle: '青轴 / 红轴', connection: '有线', tag: '入门机械' },
+      { id: 'kb-logi-k380', brand: '罗技', name: 'K380 多设备键盘', price: 199, type: '薄膜', toggle: '圆形键帽', connection: '蓝牙', tag: '多设备办公' },
+      { id: 'kb-aula-f87', brand: '狼蛛', name: 'F87 机械键盘', price: 249, type: '机械', toggle: 'Gasket 结构', connection: '三模', tag: '客制化入门' },
+      { id: 'kb-rk-r75', brand: 'RK', name: 'R75 三模机械键盘', price: 299, type: '机械', toggle: 'Gasket 结构', connection: '三模', tag: '75% 三模' },
+      { id: 'kb-cherry-mx30s', brand: '樱桃', name: 'MX Board 3.0S 机械键盘', price: 499, type: '机械', toggle: 'CHERRY 原厂轴', connection: '有线', tag: '原厂轴' },
+      { id: 'kb-keychron-k8pro', brand: 'Keychron', name: 'K8 Pro 机械键盘', price: 799, type: '机械', toggle: 'QMK / VIA', connection: '三模', tag: 'Mac 友好' },
+      { id: 'kb-logi-g913tkl', brand: '罗技', name: 'G913 TKL 无线机械键盘', price: 1099, type: '机械', toggle: 'GL 矮轴', connection: 'LIGHTSPEED 无线', tag: '低延迟无线' }
+    ],
+    mouse: [
+      { id: 'ms-logi-m90', brand: '罗技', name: 'M90 有线鼠标', price: 39, connection: '有线', weight: '85g', dpi: '1000DPI', tag: '办公耐用' },
+      { id: 'ms-logi-m185', brand: '罗技', name: 'M185 无线鼠标', price: 69, connection: '2.4G 无线', weight: '75g', dpi: '1000DPI', tag: '办公无线' },
+      { id: 'ms-razer-deathadder', brand: '雷蛇', name: '炼狱蝰蛇 标准版', price: 149, connection: '有线', weight: '96g', dpi: '6400DPI', tag: '入门游戏' },
+      { id: 'ms-logi-g304', brand: '罗技', name: 'G304 无线游戏鼠标', price: 199, connection: 'LIGHTSPEED 无线', weight: '99g', dpi: '12000DPI', tag: '无线小钢炮' },
+      { id: 'ms-rapoo-vt9pro', brand: '雷柏', name: 'VT9 PRO 双模游戏鼠标', price: 199, connection: '2.4G / 有线', weight: '68g', dpi: '26000DPI', tag: '国产轻量' },
+      { id: 'ms-razer-viper-v3x', brand: '雷蛇', name: '毒蝰 V3 X HyperSpeed', price: 399, connection: '2.4G 无线', weight: '55g', dpi: '18000DPI', tag: '轻量无线' },
+      { id: 'ms-logi-gpxs2', brand: '罗技', name: 'G Pro X SUPERLIGHT 2', price: 1099, connection: 'LIGHTSPEED 无线', weight: '60g', dpi: '32000DPI', tag: '职业之选' },
+      { id: 'ms-zowie-ec2cw', brand: '卓威', name: 'EC2-CW 无线鼠标', price: 1099, connection: '2.4G 无线', weight: '77g', dpi: '3200DPI', tag: 'CS 玩家钟爱' }
+    ],
+    headset: [
+      { id: 'hs-hecate-g2', brand: '漫步者', name: 'HECATE G2 游戏耳机', price: 129, form: '头戴式', connection: '有线', mic: true, noise: '', tag: '入门游戏' },
+      { id: 'hs-razer-blackshark-v2x', brand: '雷蛇', name: '旋风黑鲨 V2 X', price: 299, form: '头戴式', connection: '有线', mic: true, noise: '', tag: '舒适佩戴' },
+      { id: 'hs-logi-g435', brand: '罗技', name: 'G435 无线游戏耳机', price: 449, form: '头戴式', connection: 'LIGHTSPEED 无线', mic: true, noise: '', tag: '轻量无线' },
+      { id: 'hs-hyperx-cloud3', brand: 'HyperX', name: '飓风3 Cloud III', price: 599, form: '头戴式', connection: '有线', mic: true, noise: '', tag: 'FPS 听声辨位' },
+      { id: 'hs-apple-airpods-pro2', brand: '苹果', name: 'AirPods Pro 2', price: 1899, form: '入耳式', connection: '蓝牙', mic: true, noise: '主动降噪', tag: '苹果生态' },
+      { id: 'hs-sony-xm5', brand: '索尼', name: 'WH-1000XM5', price: 2299, form: '头戴式', connection: '蓝牙', mic: true, noise: '主动降噪', tag: '降噪旗舰' }
+    ],
+    speaker: [
+      { id: 'sp-edifier-r12u', brand: '漫步者', name: 'R12U 桌面音箱', price: 99, channels: '2.0 声道', connection: '有线', power: '2×2.5W', tag: '桌面小音箱' },
+      { id: 'sp-edifier-r1080bt', brand: '漫步者', name: 'R1080BT 蓝牙音箱', price: 299, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×12W', tag: '桌面入门' },
+      { id: 'sp-edifier-r1700bt', brand: '漫步者', name: 'R1700BT+ 蓝牙音箱', price: 599, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×20W', tag: '经典 2.0' },
+      { id: 'sp-edifier-s880', brand: '漫步者', name: 'S880 桌面音箱', price: 899, channels: '2.0 声道', connection: '蓝牙 / 有线', power: '2×32W', tag: '桌面高保真' },
+      { id: 'sp-logi-z623', brand: '罗技', name: 'Z623 2.1 音箱', price: 999, channels: '2.1 声道', connection: '有线', power: '总 200W', tag: '低音澎湃' }
+    ],
+    webcam: [
+      { id: 'cam-logi-c270', brand: '罗技', name: 'C270 摄像头', price: 99, resolution: '720P', fps: '30fps', mic: true, tag: '入门网课' },
+      { id: 'cam-razer-kiyo-x', brand: '雷蛇', name: '清姬 X 摄像头', price: 299, resolution: '1080P', fps: '30fps', mic: true, tag: '入门直播' },
+      { id: 'cam-logi-c920', brand: '罗技', name: 'C920 PRO HD 摄像头', price: 399, resolution: '1080P', fps: '30fps', mic: true, tag: '会议直播' },
+      { id: 'cam-logi-brio', brand: '罗技', name: 'BRIO 4K 摄像头', price: 1299, resolution: '4K', fps: '30fps', mic: true, tag: '4K 旗舰' }
+    ]
+  };
+
+  /* ============================== 预设 / 推荐机型 ==============================
+   * uses: 适用场景；tags: ['itx'] 小体积、['value'] 高性价比；featured: 是否展示在「一键抄作业」
+   */
+  const BUILDS = [
+    {
+      id: 'office-lite', model: '轻羽 O1', name: '轻办公核显主机', badge: '入门', featured: true,
+      uses: ['office'], tags: ['value'], budget: 3000,
+      headline: 'R5 5600G · 16G · 500G',
+      blurb: '核显亮机，静音省电，办公网课和影音都够用。',
+      parts: { cpu: 'cpu-5600g', motherboard: 'mb-b550m-pro-vdh', ram: 'ram-fury-16-d4', gpu: 'gpu-igpu', storage: 'ssd-tiplus500', psu: 'psu-wd500k', pcCase: 'case-m2', cooler: 'cooler-ax120' }
+    },
+    {
+      id: 'office-pro', model: '轻羽 O2', name: '全能办公主机', badge: '办公进阶', featured: false,
+      uses: ['office', 'creative'], tags: ['value'], budget: 4000,
+      headline: 'i5-12400 · 32G · 1TB',
+      blurb: '六核带核显，32GB 内存多开网页与文档不卡，适合行政、财务与网课。',
+      parts: { cpu: 'cpu-12400', motherboard: 'mb-b760m-a-d4', ram: 'ram-tiance-32-d4', gpu: 'gpu-igpu', storage: 'ssd-tiplus1t', psu: 'psu-a550bn', pcCase: 'case-m2', cooler: 'cooler-ax120' }
+    },
+    {
+      id: 'game-entry', model: '战斧 G1', name: '入门电竞主机', badge: '学生党', featured: false,
+      uses: ['game'], tags: ['value'], budget: 4800,
+      headline: 'i3-12100F + RX 7600',
+      blurb: '预算有限也能 1080P 流畅玩主流网游和 3A，后续可升级 CPU。',
+      parts: { cpu: 'cpu-12100f', motherboard: 'mb-b760m-bomber-d4', ram: 'ram-fury-16-d4', gpu: 'gpu-7600', storage: 'ssd-tiplus500', psu: 'psu-a550bn', pcCase: 'case-m2', cooler: 'cooler-ax120' }
+    },
+    {
+      id: 'game-sweet', model: '战斧 G2', name: '甜点游戏主机', badge: '甜点', featured: true,
+      uses: ['game'], tags: ['value'], budget: 6500,
+      headline: 'R5 7500F + RTX 4060',
+      blurb: '1080P 高画质通吃，AM5 平台后续还能升级 CPU 与显卡。',
+      parts: { cpu: 'cpu-7500f', motherboard: 'mb-b650m-plus', ram: 'ram-silver-16-d5', gpu: 'gpu-4060', storage: 'ssd-tiplus1t', psu: 'psu-a550bn', pcCase: 'case-m2', cooler: 'cooler-ax120' }
+    },
+    {
+      id: 'game-2k', model: '战斧 G3', name: '2K 高刷主机', badge: '进阶', featured: true,
+      uses: ['game', 'creative'], tags: [], budget: 11000,
+      headline: 'i5-14600KF + RTX 4070 SUPER',
+      blurb: '2K 分辨率高刷游戏与视频剪辑兼顾，万元档均衡之选。',
+      parts: { cpu: 'cpu-14600kf', motherboard: 'mb-b760m-mortar-d5', ram: 'ram-blade-32-d5', gpu: 'gpu-4070s', storage: 'ssd-tiplus1t', psu: 'psu-leadex-850', pcCase: 'case-s920', cooler: 'cooler-pa120' }
+    },
+    {
+      id: 'game-itx', model: '小钢炮 S1', name: 'ITX 迷你主机', badge: '小钢炮', featured: true,
+      uses: ['game'], tags: ['itx'], budget: 12000,
+      headline: 'R5 7500F + RTX 4070 SUPER · ITX',
+      blurb: '约 10L 的小体积，放进书桌不占地，2K 游戏照样能打。',
+      parts: { cpu: 'cpu-7500f', motherboard: 'mb-b650e-i', ram: 'ram-blade-32-d5', gpu: 'gpu-4070s', storage: 'ssd-tiplus1t', psu: 'psu-sgx-650', pcCase: 'case-a4', cooler: 'cooler-ae240' }
+    },
+    {
+      id: 'creator', model: '创界 C1', name: '创作者工作站', badge: '生产力', featured: false,
+      uses: ['creative', 'ai'], tags: [], budget: 15500,
+      headline: 'Ultra 7 265K + RTX 4070 Ti SUPER',
+      blurb: '20 核 CPU 加 16GB 显存，剪辑、三维渲染与本地 AI 绘图都从容。',
+      parts: { cpu: 'cpu-265k', motherboard: 'mb-b860m-mortar', ram: 'ram-vengeance-32-d5', gpu: 'gpu-4070tis', storage: 'ssd-990pro-2t', psu: 'psu-leadex-850', pcCase: 'case-td500', cooler: 'cooler-prism-360' }
+    },
+    {
+      id: 'game-flagship', model: '战斧 G9', name: '旗舰游戏主机', badge: '旗舰', featured: true,
+      uses: ['game', 'creative'], tags: [], budget: 25000,
+      headline: 'R7 9800X3D + RTX 5080',
+      blurb: '3D V-Cache 游戏神 U 配 RTX 5080，4K 高刷与光追全开。',
+      parts: { cpu: 'cpu-9800x3d', motherboard: 'mb-x870e-carbon', ram: 'ram-vengeance-32-d5', gpu: 'gpu-5080', storage: 'ssd-990pro-2t', psu: 'psu-a1000g', pcCase: 'case-o11d-evo', cooler: 'cooler-prism-360' }
+    },
+    {
+      id: 'ai-flagship', model: '算力 A1', name: 'AI 算力工作站', badge: 'AI 旗舰', featured: false,
+      uses: ['ai', 'creative'], tags: [], budget: 40000,
+      headline: 'R9 9950X + RTX 5090',
+      blurb: '16 核 32 线程加 32GB 显存，本地大模型微调、8K 渲染一步到位。',
+      parts: { cpu: 'cpu-9950x', motherboard: 'mb-x870e-carbon', ram: 'ram-trident-64-d5', gpu: 'gpu-5090', storage: 'ssd-990pro-2t', psu: 'psu-prime-1300', pcCase: 'case-o11d-evo', cooler: 'cooler-prism-360' }
+    }
+  ];
+
+  return { CORE_CATEGORIES, PERIPHERAL_CATEGORIES, USE_CASES, PARTS, BUILDS };
+});
+</script>
+<script>/* 装机工坊 · 核心逻辑（兼容性 / 功耗 / 性能 / 推荐 / 产品插图）
+ * 没有 DOM 依赖，可直接在 Node 里做单元测试。
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./data.js'));
+  else root.ZJCore = factory(root.ZJData);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (Data) {
+  'use strict';
+
+  const CORE_CATEGORIES = Data.CORE_CATEGORIES;
+  const PERIPHERAL_CATEGORIES = Data.PERIPHERAL_CATEGORIES;
+  const CATEGORIES = CORE_CATEGORIES.concat(PERIPHERAL_CATEGORIES);
+  const CORE_KEYS = CORE_CATEGORIES.map(function (c) { return c.key; });
+  const PERIPHERAL_KEYS = PERIPHERAL_CATEGORIES.map(function (c) { return c.key; });
+  const CATEGORY_MAP = {};
+  CATEGORIES.forEach(function (c) { CATEGORY_MAP[c.key] = c; });
+  const PARTS = Data.PARTS;
+  const BUILDS = Data.BUILDS;
+  const USE_CASES = Data.USE_CASES;
+  const DEFAULT_BUDGET = 6500;
+  const STORE_KEY = 'zhuangji-builder-v2';
+
+  /* ------------------------------ 基础工具 ------------------------------ */
+  function formatMoney(n) {
+    // 不依赖 Intl，保证在微信小程序等 JS 引擎里也能稳定输出千分位
+    const v = Math.round(Number(n) || 0);
+    return '¥' + String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function createEmptyState(budget) {
+    const parts = {};
+    CATEGORIES.forEach(function (c) { parts[c.key] = null; });
+    return { parts: parts, budget: budget == null ? DEFAULT_BUDGET : budget };
+  }
+
+  function normalizeState(raw) {
+    const state = createEmptyState();
+    if (!raw || typeof raw !== 'object') return state;
+    if (raw.parts && typeof raw.parts === 'object') {
+      CATEGORIES.forEach(function (c) {
+        const id = raw.parts[c.key];
+        if (typeof id === 'string' && PARTS[c.key].some(function (p) { return p.id === id; })) state.parts[c.key] = id;
+      });
+    }
+    const b = Number(raw.budget);
+    if (Number.isFinite(b) && b >= 0) state.budget = Math.min(9999999, Math.round(b));
+    return state;
+  }
+
+  function findPart(state, key) {
+    if (!state || !state.parts) return null;
+    const id = state.parts[key];
+    if (!id) return null;
+    const list = PARTS[key] || [];
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function getSelected(state) {
+    const out = {};
+    CATEGORIES.forEach(function (c) { out[c.key] = findPart(state, c.key); });
+    return out;
+  }
+
+  function displayName(part) {
+    if (!part) return '';
+    if (part.integrated) return '使用 CPU 核显输出';
+    return (part.brand ? part.brand + ' ' : '') + part.name;
+  }
+
+  function getSpecs(catKey, p) {
+    if (!p) return [];
+    switch (catKey) {
+      case 'cpu': return [p.cores + '核' + p.threads + '线程', p.socket, p.tdp + 'W', p.boost, p.igpu ? '带核显' : '无核显'];
+      case 'motherboard': return [p.socket, p.ramType, p.formFactor, 'M.2 ×' + p.m2Slots, p.wifi ? '带 WiFi' : '无 WiFi'];
+      case 'ram': return [p.type, p.capacity + 'GB', p.speed + 'MHz', (p.capacity / p.modules) + 'G×' + p.modules];
+      case 'gpu': return p.integrated ? ['无需独立显卡', '0W 额外功耗', '需 CPU 带核显'] : [p.vram, '长 ' + p.length + 'mm', p.tdp + 'W'];
+      case 'storage': return [p.kind === 'HDD' ? '3.5 英寸 HDD' : p.kind === 'SATA' ? '2.5 英寸 SATA SSD' : 'M.2 NVMe', p.interface, p.capacity, p.read];
+      case 'psu': return [p.watt + 'W', p.efficiency + '认证', p.form, p.modular];
+      case 'pcCase': return ['主板 ' + p.formFactors.join(' / '), '显卡 ≤ ' + p.maxGpuLength + 'mm', '风冷 ≤ ' + p.maxCoolerHeight + 'mm', '冷排 ' + (p.radiators.length ? p.radiators.join(' / ') : '不支持'), '电源 ' + p.psuSupport.join(' / ')];
+      case 'cooler': return p.type === 'aio' ? [p.radiator + 'mm 一体水冷', '解热 ' + p.tdp + 'W'] : [p.lowProfile ? '下压风冷' : '塔式风冷', '高 ' + p.height + 'mm', '解热 ' + p.tdp + 'W'];
+      case 'monitor': return [p.size + '英寸', p.resolution, p.refresh + 'Hz', p.panel];
+      case 'keyboard': return [p.type, p.toggle, p.connection];
+      case 'mouse': return [p.connection, p.weight, p.dpi];
+      case 'headset': return [p.form, p.connection, p.mic ? '带麦克风' : '无麦克风'].concat(p.noise ? [p.noise] : []);
+      case 'speaker': return [p.channels, p.connection, p.power];
+      case 'webcam': return [p.resolution, p.fps, p.mic ? '带麦克风' : '无麦克风'];
+      default: return [];
+    }
+  }
+
+  /* ------------------------------ 价格 / 进度 ------------------------------ */
+  function priceOf(state, keys) {
+    let sum = 0;
+    keys.forEach(function (k) { const p = findPart(state, k); if (p) sum += p.price; });
+    return sum;
+  }
+  function coreTotal(state) { return priceOf(state, CORE_KEYS); }
+  function peripheralTotal(state) { return priceOf(state, PERIPHERAL_KEYS); }
+  function totalPrice(state) { return priceOf(state, CATEGORIES.map(function (c) { return c.key; })); }
+
+  function getMissing(state) {
+    return CORE_KEYS.filter(function (k) { return !findPart(state, k); });
+  }
+  function getPeripheralSelected(state) {
+    return PERIPHERAL_KEYS.filter(function (k) { return !!findPart(state, k); });
+  }
+
+  /* ------------------------------ 功耗 / 性能 ------------------------------ */
+  function estimatePower(state) {
+    const s = getSelected(state);
+    const total = 60
+      + (s.cpu ? s.cpu.tdp : 0)
+      + (s.gpu && !s.gpu.integrated ? s.gpu.tdp : 0)
+      + (s.ram ? s.ram.modules * 3 : 0)
+      + (s.storage ? 8 : 0)
+      + (s.cooler ? (s.cooler.type === 'aio' ? 10 : 5) : 0);
+    const known = !!s.cpu;
+    const recommended = known ? Math.ceil((total * 1.35) / 50) * 50 : null;
+    return { total: total, known: known, recommended: recommended };
+  }
+
+  function ramScore(ram) {
+    if (!ram) return 0;
+    return Math.max(0, Math.min(100, Math.round(35 + ram.capacity * 1.05 + (ram.type === 'DDR5' ? 8 : 0) + (ram.speed >= 6000 ? 7 : 0))));
+  }
+
+  const IGPU_FALLBACK = { game: 15, prod: 20 };
+  function effectiveGpu(cpu, gpu) {
+    if (gpu) return gpu;
+    if (cpu && cpu.igpu) return IGPU_FALLBACK;
+    return null;
+  }
+
+  function getScores(state) {
+    const s = getSelected(state);
+    if (!s.cpu) return { game: null, prod: null };
+    const eg = effectiveGpu(s.cpu, s.gpu);
+    const game = eg ? Math.round(0.35 * s.cpu.game + 0.65 * eg.game) : null;
+    const prod = (eg && s.ram && s.storage)
+      ? Math.round(0.55 * s.cpu.prod + 0.2 * eg.prod + 0.15 * ramScore(s.ram) + 0.1 * s.storage.score)
+      : null;
+    return { game: game, prod: prod };
+  }
+
+  /* ------------------------------ 兼容性校验 ------------------------------ */
+  function validate(state) {
+    const s = getSelected(state);
+    const issues = [];
+    function add(level, key, text, cats) { issues.push({ level: level, key: key, text: text, cats: cats }); }
+
+    if (s.cpu && s.motherboard && s.cpu.socket !== s.motherboard.socket) {
+      add('error', 'socket', 'CPU 接口 ' + s.cpu.socket + ' 与主板插槽 ' + s.motherboard.socket + ' 不匹配', ['cpu', 'motherboard']);
+    }
+    if (s.ram && s.motherboard) {
+      if (s.ram.type !== s.motherboard.ramType) {
+        add('error', 'ram-type', '内存是 ' + s.ram.type + '，主板只支持 ' + s.motherboard.ramType, ['ram', 'motherboard']);
+      }
+      if (s.ram.modules > s.motherboard.ramSlots) {
+        add('error', 'ram-slots', '内存需要 ' + s.ram.modules + ' 个插槽，主板只有 ' + s.motherboard.ramSlots + ' 个', ['ram', 'motherboard']);
+      }
+    }
+    if (s.motherboard && s.pcCase && s.pcCase.formFactors.indexOf(s.motherboard.formFactor) === -1) {
+      add('error', 'form-factor', '主板板型 ' + s.motherboard.formFactor + ' 装不进只支持 ' + s.pcCase.formFactors.join('/') + ' 的机箱', ['motherboard', 'pcCase']);
+    }
+    if (s.gpu && !s.gpu.integrated && s.pcCase && s.gpu.length > s.pcCase.maxGpuLength) {
+      add('error', 'gpu-length', '显卡长 ' + s.gpu.length + 'mm，超过机箱限长 ' + s.pcCase.maxGpuLength + 'mm', ['gpu', 'pcCase']);
+    }
+    if (s.gpu && s.gpu.integrated && s.cpu && !s.cpu.igpu) {
+      add('error', 'igpu', s.cpu.brand + ' ' + s.cpu.name + ' 不带核显，无法使用核显输出', ['gpu', 'cpu']);
+    }
+    if (s.cpu && !s.cpu.igpu && !s.gpu) {
+      add('warn', 'cpu-no-igpu', s.cpu.brand + ' ' + s.cpu.name + ' 不带核显，需要搭配独立显卡', ['cpu']);
+    }
+    if (s.cooler && s.pcCase) {
+      if (s.cooler.type === 'air' && s.cooler.height > s.pcCase.maxCoolerHeight) {
+        add('error', 'cooler-height', '散热器高 ' + s.cooler.height + 'mm，超过机箱风冷限高 ' + s.pcCase.maxCoolerHeight + 'mm', ['cooler', 'pcCase']);
+      }
+      if (s.cooler.type === 'aio' && s.pcCase.radiators.indexOf(s.cooler.radiator) === -1) {
+        add('error', 'radiator', '机箱不支持 ' + s.cooler.radiator + 'mm 冷排（支持 ' + (s.pcCase.radiators.join('/') || '无') + '）', ['cooler', 'pcCase']);
+      }
+    }
+    if (s.cooler && s.cpu && s.cooler.tdp < s.cpu.tdp) {
+      add('warn', 'cooler-tdp', '散热器解热 ' + s.cooler.tdp + 'W 低于 CPU 功耗 ' + s.cpu.tdp + 'W，高负载可能降频', ['cooler', 'cpu']);
+    }
+    if (s.psu && s.pcCase && s.pcCase.psuSupport.indexOf(s.psu.form) === -1) {
+      add('error', 'psu-form', '电源规格 ' + s.psu.form + ' 与机箱支持的 ' + s.pcCase.psuSupport.join('/') + ' 不符', ['psu', 'pcCase']);
+    }
+    const power = estimatePower(state);
+    if (s.psu && power.known) {
+      if (s.psu.watt < power.total) {
+        add('error', 'psu-power', '电源 ' + s.psu.watt + 'W 低于整机预估功耗 ' + power.total + 'W', ['psu']);
+      } else if (s.psu.watt < power.recommended) {
+        add('warn', 'psu-headroom', '电源余量偏小：建议 ≥ ' + power.recommended + 'W，当前 ' + s.psu.watt + 'W', ['psu']);
+      }
+    }
+    if (s.monitor && s.cpu) {
+      const eg = effectiveGpu(s.cpu, s.gpu);
+      const discrete = !!(s.gpu && !s.gpu.integrated);
+      if (eg && eg.game < s.monitor.demand - 12 && (discrete || s.monitor.demand >= 60)) {
+        add('warn', 'monitor-gpu', '显示器「' + s.monitor.name + '」为 ' + s.monitor.resolution + ' ' + s.monitor.refresh + 'Hz，当前显卡可能带不满它的规格', ['monitor', 'gpu']);
+      }
+    }
+    return issues;
+  }
+
+  /* ------------------------------ 按需求推荐 ------------------------------ */
+  function recommendBuilds(prefs) {
+    const use = (prefs && prefs.use) || 'game';
+    const budget = Math.max(0, Number(prefs && prefs.budget) || 0);
+    const wantItx = !!(prefs && prefs.itx);
+    const useMeta = USE_CASES.filter(function (u) { return u.key === use; })[0] || USE_CASES[0];
+
+    const scored = BUILDS.map(function (build) {
+      const total = totalPrice({ parts: build.parts });
+      const useMatch = build.uses.indexOf(use) !== -1;
+      const within = budget > 0 ? total <= budget : true;
+      const gap = budget > 0 ? total - budget : 0;
+      let score = 0;
+      if (useMatch) score += 0.4;
+      if (budget > 0) {
+        if (total <= budget) score += 0.45 * (1 - Math.min(1, (budget - total) / budget) * 0.3);
+        else score -= Math.min(1.2, ((total - budget) / budget) * 2.2);
+      } else { score += 0.3; }
+      if (wantItx) score += build.tags.indexOf('itx') !== -1 ? 0.5 : -0.1;
+      if (build.tags.indexOf('value') !== -1) score += 0.03;
+      return { build: build, total: total, useMatch: useMatch, within: within, gap: gap, score: score };
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.total - b.total; });
+
+    const top = scored.slice(0, 3);
+    if (wantItx) {
+      const itxBest = scored.filter(function (x) { return x.build.tags.indexOf('itx') !== -1; })[0];
+      if (itxBest && top.indexOf(itxBest) === -1) top[2] = itxBest;
+    }
+    return top.map(function (item) {
+      const reasons = [];
+      if (item.useMatch) reasons.push('匹配' + useMeta.label + '需求');
+      if (budget > 0) {
+        if (item.within) reasons.push(item.gap === 0 ? '刚好花完预算' : '在预算内，省下 ' + formatMoney(-item.gap));
+        else reasons.push('略超预算 ' + formatMoney(item.gap));
+      }
+      if (wantItx && item.build.tags.indexOf('itx') !== -1) reasons.push('小体积 ITX 方案');
+      reasons.push('兼容性全部通过');
+      return { build: item.build, total: item.total, useMatch: item.useMatch, within: item.within, gap: item.gap, reasons: reasons };
+    });
+  }
+
+  function applyBuild(state, build, budgetOverride) {
+    const next = createEmptyState();
+    // 外设与主机方案相互独立：套用主机方案时保留用户已经选好的外设
+    if (state && state.parts) {
+      PERIPHERAL_KEYS.forEach(function (k) { if (findPart(state, k)) next.parts[k] = state.parts[k]; });
+    }
+    Object.keys(build.parts || {}).forEach(function (k) {
+      if (!CATEGORY_MAP[k]) return;
+      const id = build.parts[k];
+      if (PARTS[k].some(function (p) { return p.id === id; })) next.parts[k] = id;
+    });
+    const b = Number(budgetOverride);
+    next.budget = (Number.isFinite(b) && b > 0) ? Math.round(b) : build.budget;
+    return next;
+  }
+
+  /* ------------------------------ 导出文本 ------------------------------ */
+  function buildListText(state, date) {
+    const d = date || new Date();
+    const pad = function (n) { return n < 10 ? '0' + n : String(n); };
+    const stamp = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    const lines = [];
+    const s = getSelected(state);
+    const missing = getMissing(state);
+    lines.push('装机工坊 · DIY 装机配置清单');
+    lines.push('生成时间：' + stamp);
+    lines.push('════════════════════════════════');
+    CORE_CATEGORIES.forEach(function (cat, i) {
+      const p = s[cat.key];
+      const num = (i + 1) < 10 ? '0' + (i + 1) : String(i + 1);
+      if (p) {
+        lines.push(num + ' ' + cat.label + '｜' + displayName(p) + '  ' + formatMoney(p.price));
+        lines.push('    ' + getSpecs(cat.key, p).join(' / '));
+      } else {
+        lines.push(num + ' ' + cat.label + '｜（未选择）');
+      }
+    });
+    const periph = getPeripheralSelected(state);
+    lines.push('────────────────────────────────');
+    if (periph.length) {
+      lines.push('外设选配：');
+      periph.forEach(function (k) {
+        const p = s[k];
+        lines.push('  ' + CATEGORY_MAP[k].label + '｜' + displayName(p) + '  ' + formatMoney(p.price) + '  （' + getSpecs(k, p).join(' / ') + '）');
+      });
+    } else {
+      lines.push('外设选配：未选（可选，按需添加）');
+    }
+    lines.push('────────────────────────────────');
+    const host = coreTotal(state);
+    const extra = peripheralTotal(state);
+    const total = host + extra;
+    lines.push('参考总价：' + formatMoney(total) + (extra ? '（主机 ' + formatMoney(host) + ' + 外设 ' + formatMoney(extra) + '）' : ''));
+    lines.push('预　　算：' + (state.budget > 0 ? formatMoney(state.budget) : '未设置'));
+    if (state.budget > 0) {
+      if (total > state.budget) lines.push('预算情况：超出 ' + formatMoney(total - state.budget));
+      else lines.push('预算情况：预算内，剩余 ' + formatMoney(state.budget - total));
+    }
+    const power = estimatePower(state);
+    if (power.known) {
+      lines.push('功耗估算：约 ' + power.total + 'W，建议电源 ≥ ' + power.recommended + 'W' + (s.psu ? '（已选 ' + s.psu.watt + 'W）' : ''));
+    }
+    const scores = getScores(state);
+    if (scores.game != null || scores.prod != null) {
+      lines.push('性能估算：游戏 ' + (scores.game == null ? '—' : scores.game) + ' / 生产力 ' + (scores.prod == null ? '—' : scores.prod) + '（满分 100，仅供参考）');
+    }
+    const issues = validate(state);
+    const errs = issues.filter(function (i) { return i.level === 'error'; });
+    const warns = issues.filter(function (i) { return i.level === 'warn'; });
+    if (errs.length) {
+      lines.push('兼容性：' + errs.length + ' 项不兼容');
+      errs.forEach(function (i) { lines.push('  × ' + i.text); });
+    } else if (warns.length) {
+      lines.push('兼容性：' + warns.length + ' 项注意事项');
+      warns.forEach(function (i) { lines.push('  ! ' + i.text); });
+    } else if (!missing.length) {
+      lines.push('兼容性：全部通过，可以放心装机');
+    } else {
+      lines.push('兼容性：还差 ' + missing.length + ' 件未选');
+    }
+    if (missing.length) lines.push('待选配件：' + missing.map(function (k) { return CATEGORY_MAP[k].label; }).join('、'));
+    lines.push('────────────────────────────────');
+    lines.push('※ 价格、图片与性能均为示例参考，请以实际市场行情为准。');
+    return lines.join('\n');
+  }
+
+  /* ------------------------------ 产品插图（内置 SVG，非实拍） ------------------------------ */
+  let artSeq = 0;
+  function escAttr(str) {
+    return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function fanGroup(cx, cy, r, c) {
+    function blade(rot) {
+      return '<path d="M0 ' + (-r * 0.16) + ' C ' + (r * 0.26) + ' ' + (-r * 0.55) + ' ' + (r * 0.66) + ' ' + (-r * 0.62) + ' ' + (r * 0.82) + ' ' + (-r * 0.32) + ' C ' + (r * 0.68) + ' ' + (-r * 0.1) + ' ' + (r * 0.32) + ' ' + (r * 0.04) + ' 0 ' + (r * 0.16) + ' Z" transform="rotate(' + rot + ')" fill="rgba(' + c + ',.24)" stroke="rgba(' + c + ',.55)" stroke-width=".7"/>';
+    }
+    return '<g transform="translate(' + cx + ' ' + cy + ')"><circle r="' + r + '" fill="#091321" stroke="rgba(' + c + ',.5)" stroke-width="1"/>' + blade(0) + blade(120) + blade(240) + '<circle r="' + (r * 0.2).toFixed(1) + '" fill="#16233a" stroke="rgba(' + c + ',.65)" stroke-width=".8"/></g>';
+  }
+
+  function productArt(catKey, part) {
+    if (!part) return '';
+    const cat = CATEGORY_MAP[catKey];
+    if (!cat) return '';
+    const c = cat.rgb;
+    const uid = 'art' + (++artSeq);
+    const metal = 'url(#' + uid + '-metal)';
+    const label = escAttr((part.brand ? part.brand + ' ' : '') + part.name);
+    let body = '';
+    let extraDefs = '';
+    let i;
+
+    switch (catKey) {
+      case 'cpu': {
+        const brand = escAttr(String(part.brand || '').toUpperCase());
+        let pinsTop = '', pinsBottom = '';
+        for (i = 0; i < 9; i++) {
+          pinsTop += '<rect x="' + (50 + i * 7) + '" y="12" width="4" height="6" rx="1"/>';
+          pinsBottom += '<rect x="' + (50 + i * 7) + '" y="102" width="4" height="6" rx="1"/>';
+        }
+        body = '<g><rect x="44" y="16" width="72" height="88" rx="9" fill="' + metal + '" stroke="rgba(255,255,255,.16)"/>'
+          + '<g fill="rgba(255,209,102,.45)">' + pinsTop + pinsBottom + '</g>'
+          + '<rect x="56" y="28" width="48" height="64" rx="6" fill="#1b2944" stroke="rgba(255,255,255,.14)"/>'
+          + '<rect x="60" y="32" width="40" height="56" rx="4" fill="rgba(' + c + ',.2)" stroke="rgba(' + c + ',.45)"/>'
+          + '<text x="80" y="60" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="700" letter-spacing=".5" fill="rgb(' + c + ')">' + brand + '</text>'
+          + '<text x="80" y="74" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="6.5" fill="rgba(255,255,255,.55)">' + escAttr(part.socket) + '</text>'
+          + '<circle cx="49" cy="21" r="2" fill="rgba(255,255,255,.3)"/></g>';
+        break;
+      }
+      case 'motherboard': {
+        body = '<g><rect x="22" y="20" width="116" height="82" rx="7" fill="#0f1e31" stroke="rgba(' + c + ',.45)"/>'
+          + '<g stroke="rgba(' + c + ',.22)" stroke-width=".9" fill="none"><path d="M36 32h18v10M36 96h22V78M122 28v20M132 64h-12M94 96V82"/></g>'
+          + '<rect x="22" y="20" width="11" height="44" rx="3" fill="#1b2c44" stroke="rgba(255,255,255,.12)"/>'
+          + '<rect x="24" y="24" width="7" height="6" rx="1.5" fill="rgba(' + c + ',.5)"/><rect x="24" y="33" width="7" height="6" rx="1.5" fill="rgba(255,255,255,.15)"/><rect x="24" y="42" width="7" height="6" rx="1.5" fill="rgba(255,255,255,.15)"/>'
+          + '<rect x="58" y="38" width="32" height="32" rx="3" fill="#0c1929" stroke="rgb(' + c + ')" stroke-width="1.1"/>'
+          + '<rect x="64" y="44" width="20" height="20" rx="2" fill="rgba(' + c + ',.32)"/>'
+          + '<rect x="102" y="32" width="4" height="42" rx="2" fill="rgba(' + c + ',.8)"/><rect x="109" y="32" width="4" height="42" rx="2" fill="rgba(' + c + ',.8)"/><rect x="116" y="32" width="4" height="42" rx="2" fill="rgba(' + c + ',.55)"/>'
+          + '<rect x="52" y="82" width="70" height="5" rx="2" fill="#22344d"/><rect x="52" y="82" width="24" height="5" rx="2" fill="rgba(' + c + ',.7)"/>'
+          + '<rect x="102" y="74" width="26" height="4" rx="2" fill="#22344d"/>'
+          + '<rect x="124" y="80" width="11" height="11" rx="2" fill="#14243a" stroke="rgba(255,255,255,.1)"/>'
+          + '<circle cx="99" cy="84" r="2.2" fill="rgba(255,255,255,.2)"/></g>';
+        break;
+      }
+      case 'ram': {
+        let fins = '', contacts = '';
+        for (i = 0; i < 9; i++) fins += '<path d="M52 ' + (37 + i * 7) + 'h21M87 ' + (37 + i * 7) + 'h21"/>';
+        for (i = 0; i < 5; i++) contacts += '<rect x="' + (55 + i * 4) + '" y="100" width="2" height="4" rx=".5"/><rect x="' + (89 + i * 4) + '" y="100" width="2" height="4" rx=".5"/>';
+        body = '<g><rect x="52" y="22" width="21" height="80" rx="4" fill="' + metal + '" stroke="rgba(' + c + ',.55)"/><rect x="87" y="22" width="21" height="80" rx="4" fill="' + metal + '" stroke="rgba(' + c + ',.55)"/>'
+          + '<rect x="52" y="22" width="21" height="7" rx="3" fill="rgba(' + c + ',.75)"/><rect x="87" y="22" width="21" height="7" rx="3" fill="rgba(' + c + ',.75)"/>'
+          + '<g stroke="rgba(255,255,255,.12)" stroke-width="1">' + fins + '</g>'
+          + '<g fill="rgba(255,209,102,.65)">' + contacts + '</g>'
+          + '<text x="97.5" y="64" transform="rotate(-90 97.5 64)" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="7" letter-spacing="1" fill="rgba(255,255,255,.6)">' + escAttr(part.type) + '</text></g>';
+        break;
+      }
+      case 'gpu': {
+        if (part.integrated) {
+          body = '<g><rect x="38" y="26" width="52" height="56" rx="7" fill="' + metal + '" stroke="rgba(' + c + ',.5)"/>'
+            + '<rect x="48" y="36" width="32" height="32" rx="4" fill="rgba(' + c + ',.2)" stroke="rgb(' + c + ')"/>'
+            + '<text x="64" y="56" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8" font-weight="700" fill="rgb(' + c + ')">iGPU</text>'
+            + '<rect x="98" y="44" width="44" height="30" rx="4" fill="#0d1929" stroke="rgba(255,255,255,.2)"/>'
+            + '<rect x="102" y="48" width="36" height="22" rx="2" fill="rgba(' + c + ',.28)"/>'
+            + '<path d="M112 85h16M120 74v11" stroke="rgba(255,255,255,.32)" stroke-width="2.4" stroke-linecap="round"/>'
+            + '<circle cx="124" cy="56" r="5" fill="rgba(255,255,255,.12)"/></g>';
+        } else {
+          const isThree = part.length >= 300;
+          const centers = isThree ? [48, 80, 112] : [60, 100];
+          const fr = isThree ? 14 : 16;
+          function blade(rot) {
+            return '<path d="M0 ' + (-fr * 0.16) + ' C ' + (fr * 0.26) + ' ' + (-fr * 0.55) + ' ' + (fr * 0.66) + ' ' + (-fr * 0.62) + ' ' + (fr * 0.82) + ' ' + (-fr * 0.32) + ' C ' + (fr * 0.68) + ' ' + (-fr * 0.1) + ' ' + (fr * 0.32) + ' ' + (fr * 0.04) + ' 0 ' + (fr * 0.16) + ' Z" transform="rotate(' + rot + ')" fill="rgba(' + c + ',.25)" stroke="rgba(' + c + ',.5)" stroke-width=".6"/>';
+          }
+          const fans = centers.map(function (cx) {
+            return '<g transform="translate(' + cx + ' 60)"><circle r="' + fr + '" fill="#08111f" stroke="rgba(' + c + ',.5)" stroke-width="1"/>' + blade(0) + blade(120) + blade(240) + '<circle r="' + (fr * 0.2).toFixed(1) + '" fill="#15233a" stroke="rgba(' + c + ',.65)" stroke-width=".7"/></g>';
+          }).join('');
+          body = '<g><rect x="12" y="32" width="6" height="58" rx="2" fill="#8fa0b8" opacity=".8"/>'
+            + '<rect x="17" y="38" width="128" height="46" rx="8" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<rect x="104" y="31" width="22" height="7" rx="2" fill="#0b1524" stroke="rgba(255,255,255,.12)"/>'
+            + '<rect x="17" y="79" width="128" height="3" rx="1.5" fill="rgba(' + c + ',.85)"/>' + fans + '</g>';
+        }
+        break;
+      }
+      case 'storage': {
+        if (part.kind === 'HDD') {
+          body = '<g><rect x="34" y="16" width="92" height="88" rx="9" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<circle cx="74" cy="58" r="30" fill="#122036" stroke="rgba(' + c + ',.45)"/>'
+            + '<circle cx="74" cy="58" r="22" fill="none" stroke="rgba(255,255,255,.07)"/>'
+            + '<circle cx="74" cy="58" r="13" fill="none" stroke="rgba(255,255,255,.06)"/>'
+            + '<circle cx="74" cy="58" r="7" fill="rgba(' + c + ',.55)"/>'
+            + '<path d="M112 88 L88 62" stroke="#9aabc2" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="89" r="6" fill="#9aabc2"/>'
+            + '<g fill="rgba(255,255,255,.2)"><circle cx="42" cy="24" r="2"/><circle cx="118" cy="24" r="2"/><circle cx="42" cy="96" r="2"/><circle cx="118" cy="96" r="2"/></g></g>';
+        } else if (part.kind === 'SATA') {
+          body = '<g><rect x="40" y="22" width="80" height="76" rx="7" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<rect x="48" y="32" width="64" height="48" rx="4" fill="rgba(' + c + ',.16)" stroke="rgba(' + c + ',.45)"/>'
+            + '<text x="80" y="60" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="12" font-weight="700" fill="rgba(' + c + ',.9)">SSD</text>'
+            + '<rect x="48" y="88" width="20" height="6" rx="1.5" fill="rgba(255,209,102,.6)"/><rect x="72" y="88" width="26" height="6" rx="1.5" fill="rgba(255,255,255,.12)"/></g>';
+        } else {
+          body = '<g transform="rotate(-8 80 60)"><rect x="14" y="46" width="132" height="32" rx="4" fill="#0f1c2e" stroke="rgba(' + c + ',.5)"/>'
+            + '<rect x="14" y="54" width="9" height="12" fill="rgba(255,209,102,.7)"/>'
+            + '<rect x="24" y="53" width="5" height="8" rx="1" fill="#0a1322"/>'
+            + '<rect x="40" y="52" width="26" height="20" rx="2" fill="#1b2c46"/><rect x="72" y="52" width="14" height="20" rx="2" fill="#1b2c46"/><rect x="92" y="52" width="14" height="20" rx="2" fill="#1b2c46"/>'
+            + '<rect x="114" y="50" width="26" height="24" rx="3" fill="rgba(' + c + ',.8)"/>'
+            + '<text x="127" y="64.5" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="5.5" font-weight="700" fill="#06101c">' + escAttr(part.capacity) + '</text>'
+            + '<path d="M22 78h112" stroke="rgba(255,255,255,.12)" stroke-dasharray="2 3"/></g>';
+        }
+        break;
+      }
+      case 'psu': {
+        body = '<g><rect x="26" y="26" width="108" height="68" rx="9" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+          + fanGroup(58, 60, 23, c)
+          + '<g fill="rgba(' + c + ',.72)"><rect x="92" y="40" width="30" height="4" rx="2"/><rect x="92" y="49" width="30" height="4" rx="2"/><rect x="92" y="58" width="18" height="4" rx="2"/></g>'
+          + '<text x="109" y="80" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" font-weight="700" fill="rgba(255,255,255,.78)">' + part.watt + 'W</text>'
+          + '<circle cx="32" cy="32" r="1.8" fill="rgba(255,255,255,.35)"/></g>';
+        break;
+      }
+      case 'pcCase': {
+        const itx = part.formFactors.length === 1;
+        const w = itx ? 48 : 64;
+        const x = 80 - w / 2;
+        const ix = x + 6, iw = w - 12;
+        const r = iw * 0.17;
+        body = '<g><rect x="' + x + '" y="10" width="' + w + '" height="98" rx="9" fill="' + metal + '" stroke="rgba(255,255,255,.16)"/>'
+          + '<rect x="' + (x + 8) + '" y="9" width="' + (w - 16) + '" height="3" rx="1.5" fill="rgba(' + c + ',.7)"/>'
+          + '<rect x="' + ix + '" y="20" width="' + iw + '" height="80" rx="5" fill="#08111e" stroke="rgba(255,255,255,.08)"/>'
+          + '<circle cx="' + (ix + iw * 0.3) + '" cy="36" r="' + r + '" fill="#0c1829" stroke="rgba(' + c + ',.5)"/>'
+          + '<circle cx="' + (ix + iw * 0.7) + '" cy="36" r="' + r + '" fill="#0c1829" stroke="rgba(' + c + ',.5)"/>'
+          + '<circle cx="' + (ix + iw * 0.3) + '" cy="36" r="' + (r * 0.28) + '" fill="rgba(' + c + ',.7)"/>'
+          + '<circle cx="' + (ix + iw * 0.7) + '" cy="36" r="' + (r * 0.28) + '" fill="rgba(' + c + ',.7)"/>'
+          + '<rect x="' + (ix + 4) + '" y="58" width="' + (iw - 8) + '" height="13" rx="3" fill="#14233a" stroke="rgba(255,138,92,.55)"/>'
+          + '<rect x="' + (ix + 6) + '" y="62" width="' + (iw - 12) + '" height="2" rx="1" fill="rgba(255,138,92,.6)"/>'
+          + '<rect x="' + (ix + 5) + '" y="75" width="' + (iw - 10) + '" height="2.5" rx="1.25" fill="rgba(' + c + ',.85)"/>'
+          + '<rect x="' + (ix + 4) + '" y="82" width="' + (iw - 8) + '" height="13" rx="3" fill="#0d1929" stroke="rgba(255,255,255,.08)"/>'
+          + '<rect x="' + (x + 9) + '" y="108" width="11" height="5" rx="2" fill="#0a111d"/><rect x="' + (x + w - 20) + '" y="108" width="11" height="5" rx="2" fill="#0a111d"/></g>';
+        break;
+      }
+      case 'cooler': {
+        if (part.type === 'aio') {
+          const three = part.radiator >= 360;
+          const xs = three ? [40, 80, 120] : [52, 108];
+          const fr = three ? 12 : 16;
+          let fins = '';
+          for (i = 0; i < 22; i++) fins += '<path d="M' + (20 + i * 5.6).toFixed(1) + ' 26v26"/>';
+          body = '<g><rect x="14" y="22" width="132" height="34" rx="5" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<g stroke="rgba(255,255,255,.06)" stroke-width="1">' + fins + '</g>'
+            + xs.map(function (cx) { return fanGroup(cx, 39, fr, c); }).join('')
+            + '<path d="M142 40 C 152 52, 150 76, 130 82" stroke="rgba(255,255,255,.28)" stroke-width="4" fill="none" stroke-linecap="round"/>'
+            + '<path d="M138 46 C 146 56, 144 72, 132 78" stroke="rgba(255,255,255,.16)" stroke-width="3" fill="none" stroke-linecap="round"/>'
+            + '<circle cx="116" cy="88" r="16" fill="#0e1b2d" stroke="rgba(' + c + ',.55)"/><circle cx="116" cy="88" r="7" fill="rgba(' + c + ',.55)"/></g>';
+        } else if (part.lowProfile) {
+          let lines = '';
+          for (i = 0; i < 8; i++) lines += '<path d="M44 ' + (36 + i * 7) + 'h72"/>';
+          body = '<g><rect x="40" y="30" width="80" height="60" rx="5" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<g stroke="rgba(255,255,255,.08)" stroke-width="1">' + lines + '</g>' + fanGroup(80, 60, 25, c)
+            + '<rect x="52" y="92" width="56" height="5" rx="2" fill="#8fa0b8" opacity=".55"/></g>';
+        } else {
+          let lines = '';
+          for (i = 0; i < 14; i++) lines += '<path d="M67 ' + (23 + i * 5.4) + 'h54"/>';
+          body = '<g><rect x="66" y="16" width="56" height="82" rx="5" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<g stroke="rgba(255,255,255,.09)" stroke-width="1">' + lines + '</g>'
+            + '<path d="M78 98V64M88 98V60M98 98V64M108 98V60" stroke="rgba(255,180,120,.5)" stroke-width="2.2" stroke-linecap="round"/>'
+            + fanGroup(52, 58, 25, c)
+            + '<rect x="64" y="95" width="58" height="6" rx="2" fill="#8fa0b8" opacity=".55"/></g>';
+        }
+        break;
+      }
+      case 'monitor': {
+        const w = part.size >= 49 ? 124 : part.size >= 32 ? 114 : part.size >= 27 ? 106 : 98;
+        const h = part.size >= 49 ? 52 : Math.round(w * 9 / 16);
+        const x = 80 - w / 2, y = 12;
+        extraDefs = '<linearGradient id="' + uid + '-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#162a44"/><stop offset=".55" stop-color="#0c192c"/><stop offset="1" stop-color="rgba(' + c + ',.55)"/></linearGradient><clipPath id="' + uid + '-clip"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4"/></clipPath>';
+        body = '<g><rect x="' + (x - 4) + '" y="' + (y - 4) + '" width="' + (w + 8) + '" height="' + (h + 8) + '" rx="8" fill="#18263d" stroke="rgba(255,255,255,.15)"/>'
+          + '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" fill="url(#' + uid + '-screen)"/>'
+          + '<g clip-path="url(#' + uid + '-clip)">'
+          + '<circle cx="' + (x + w * 0.72) + '" cy="' + (y + h * 0.38) + '" r="' + (h * 0.3) + '" fill="rgba(' + c + ',.5)"/>'
+          + '<circle cx="' + (x + w * 0.74) + '" cy="' + (y + h * 0.4) + '" r="' + (h * 0.45) + '" fill="none" stroke="rgba(255,255,255,.12)"/>'
+          + '<path d="M' + (x - 4) + ' ' + (y + h + 2) + ' L' + (x + w * 0.35) + ' ' + (y + h * 0.3) + ' L' + (x + w * 0.62) + ' ' + (y + h + 2) + ' Z" fill="rgba(255,255,255,.1)"/>'
+          + '<path d="M' + (x + w * 0.42) + ' ' + (y + h) + ' L' + (x + w * 0.68) + ' ' + (y + h * 0.55) + ' L' + (x + w + 4) + ' ' + (y + h) + ' Z" fill="rgba(255,255,255,.07)"/></g>'
+          + '<rect x="66" y="' + (y + h + 4) + '" width="28" height="8" fill="#16233a"/>'
+          + '<rect x="46" y="' + (y + h + 12) + '" width="68" height="6" rx="3" fill="#1c2b44" stroke="rgba(255,255,255,.1)"/>'
+          + '<circle cx="' + (x + w - 8) + '" cy="' + (y + h + 4) + '" r="1.6" fill="rgba(' + c + ',.9)"/></g>';
+        break;
+      }
+      case 'keyboard': {
+        const keys = [];
+        let row, k;
+        for (row = 0; row < 3; row++) {
+          for (k = 0; k < 11; k++) {
+            keys.push('<rect x="' + (20 + k * 11.2).toFixed(1) + '" y="' + (38.5 + row * 10.5).toFixed(1) + '" width="9" height="7.2" rx="1.8" fill="' + (row === 0 && k === 0 ? 'rgba(' + c + ',.8)' : 'rgba(255,255,255,.085)') + '"/>');
+          }
+        }
+        [20, 31.2, 42.4].forEach(function (kx) { keys.push('<rect x="' + kx + '" y="70" width="9" height="7.2" rx="1.8" fill="rgba(255,255,255,.085)"/>'); });
+        keys.push('<rect x="54" y="70" width="52" height="7.2" rx="1.8" fill="rgba(255,255,255,.11)"/>');
+        [107.2, 118.4, 129.6].forEach(function (kx) { keys.push('<rect x="' + kx + '" y="70" width="9" height="7.2" rx="1.8" fill="rgba(255,255,255,.085)"/>'); });
+        body = '<g><rect x="14" y="30" width="132" height="60" rx="9" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+          + '<rect x="14" y="30" width="132" height="5" rx="2.5" fill="rgba(' + c + ',.4)"/>' + keys.join('') + '</g>';
+        break;
+      }
+      case 'mouse': {
+        body = '<g><path d="M80 18 C 101 18 114 37 114 62 L114 82 C114 99 101 106 80 106 C59 106 46 99 46 82 L46 62 C46 37 59 18 80 18 Z" fill="' + metal + '" stroke="rgba(255,255,255,.16)"/>'
+          + '<path d="M80 18V52" stroke="rgba(255,255,255,.14)" stroke-width="1"/>'
+          + '<path d="M46 55H114" stroke="rgba(255,255,255,.08)"/>'
+          + '<rect x="76" y="32" width="8" height="19" rx="4" fill="rgba(' + c + ',.85)"/>'
+          + '<circle cx="80" cy="82" r="14" fill="rgba(' + c + ',.1)"/><circle cx="80" cy="82" r="5" fill="rgba(' + c + ',.55)"/>'
+          + '<path d="M52 62 C56 50 66 32 78 22" stroke="rgba(255,255,255,.08)" stroke-width="2" fill="none"/></g>';
+        break;
+      }
+      case 'headset': {
+        body = '<g><path d="M40 66 C40 28 120 28 120 66" stroke="' + metal + '" stroke-width="9" fill="none" stroke-linecap="round"/>'
+          + '<path d="M42 60 C44 34 116 34 118 60" stroke="rgba(' + c + ',.6)" stroke-width="2" fill="none" stroke-linecap="round"/>'
+          + '<rect x="25" y="58" width="28" height="42" rx="13" fill="' + metal + '" stroke="rgba(255,255,255,.16)"/>'
+          + '<rect x="107" y="58" width="28" height="42" rx="13" fill="' + metal + '" stroke="rgba(255,255,255,.16)"/>'
+          + '<rect x="32" y="66" width="14" height="26" rx="7" fill="rgba(' + c + ',.28)"/><rect x="114" y="66" width="14" height="26" rx="7" fill="rgba(' + c + ',.28)"/>'
+          + '<path d="M108 96 C100 107 88 108 80 102" stroke="rgba(255,255,255,.4)" stroke-width="2.6" fill="none" stroke-linecap="round"/>'
+          + '<circle cx="79" cy="101" r="4.5" fill="rgba(' + c + ',.8)"/></g>';
+        break;
+      }
+      case 'speaker': {
+        body = '<g>' + [24, 86].map(function (x) {
+          return '<g><rect x="' + x + '" y="28" width="50" height="68" rx="7" fill="' + metal + '" stroke="rgba(255,255,255,.15)"/>'
+            + '<circle cx="' + (x + 25) + '" cy="74" r="17" fill="#0a1322" stroke="rgba(' + c + ',.55)"/>'
+            + '<circle cx="' + (x + 25) + '" cy="74" r="8" fill="rgba(' + c + ',.35)"/><circle cx="' + (x + 25) + '" cy="74" r="3" fill="rgba(' + c + ',.8)"/>'
+            + '<circle cx="' + (x + 25) + '" cy="42" r="7" fill="#0a1322" stroke="rgba(' + c + ',.45)"/><circle cx="' + (x + 25) + '" cy="42" r="2.5" fill="rgba(' + c + ',.65)"/></g>';
+        }).join('') + '</g>';
+        break;
+      }
+      case 'webcam': {
+        body = '<g><rect x="36" y="30" width="88" height="40" rx="20" fill="' + metal + '" stroke="rgba(255,255,255,.16)"/>'
+          + '<circle cx="80" cy="50" r="16" fill="#08111e" stroke="rgba(' + c + ',.6)"/>'
+          + '<circle cx="80" cy="50" r="11" fill="rgba(' + c + ',.22)" stroke="rgba(' + c + ',.45)"/>'
+          + '<circle cx="80" cy="50" r="5" fill="rgba(' + c + ',.65)"/>'
+          + '<circle cx="75" cy="44" r="2.5" fill="rgba(255,255,255,.5)"/>'
+          + '<circle cx="112" cy="42" r="2" fill="rgba(' + c + ',.9)"/>'
+          + '<rect x="62" y="70" width="36" height="22" rx="7" fill="#0e1a2c" stroke="rgba(255,255,255,.13)"/>'
+          + '<rect x="42" y="90" width="76" height="9" rx="4.5" fill="#15243a" stroke="rgba(255,255,255,.12)"/></g>';
+        break;
+      }
+      default:
+        body = '';
+    }
+
+    return '<svg class="art" viewBox="0 0 160 120" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + label + '">'
+      + '<defs><radialGradient id="' + uid + '-glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="rgb(' + c + ')" stop-opacity=".22"/><stop offset="1" stop-color="rgb(' + c + ')" stop-opacity="0"/></radialGradient>'
+      + '<linearGradient id="' + uid + '-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a53"/><stop offset=".55" stop-color="#16233a"/><stop offset="1" stop-color="#0c1525"/></linearGradient>'
+      + extraDefs + '</defs>'
+      + '<rect x="1" y="1" width="158" height="118" rx="16" fill="#0a1220" stroke="rgba(255,255,255,.07)"/>'
+      + '<circle cx="80" cy="60" r="62" fill="url(#' + uid + '-glow)"/>' + body + '</svg>';
+  }
+
+  return {
+    CORE_CATEGORIES: CORE_CATEGORIES,
+    PERIPHERAL_CATEGORIES: PERIPHERAL_CATEGORIES,
+    CATEGORIES: CATEGORIES,
+    CORE_KEYS: CORE_KEYS,
+    PERIPHERAL_KEYS: PERIPHERAL_KEYS,
+    CATEGORY_MAP: CATEGORY_MAP,
+    USE_CASES: USE_CASES,
+    PARTS: PARTS,
+    BUILDS: BUILDS,
+    PRESETS: BUILDS,
+    DEFAULT_BUDGET: DEFAULT_BUDGET,
+    STORE_KEY: STORE_KEY,
+    formatMoney: formatMoney,
+    createEmptyState: createEmptyState,
+    normalizeState: normalizeState,
+    findPart: findPart,
+    getSelected: getSelected,
+    displayName: displayName,
+    getSpecs: getSpecs,
+    priceOf: priceOf,
+    coreTotal: coreTotal,
+    peripheralTotal: peripheralTotal,
+    totalPrice: totalPrice,
+    getMissing: getMissing,
+    getPeripheralSelected: getPeripheralSelected,
+    estimatePower: estimatePower,
+    getScores: getScores,
+    validate: validate,
+    recommendBuilds: recommendBuilds,
+    applyBuild: applyBuild,
+    buildListText: buildListText,
+    productArt: productArt
+  };
+});
+</script>
+<script>/* 装机工坊 · 界面交互 */
+(function () {
+  'use strict';
+  const Core = window.ZJCore;
+  if (!Core) return;
+  const CATEGORIES = Core.CATEGORIES;
+  const CORE_CATEGORIES = Core.CORE_CATEGORIES;
+  const PERIPHERAL_CATEGORIES = Core.PERIPHERAL_CATEGORIES;
+  const CATEGORY_MAP = Core.CATEGORY_MAP;
+  const PARTS = Core.PARTS;
+  const USE_CASES = Core.USE_CASES;
+  const STORE_KEY = Core.STORE_KEY;
+
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  const esc = function (value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  };
+  const fmt = function (n) { return '¥' + Number(n || 0).toLocaleString('zh-CN'); };
+  const pad2 = function (n) { return String(n).padStart(2, '0'); };
+
+  let fresh = false;
+  let state = loadState();
+  const finder = { use: 'game', budget: 6500, itx: false, last: [], lastBudget: 0 };
+  const picker = { cat: null, query: '', lastFocus: null };
+  let toastTimer = null;
+  let toastAction = null;
+
+  /* ------------------------------ 状态存取 ------------------------------ */
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) return Core.normalizeState(JSON.parse(raw));
+    } catch (err) { /* ignore */ }
+    fresh = true;
+    const preset = Core.BUILDS.filter(function (b) { return b.id === 'game-sweet'; })[0];
+    return preset ? Core.applyBuild(Core.createEmptyState(), preset) : Core.createEmptyState();
+  }
+  function saveState() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (err) { /* ignore */ }
+  }
+  function snapshot() { return { parts: Object.assign({}, state.parts), budget: state.budget }; }
+  function restore(snap) {
+    state.parts = Object.assign({}, snap.parts);
+    state.budget = snap.budget;
+    commit();
+  }
+  function commit() { saveState(); renderAll(); }
+
+  function thumbHtml(catKey, part) {
+    if (part && part.image) {
+      return '<img src="' + esc(part.image) + '" alt="' + esc(Core.displayName(part)) + '" loading="lazy">';
+    }
+    return Core.productArt(catKey, part);
+  }
+
+  /* ------------------------------ Toast ------------------------------ */
+  function showToast(message, action) {
+    const toast = $('#toast');
+    if (!toast) return;
+    $('#toast-msg').textContent = message;
+    const btn = $('#toast-action');
+    toastAction = action && typeof action.fn === 'function' ? action : null;
+    if (toastAction) { btn.hidden = false; btn.textContent = toastAction.label || '撤销'; }
+    else { btn.hidden = true; btn.textContent = ''; }
+    toast.classList.add('is-show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, toastAction ? 5200 : 2600);
+  }
+  function hideToast() {
+    const toast = $('#toast');
+    if (toast) toast.classList.remove('is-show');
+    toastAction = null;
+    clearTimeout(toastTimer);
+  }
+
+  /* ------------------------------ 精选方案 ------------------------------ */
+  function renderPresets() {
+    const wrap = $('#preset-list');
+    if (!wrap) return;
+    const list = Core.BUILDS.filter(function (b) { return b.featured; });
+    wrap.innerHTML = list.map(function (build, i) {
+      const total = Core.totalPrice({ parts: build.parts });
+      const active = Core.CORE_KEYS.every(function (k) { return state.parts[k] === build.parts[k]; });
+      return '<button type="button" class="preset-card' + (active ? ' is-active' : '') + '" data-preset="' + esc(build.id) + '" aria-pressed="' + active + '">'
+        + '<span class="preset-top"><span class="preset-badge">' + esc(build.badge) + '</span><span class="preset-index">' + pad2(i + 1) + '</span></span>'
+        + '<span class="preset-name">' + esc(build.name) + '</span>'
+        + '<span class="preset-headline">' + esc(build.model) + ' · ' + esc(build.headline) + '</span>'
+        + '<span class="preset-foot"><span class="preset-price">' + fmt(total) + '</span><span class="preset-go">' + (active ? '✓ 当前方案' : '套用方案 →') + '</span></span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function applyPreset(id) {
+    const preset = Core.BUILDS.filter(function (b) { return b.id === id; })[0];
+    if (!preset) return;
+    const prev = snapshot();
+    state = Core.applyBuild(state, preset);
+    commit();
+    showToast('已套用「' + preset.model + ' · ' + preset.name + '」，可继续自由微调', { label: '撤销', fn: function () { restore(prev); } });
+  }
+
+  /* ------------------------------ 按需求推荐 ------------------------------ */
+  function initFinder() {
+    const seg = $('#use-seg');
+    if (seg) {
+      seg.innerHTML = USE_CASES.map(function (u) {
+        const on = u.key === finder.use;
+        return '<button type="button" class="seg-btn' + (on ? ' is-active' : '') + '" role="radio" aria-checked="' + on + '" data-use="' + u.key + '" title="' + esc(u.desc) + '">' + esc(u.label) + '</button>';
+      }).join('');
+    }
+    const quick = $('#quick-budgets');
+    if (quick) {
+      quick.innerHTML = [4000, 6000, 8000, 12000, 20000, 40000].map(function (b) {
+        return '<button type="button" class="quick-budget" data-budget="' + b + '">' + (b >= 10000 ? (b / 10000) + '万' : (b / 1000) + 'k') + '</button>';
+      }).join('');
+    }
+    const input = $('#finder-budget');
+    if (input) input.value = finder.budget;
+    const itx = $('#finder-itx');
+    if (itx) itx.checked = false;
+  }
+
+  function readFinderBudget() {
+    const input = $('#finder-budget');
+    const raw = input ? String(input.value || '').trim() : '';
+    let v = raw === '' ? 0 : Math.round(Number(raw));
+    if (!Number.isFinite(v) || v < 0) v = 0;
+    return Math.min(200000, v);
+  }
+
+  function cpuShort(name) {
+    return String(name || '').replace('酷睿 ', '').replace('锐龙 ', 'R');
+  }
+  function gpuShort(gpu) {
+    if (!gpu || gpu.integrated) return '核显';
+    return String(gpu.name)
+      .replace(/^.*?(RTX|RX|Arc) /, '$1 ')
+      .replace(/ (DUAL|TUF|万图师|超白金|白金版|极地版|魔龙|战斧|Arc) /g, ' ')
+      .replace(/\s+\d+G$/, '')
+      .replace(/\s+/g, ' ').trim();
+  }
+  function buildChips(build) {
+    const st = { parts: build.parts };
+    const cpu = Core.findPart(st, 'cpu');
+    const gpu = Core.findPart(st, 'gpu');
+    const ram = Core.findPart(st, 'ram');
+    const ssd = Core.findPart(st, 'storage');
+    return [
+      ['CPU', cpu ? cpuShort(cpu.name) : '—'],
+      ['显卡', gpuShort(gpu)],
+      ['内存', ram ? ram.capacity + 'GB ' + ram.type : '—'],
+      ['硬盘', ssd ? ssd.capacity + ' ' + (ssd.kind === 'HDD' ? 'HDD' : 'SSD') : '—']
+    ];
+  }
+
+  function runRecommend() {
+    finder.budget = readFinderBudget();
+    const input = $('#finder-budget');
+    if (input && String(input.value || '').trim() === '' ) input.value = finder.budget > 0 ? finder.budget : '';
+    const result = Core.recommendBuilds({ use: finder.use, budget: finder.budget, itx: finder.itx });
+    finder.last = result;
+    finder.lastBudget = finder.budget;
+    const wrap = $('#recommend-results');
+    if (!wrap) return;
+    const useMeta = USE_CASES.filter(function (u) { return u.key === finder.use; })[0] || USE_CASES[0];
+    const cards = result.map(function (item, i) {
+      const build = item.build;
+      const chips = buildChips(build).map(function (c) {
+        return '<span class="chip">' + esc(c[0]) + ' ' + esc(c[1]) + '</span>';
+      }).join('');
+      const gapText = item.within
+        ? (item.gap === 0 ? '刚好花完预算' : '预算内 · 省 ' + fmt(-item.gap))
+        : '超预算 ' + fmt(item.gap);
+      const why = (item.useMatch ? '' : '备选参考 · ') + item.reasons.join(' · ');
+      return '<article class="rec-card' + (i === 0 ? ' is-best' : '') + '">'
+        + '<div class="rec-top"><span class="rec-rank">' + (i === 0 ? '★ 最匹配' : '备选 ' + (i + 1)) + '</span><span class="rec-model">' + esc(build.model) + '</span></div>'
+        + '<h4 class="rec-name">' + esc(build.name) + '</h4>'
+        + '<div class="rec-price"><b>' + fmt(item.total) + '</b><span class="' + (item.within ? 'ok' : 'over') + '">' + gapText + '</span></div>'
+        + '<div class="chips">' + chips + '</div>'
+        + '<p class="rec-why">' + esc(why) + '</p>'
+        + '<p class="rec-blurb">' + esc(build.blurb) + '</p>'
+        + '<button type="button" class="btn' + (i === 0 ? ' primary' : '') + ' block" data-build="' + esc(build.id) + '">套用这套方案</button>'
+        + '</article>';
+    }).join('');
+    wrap.innerHTML = '<div class="rec-head"><h3>为你挑出 ' + result.length + ' 套机型</h3><span>' + esc(useMeta.label) + ' · ' + (finder.budget > 0 ? '预算 ' + fmt(finder.budget) : '预算不限') + (finder.itx ? ' · 优先小体积 ITX' : '') + '</span></div><div class="rec-grid">' + cards + '</div>';
+    wrap.hidden = false;
+  }
+
+  function applyRecommended(id) {
+    const build = Core.BUILDS.filter(function (b) { return b.id === id; })[0];
+    if (!build) return;
+    const prev = snapshot();
+    state = Core.applyBuild(state, build, finder.lastBudget > 0 ? finder.lastBudget : build.budget);
+    commit();
+    showToast('已套用「' + build.model + ' · ' + build.name + '」，外设可在下方继续加选', { label: '撤销', fn: function () { restore(prev); } });
+    const builder = $('#builder');
+    if (builder) builder.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ------------------------------ 核心配件 ------------------------------ */
+  function renderParts() {
+    const list = $('#part-list');
+    if (!list) return;
+    list.innerHTML = CORE_CATEGORIES.map(function (cat, i) {
+      const part = Core.findPart(state, cat.key);
+      const thumbPart = part || PARTS[cat.key][0];
+      const specs = part ? Core.getSpecs(cat.key, part) : [];
+      return '<article class="part-card ' + (part ? 'is-filled' : 'is-empty') + '" style="--c:' + cat.rgb + '" data-cat="' + cat.key + '">'
+        + '<div class="part-thumb" aria-hidden="true">' + thumbHtml(cat.key, thumbPart) + '</div>'
+        + '<div class="part-body">'
+        + '<div class="part-meta"><span class="part-label">' + esc(cat.label) + '</span><span class="part-code">' + esc(cat.short) + '</span><span class="part-index">' + pad2(i + 1) + ' / ' + pad2(CORE_CATEGORIES.length) + '</span></div>'
+        + (part
+          ? '<h3 class="part-name">' + esc(Core.displayName(part)) + '</h3><div class="chips">' + specs.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>'
+          : '<h3 class="part-name is-empty-title">还没有选择' + esc(cat.label) + '</h3><p class="part-hint">' + esc(cat.hint) + ' · 共 ' + PARTS[cat.key].length + ' 款可选</p>')
+        + '</div>'
+        + '<div class="part-side">'
+        + (part
+          ? '<div class="part-price">' + fmt(part.price) + '</div><div class="part-btns"><button type="button" class="mini-btn" data-action="pick">更换</button><button type="button" class="mini-btn ghost" data-action="remove" aria-label="移除' + esc(cat.label) + '">移除</button></div>'
+          : '<button type="button" class="pick-btn" data-action="pick">选择' + esc(cat.label) + ' <span aria-hidden="true">→</span></button>')
+        + '</div></article>';
+    }).join('');
+  }
+
+  /* ------------------------------ 外设 ------------------------------ */
+  function renderPeripherals() {
+    const list = $('#periph-list');
+    if (!list) return;
+    list.innerHTML = PERIPHERAL_CATEGORIES.map(function (cat) {
+      const part = Core.findPart(state, cat.key);
+      const thumbPart = part || PARTS[cat.key][0];
+      const specs = part ? Core.getSpecs(cat.key, part) : [];
+      return '<article class="periph-card ' + (part ? 'is-filled' : 'is-empty') + '" style="--c:' + cat.rgb + '" data-cat="' + cat.key + '">'
+        + '<div class="periph-thumb" aria-hidden="true">' + thumbHtml(cat.key, thumbPart) + '</div>'
+        + '<div class="periph-body">'
+        + '<div class="periph-head"><span class="part-label">' + esc(cat.label) + '</span><span class="part-code">' + esc(cat.short) + '</span><span class="periph-opt">可选</span></div>'
+        + '<h3 class="periph-name' + (part ? '' : ' is-empty-title') + '">' + (part ? esc(Core.displayName(part)) : '未选' + esc(cat.label)) + '</h3>'
+        + (part ? '<div class="chips">' + specs.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</div>' : '<p class="part-hint">' + esc(cat.hint) + '</p>')
+        + '<div class="periph-foot">'
+        + (part
+          ? '<span class="part-price">' + fmt(part.price) + '</span><span class="part-btns"><button type="button" class="mini-btn" data-action="pick">更换</button><button type="button" class="mini-btn ghost" data-action="remove" aria-label="移除' + esc(cat.label) + '">移除</button></span>'
+          : '<span class="part-hint">共 ' + PARTS[cat.key].length + ' 款可选</span><button type="button" class="pick-btn sm" data-action="pick">选择' + esc(cat.label) + ' <span aria-hidden="true">→</span></button>')
+        + '</div></div></article>';
+    }).join('');
+  }
+
+  /* ------------------------------ 配置总览 ------------------------------ */
+  function renderSummary() {
+    const box = $('#summary');
+    if (!box) return;
+    const total = Core.totalPrice(state);
+    const host = Core.coreTotal(state);
+    const extra = Core.peripheralTotal(state);
+    const missing = Core.getMissing(state);
+    const periphCount = Core.getPeripheralSelected(state).length;
+    const issues = Core.validate(state);
+    const errors = issues.filter(function (i) { return i.level === 'error'; });
+    const warns = issues.filter(function (i) { return i.level === 'warn'; });
+    const power = Core.estimatePower(state);
+    const scores = Core.getScores(state);
+    const selectedCount = CORE_CATEGORIES.length - missing.length;
+    const s = Core.getSelected(state);
+    const psu = s.psu;
+    const budget = state.budget;
+
+    let pillClass = 'neutral';
+    let pillText = '';
+    if (errors.length) { pillClass = 'error'; pillText = errors.length + ' 项不兼容'; }
+    else if (warns.length) { pillClass = 'warn'; pillText = warns.length + ' 项注意'; }
+    else if (missing.length) { pillClass = 'neutral'; pillText = '待选 ' + missing.length + ' 件'; }
+    else { pillClass = 'ok'; pillText = '全部通过'; }
+
+    let compatHtml = '';
+    if (issues.length) {
+      compatHtml += '<ul class="issues">' + issues.map(function (i) {
+        return '<li class="issue ' + i.level + '"><i class="icon" aria-hidden="true">' + (i.level === 'error' ? '×' : '!') + '</i><span>' + esc(i.text) + '</span></li>';
+      }).join('') + '</ul>';
+    }
+    if (!errors.length && !warns.length && !missing.length) {
+      compatHtml = '<div class="compat-ok"><span class="ok-icon" aria-hidden="true">✓</span><span>核心配件全部兼容，可以放心装机</span></div>';
+    } else if (!issues.length && missing.length) {
+      compatHtml = '<div class="compat-wait">已选的配件彼此兼容。把核心配件选齐，就能得到完整结论。</div>';
+    }
+    if (missing.length) {
+      compatHtml += '<div class="missing-line"><b>还差 ' + missing.length + ' 件：</b>' + missing.map(function (k) { return esc(CATEGORY_MAP[k].label); }).join('、') + '</div>';
+    }
+
+    const dots = CORE_CATEGORIES.map(function (c) {
+      return '<span class="dot' + (state.parts[c.key] ? ' on' : '') + '" style="--c:' + c.rgb + '" title="' + esc(c.label) + (state.parts[c.key] ? ' · 已选' : ' · 未选') + '"></span>';
+    }).join('');
+
+    const budgetSet = budget > 0;
+    const ratio = budgetSet ? (total / budget) * 100 : 0;
+    const over = budgetSet && total > budget;
+    const fillWidth = budgetSet ? Math.min(100, ratio) : 0;
+    let budgetNote = '<span>输入预算，实时掌握花费</span><span></span>';
+    if (budgetSet) {
+      if (over) budgetNote = '<span>超出预算</span><b>' + fmt(total - budget) + '</b>';
+      else if (total === 0) budgetNote = '<span>预算 ' + fmt(budget) + '</span><span>开始挑选配件吧</span>';
+      else budgetNote = '<span>预算内 · 还剩</span><b>' + fmt(budget - total) + '</b>';
+    }
+
+    let powerHtml = '';
+    if (power.known) {
+      powerHtml = '<div class="power-grid"><div class="power-cell"><div class="val">' + power.total + '<small>W</small></div><div class="lbl">整机预估功耗</div></div><div class="power-cell"><div class="val">' + power.recommended + '<small>W</small></div><div class="lbl">建议电源功率</div></div></div>';
+      if (psu) {
+        const loadPct = Math.round(power.total / psu.watt * 100);
+        const loadClass = loadPct >= 85 ? ' high' : loadPct >= 65 ? ' mid' : '';
+        powerHtml += '<div class="load-bar"><div class="load-fill' + loadClass + '" style="width:' + Math.min(100, loadPct) + '%"></div></div>'
+          + '<div class="load-note">已选 ' + psu.watt + 'W 电源，当前负载约 ' + loadPct + '%，余量 ' + Math.max(0, psu.watt - power.total) + 'W。</div>';
+      } else {
+        powerHtml += '<div class="load-note">还没有选择电源。建议选 ' + power.recommended + 'W 或更高，给升级留些余量。</div>';
+      }
+    } else {
+      powerHtml = '<div class="power-grid"><div class="power-cell"><div class="val">—</div><div class="lbl">整机预估功耗</div></div><div class="power-cell"><div class="val">—</div><div class="lbl">建议电源功率</div></div></div><div class="load-note">选择 CPU 后，自动估算整机功耗与电源需求。</div>';
+    }
+
+    function perfRow(cls, label, val) {
+      return '<div class="perf-row ' + cls + '"><span class="name">' + label + '</span><span class="perf-bar" aria-hidden="true"><span class="perf-fill" style="width:' + (val == null ? 0 : val) + '%"></span></span><span class="score">' + (val == null ? '—' : val) + '</span></div>';
+    }
+    const perfNote = (scores.game == null || scores.prod == null) ? '<div class="perf-note">选齐 CPU、显卡（或核显）、内存和硬盘后生成估算。</div>' : '';
+
+    const totalNote = extra > 0 ? '主机 ' + fmt(host) + '<br>外设 ' + fmt(extra) : selectedCount + ' / ' + CORE_CATEGORIES.length + ' 件已选<br>示例参考价';
+    const budgetLabel = '我的预算' + (periphCount > 0 ? ' · 外设 ' + periphCount + ' 件' : '');
+
+    box.innerHTML = '<div class="summary-inner" id="summary-card">'
+      + '<div class="sum-head"><div><div class="sum-eyebrow">BUILD SUMMARY</div><h2>配置总览</h2></div></div>'
+      + '<div class="sum-progress-row"><div class="sum-progress">' + dots + '</div><span class="sum-progress-label">核心 ' + selectedCount + '/' + CORE_CATEGORIES.length + '</span></div>'
+      + '<div class="total-block"><div><div class="total-label">参考总价' + (extra > 0 ? '（主机 + 外设）' : '') + '</div><div class="total-amount"><span class="cur">¥</span>' + total.toLocaleString('zh-CN') + '</div></div><div class="total-note">' + totalNote + '</div></div>'
+      + '<div class="budget-block">'
+      + '<div class="budget-row"><label for="budget-input">' + esc(budgetLabel) + '</label><div class="budget-input"><span class="cur">¥</span><input id="budget-input" type="number" inputmode="numeric" min="0" step="100" placeholder="输入预算" value="' + (budget > 0 ? budget : '') + '" aria-label="预算金额"></div></div>'
+      + '<div class="budget-bar"><div class="budget-fill' + (over ? ' over' : '') + '" id="budget-fill" style="width:' + fillWidth + '%"></div></div>'
+      + '<div class="budget-note' + (over ? ' over' : '') + '" id="budget-note">' + budgetNote + '</div>'
+      + '</div>'
+      + '<div class="sum-section"><div class="sum-section-head"><span class="sum-section-title">兼容性检测</span><span class="pill ' + pillClass + '">' + pillText + '</span></div>' + compatHtml + '</div>'
+      + '<div class="sum-section"><div class="sum-section-head"><span class="sum-section-title">功耗估算</span><span class="pill neutral">按 TDP 估算</span></div>' + powerHtml + '</div>'
+      + '<div class="sum-section"><div class="sum-section-head"><span class="sum-section-title">性能估算</span><span class="pill neutral">满分 100 · 仅供参考</span></div>' + perfRow('game', '游戏', scores.game) + perfRow('prod', '生产力', scores.prod) + perfNote + '</div>'
+      + '<div class="sum-actions">'
+      + '<button type="button" class="btn primary block" id="btn-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>复制配置清单</button>'
+      + '<button type="button" class="btn block" id="btn-download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5M5 20h14"/></svg>下载 .txt 清单</button>'
+      + '</div>'
+      + '<p class="fineprint">价格、图片、功耗与性能均为示例或估算，仅供装机搭配参考，请以实际市场行情与实测为准。</p>'
+      + '</div>';
+  }
+
+  function updateBudgetUI() {
+    const fill = $('#budget-fill');
+    const note = $('#budget-note');
+    if (!fill || !note) return;
+    const total = Core.totalPrice(state);
+    const budget = state.budget;
+    if (!(budget > 0)) {
+      fill.style.width = '0%'; fill.classList.remove('over');
+      note.classList.remove('over');
+      note.innerHTML = '<span>输入预算，实时掌握花费</span><span></span>';
+      return;
+    }
+    const over = total > budget;
+    fill.style.width = Math.min(100, (total / budget) * 100) + '%';
+    fill.classList.toggle('over', over);
+    note.classList.toggle('over', over);
+    if (over) note.innerHTML = '<span>超出预算</span><b>' + fmt(total - budget) + '</b>';
+    else if (total === 0) note.innerHTML = '<span>预算 ' + fmt(budget) + '</span><span>开始挑选配件吧</span>';
+    else note.innerHTML = '<span>预算内 · 还剩</span><b>' + fmt(budget - total) + '</b>';
+  }
+
+  function onBudgetInput(input) {
+    const raw = String(input.value || '').trim();
+    let value = raw === '' ? 0 : Math.round(Number(raw));
+    if (!Number.isFinite(value) || value < 0) value = 0;
+    value = Math.min(9999999, value);
+    state.budget = value;
+    saveState();
+    updateBudgetUI();
+  }
+
+  function renderMobileBar() {
+    const bar = $('#mobile-bar');
+    if (!bar) return;
+    const total = Core.totalPrice(state);
+    const missing = Core.getMissing(state);
+    const issues = Core.validate(state);
+    const errors = issues.filter(function (i) { return i.level === 'error'; }).length;
+    const warns = issues.filter(function (i) { return i.level === 'warn'; }).length;
+    let status = '';
+    let cls = '';
+    if (errors) { status = errors + ' 项不兼容'; cls = 'bad'; }
+    else if (warns) { status = warns + ' 项需注意'; cls = 'warn'; }
+    else if (missing.length) { status = '还差 ' + missing.length + ' 件'; }
+    else { status = '全部兼容'; cls = 'good'; }
+    const selectedCore = CORE_CATEGORIES.length - missing.length;
+    bar.innerHTML = '<span class="m-total"><small>参考总价' + (missing.length ? ' · 已选 ' + selectedCore + '/' + CORE_CATEGORIES.length : '') + '</small><b>' + fmt(total) + '</b></span>'
+      + '<span class="m-right"><span class="m-status ' + cls + '">' + status + '</span><span class="chev" aria-hidden="true">↑</span></span>';
+  }
+
+  function renderAll() {
+    renderParts();
+    renderPeripherals();
+    renderPresets();
+    renderSummary();
+    renderMobileBar();
+  }
+
+  /* ------------------------------ 增删改配件 ------------------------------ */
+  function choosePart(catKey, id) {
+    if (!CATEGORY_MAP[catKey] || !PARTS[catKey].some(function (p) { return p.id === id; })) return;
+    const prev = snapshot();
+    closePicker();
+    state.parts[catKey] = id;
+    commit();
+    const part = Core.findPart(state, catKey);
+    showToast('已选择：' + Core.displayName(part), { label: '撤销', fn: function () { restore(prev); } });
+  }
+
+  function removePart(catKey) {
+    const cat = CATEGORY_MAP[catKey];
+    if (!cat || !state.parts[catKey]) return;
+    const prev = snapshot();
+    state.parts[catKey] = null;
+    commit();
+    showToast('已移除' + cat.label, { label: '撤销', fn: function () { restore(prev); } });
+  }
+
+  function clearAll() {
+    const prev = snapshot();
+    let changed = false;
+    CATEGORIES.forEach(function (c) { if (state.parts[c.key]) { state.parts[c.key] = null; changed = true; } });
+    if (!changed) { showToast('当前还没有选择配件'); return; }
+    commit();
+    showToast('已清空全部配置', { label: '撤销', fn: function () { restore(prev); } });
+  }
+
+  function clearPeripherals() {
+    const prev = snapshot();
+    let changed = false;
+    PERIPHERAL_CATEGORIES.forEach(function (c) { if (state.parts[c.key]) { state.parts[c.key] = null; changed = true; } });
+    if (!changed) { showToast('当前还没有选择外设'); return; }
+    commit();
+    showToast('已清空外设选配', { label: '撤销', fn: function () { restore(prev); } });
+  }
+
+  /* ------------------------------ 选配弹层 ------------------------------ */
+  function optionIssues(catKey, optionId) {
+    const baseParts = Object.assign({}, state.parts);
+    baseParts[catKey] = null;
+    const baseline = Core.validate({ parts: baseParts, budget: state.budget });
+    const afterParts = Object.assign({}, state.parts);
+    afterParts[catKey] = optionId;
+    const after = Core.validate({ parts: afterParts, budget: state.budget });
+    const seen = {};
+    baseline.forEach(function (i) { seen[i.level + '|' + i.text] = true; });
+    return after.filter(function (i) { return !seen[i.level + '|' + i.text]; });
+  }
+
+  function renderOptions() {
+    const catKey = picker.cat;
+    if (!catKey) return;
+    const q = picker.query.trim().toLowerCase();
+    const listEl = $('#option-list');
+    const countEl = $('#picker-count');
+    const options = PARTS[catKey].slice().sort(function (a, b) { return a.price - b.price; });
+    const filtered = options.filter(function (p) {
+      if (!q) return true;
+      const hay = [p.brand, p.name, p.tag].concat(Core.getSpecs(catKey, p)).join(' ').toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    if (countEl) countEl.textContent = q ? '找到 ' + filtered.length + ' / ' + options.length + ' 款' : '共 ' + options.length + ' 款可选';
+    if (!filtered.length) {
+      listEl.innerHTML = '<div class="empty-result">没有找到匹配的配件<span>换个关键词试试，比如 “DDR5”、“360” 或 “2K”</span></div>';
+      return;
+    }
+    listEl.innerHTML = filtered.map(function (p) {
+      const selected = state.parts[catKey] === p.id;
+      const issues = optionIssues(catKey, p.id);
+      const level = issues.some(function (i) { return i.level === 'error'; }) ? 'error' : (issues.length ? 'warn' : '');
+      const specs = Core.getSpecs(catKey, p);
+      return '<button type="button" class="option' + (selected ? ' is-selected' : '') + (level === 'error' ? ' has-error' : level === 'warn' ? ' has-warn' : '') + '" data-id="' + esc(p.id) + '" aria-pressed="' + selected + '">'
+        + '<span class="option-art" aria-hidden="true">' + thumbHtml(catKey, p) + '</span>'
+        + '<span class="option-main">'
+        + '<span class="option-top"><span class="option-brand">' + esc(p.brand) + '</span><span class="option-tag">' + esc(p.tag) + '</span></span>'
+        + '<span class="option-name">' + esc(p.name) + '</span>'
+        + '<span class="chips">' + specs.map(function (s) { return '<span class="chip">' + esc(s) + '</span>'; }).join('') + '</span>'
+        + (issues.length ? '<span class="option-alert">' + issues.map(function (i) {
+          return '<span class="line ' + i.level + '"><span aria-hidden="true">' + (i.level === 'error' ? '×' : '!') + '</span><span>' + esc(i.text) + '</span></span>';
+        }).join('') + '</span>' : '')
+        + '</span>'
+        + '<span class="option-side"><span class="option-price">' + fmt(p.price) + '</span><span class="option-pick">' + (selected ? '✓ 已选' : '选用 →') + '</span></span>'
+        + '</button>';
+    }).join('');
+  }
+
+  function openPicker(catKey) {
+    const cat = CATEGORY_MAP[catKey];
+    if (!cat) return;
+    picker.cat = catKey;
+    picker.query = '';
+    picker.lastFocus = document.activeElement;
+    hideToast();
+    const index = CATEGORIES.map(function (c) { return c.key; }).indexOf(catKey);
+    const icon = $('#picker-icon');
+    icon.textContent = cat.short;
+    icon.style.setProperty('--c', cat.rgb);
+    $('#picker-eyebrow').textContent = 'STEP ' + pad2(index + 1) + ' / ' + pad2(CATEGORIES.length) + ' · ' + cat.hint;
+    $('#picker-title').textContent = '选择' + cat.label;
+    const input = $('#picker-search');
+    input.value = '';
+    renderOptions();
+    const modal = $('#modal');
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    requestAnimationFrame(function () {
+      input.focus();
+      const list = $('#option-list');
+      const sel = list ? list.querySelector('.is-selected') : null;
+      if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function closePicker() {
+    const modal = $('#modal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    picker.cat = null;
+    picker.query = '';
+    if (picker.lastFocus && typeof picker.lastFocus.focus === 'function') {
+      try { picker.lastFocus.focus(); } catch (err) { /* ignore */ }
+    }
+    picker.lastFocus = null;
+  }
+
+  function onKeydown(e) {
+    const modal = $('#modal');
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePicker(); return; }
+    if (e.key === 'Tab') {
+      const focusables = $$('button, input, [href], [tabindex]:not([tabindex="-1"])', modal).filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  /* ------------------------------ 复制 / 下载 ------------------------------ */
+  function selectedAnything() {
+    return CATEGORIES.some(function (c) { return !!state.parts[c.key]; });
+  }
+
+  async function copyText(text) {
+    // 1) 先在用户手势内同步尝试 execCommand，兼容性最好
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      if (ok) return true;
+    } catch (err) { /* fall through */ }
+    // 2) 再尝试现代 Clipboard API
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) { /* ignore */ }
+    return false;
+  }
+
+  async function copyList() {
+    if (!selectedAnything()) { showToast('还没有选择配件，先挑几件吧'); return; }
+    const text = Core.buildListText(state, new Date());
+    const ok = await copyText(text);
+    showToast(ok ? '配置清单已复制，可以直接发给朋友或保存' : '复制失败，请点「下载 .txt 清单」');
+  }
+
+  function downloadList() {
+    if (!selectedAnything()) { showToast('还没有选择配件，先挑几件吧'); return; }
+    const text = Core.buildListText(state, new Date());
+    const d = new Date();
+    const name = 'DIY装机清单-' + d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()) + '.txt';
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    showToast('清单已开始下载');
+  }
+
+  /* ------------------------------ 初始化与事件 ------------------------------ */
+  function init() {
+    if (state.budget > 0) finder.budget = Math.max(1500, Math.min(200000, state.budget));
+    renderAll();
+    initFinder();
+    saveState();
+    runRecommend();
+
+    $('#part-list').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const card = btn.closest('.part-card');
+      if (!card) return;
+      const catKey = card.getAttribute('data-cat');
+      const action = btn.getAttribute('data-action');
+      if (action === 'pick') openPicker(catKey);
+      else if (action === 'remove') removePart(catKey);
+    });
+
+    $('#periph-list').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const card = btn.closest('.periph-card');
+      if (!card) return;
+      const catKey = card.getAttribute('data-cat');
+      const action = btn.getAttribute('data-action');
+      if (action === 'pick') openPicker(catKey);
+      else if (action === 'remove') removePart(catKey);
+    });
+
+    $('#preset-list').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-preset]');
+      if (btn) applyPreset(btn.getAttribute('data-preset'));
+    });
+
+    $('#summary').addEventListener('click', function (e) {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.id === 'btn-copy') copyList();
+      else if (btn.id === 'btn-download') downloadList();
+    });
+    $('#summary').addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'budget-input') onBudgetInput(e.target);
+    });
+
+    $('#clear-btn').addEventListener('click', clearAll);
+    $('#clear-periph').addEventListener('click', clearPeripherals);
+
+    $('#use-seg').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-use]');
+      if (!btn) return;
+      finder.use = btn.getAttribute('data-use');
+      $$('#use-seg .seg-btn').forEach(function (b) {
+        const on = b.getAttribute('data-use') === finder.use;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      runRecommend();
+    });
+    $('#quick-budgets').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-budget]');
+      if (!btn) return;
+      const v = Number(btn.getAttribute('data-budget'));
+      finder.budget = v;
+      const input = $('#finder-budget');
+      if (input) input.value = v;
+      runRecommend();
+    });
+    $('#btn-recommend').addEventListener('click', runRecommend);
+    $('#finder-budget').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); runRecommend(); }
+    });
+    $('#finder-itx').addEventListener('change', function (e) {
+      finder.itx = !!e.target.checked;
+      runRecommend();
+    });
+    $('#recommend-results').addEventListener('click', function (e) {
+      const btn = e.target.closest('[data-build]');
+      if (btn) applyRecommended(btn.getAttribute('data-build'));
+    });
+
+    const modal = $('#modal');
+    modal.addEventListener('click', function (e) {
+      if (e.target.closest('[data-close]')) { closePicker(); return; }
+      const opt = e.target.closest('.option');
+      if (opt && picker.cat) choosePart(picker.cat, opt.getAttribute('data-id'));
+    });
+    $('#picker-search').addEventListener('input', function (e) {
+      picker.query = e.target.value || '';
+      renderOptions();
+    });
+    document.addEventListener('keydown', onKeydown);
+
+    $('#toast-action').addEventListener('click', function () {
+      const act = toastAction;
+      hideToast();
+      if (act) act.fn();
+    });
+
+    $('#mobile-bar').addEventListener('click', function () {
+      const el = $('#summary');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    if (fresh) {
+      showToast('已为你预置「战斧 G2 · 甜点游戏主机」，随便改，也可以清空重来', null);
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
